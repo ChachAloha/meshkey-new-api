@@ -21,7 +21,7 @@ import { LanguageSwitcher } from '@/components/language-switcher'
 import { NotificationPopover } from '@/components/notification-popover'
 import { ProfileDropdown } from '@/components/profile-dropdown'
 import { Search } from '@/components/search'
-import { SystemUpdateAction } from '@/features/system-update/system-update-action'
+import { StudioReleaseNotes } from '@/features/studio/release-notes'
 import { useNotifications } from '@/hooks/use-notifications'
 
 import { defaultTopNavLinks } from '../config/top-nav.config'
@@ -108,9 +108,9 @@ export function AppHeader({
 
   return (
     <Header className='mk-admin-bar'>
-      <div className='@container/system-brand flex min-w-0 flex-1 items-center gap-1'>
+      <div className='flex min-w-0 flex-1 items-center gap-1'>
         <StudioWordmark />
-        <SystemUpdateAction presentation='version' />
+        <StudioReleaseNotes />
       </div>
 
       {showTopNav && navLinks === defaultTopNavLinks && <StudioNav />}

@@ -26,7 +26,7 @@ import { NotificationPopover } from '@/components/notification-popover'
 import { ProfileDropdown } from '@/components/profile-dropdown'
 import { ThemeSwitch } from '@/components/theme-switch'
 import { Button } from '@/components/ui/button'
-import { SystemUpdateAction } from '@/features/system-update/system-update-action'
+import { StudioReleaseNotes } from '@/features/studio/release-notes'
 import { useNotifications } from '@/hooks/use-notifications'
 import { useTopNavLinks } from '@/hooks/use-top-nav-links'
 import { useAuthStore } from '@/stores/auth-store'
@@ -68,9 +68,9 @@ export function PublicHeader(props: PublicHeaderProps) {
   return (
     <header className='mk-header' data-overlay={hero && !scrolled}>
       <div className='mk-wrap mk-bar'>
-        <div className='mk-brand-row @container/system-brand'>
+        <div className='mk-brand-row'>
           <StudioWordmark />
-          {signedIn && <SystemUpdateAction presentation='version' />}
+          <StudioReleaseNotes />
         </div>
         <StudioNav />
         <div className='mk-tools'>

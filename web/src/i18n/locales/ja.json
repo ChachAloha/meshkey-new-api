@@ -7893,6 +7893,10 @@
     "Glass & Petals": "ガラスと花びら",
     "Upscale the perfume still life to 4K. Inspect the fluted glass, the cap silhouette and reflections on the water.": "香水瓶の静物写真を 4K に拡大します。ガラスの縦溝、キャップの輪郭、水面の反射を確認します。",
     "Under the Rings": "星の環の下で",
-    "A lone rider crosses rust-red dunes beneath a giant ringed planet. Pull back from dust kicked up by the horse, revealing towering stone monoliths in warm light.": "巨大な惑星の環の下、ひとりの騎手が赤褐色の砂丘を横切る。馬のひづめが巻き上げる砂ぼこりからカメラが引き、暖かな光に包まれた巨大な石柱が姿を現す。"
+    "A lone rider crosses rust-red dunes beneath a giant ringed planet. Pull back from dust kicked up by the horse, revealing towering stone monoliths in warm light.": "巨大な惑星の環の下、ひとりの騎手が赤褐色の砂丘を横切る。馬のひづめが巻き上げる砂ぼこりからカメラが引き、暖かな光に包まれた巨大な石柱が姿を現す。",
+    "MeshKey {{version}} release notes": "MeshKey {{version}} リリースノート",
+    "Find models for image generation, video creation, and upscaling. Compare prices and see what each model accepts.": "画像生成・動画制作・超解像でモデルを絞り込み、料金や入力条件を比較できます。",
+    "Open a gallery example, edit its prompt, and use it in an API request example.": "ギャラリーから作品を開き、プロンプトを編集して API リクエストの例に反映できます。",
+    "Copy the request examples to submit a media task and check its result using the task ID.": "リクエスト例をコピーして画像や動画のタスクを送信し、タスク ID で結果を確認できます。"
   }
 }

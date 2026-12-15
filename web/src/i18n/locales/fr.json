@@ -7893,6 +7893,10 @@
     "Glass & Petals": "Verre et pétales",
     "Upscale the perfume still life to 4K. Inspect the fluted glass, the cap silhouette and reflections on the water.": "Passez en 4K cette nature morte au flacon de parfum. Observez les cannelures du verre, le contour du bouchon et les reflets sur l’eau.",
     "Under the Rings": "Sous les anneaux",
-    "A lone rider crosses rust-red dunes beneath a giant ringed planet. Pull back from dust kicked up by the horse, revealing towering stone monoliths in warm light.": "Un cavalier solitaire traverse des dunes couleur rouille sous une planète géante cerclée d’anneaux. Reculez depuis la poussière soulevée par les sabots pour révéler d’immenses monolithes baignés de lumière chaude."
+    "A lone rider crosses rust-red dunes beneath a giant ringed planet. Pull back from dust kicked up by the horse, revealing towering stone monoliths in warm light.": "Un cavalier solitaire traverse des dunes couleur rouille sous une planète géante cerclée d’anneaux. Reculez depuis la poussière soulevée par les sabots pour révéler d’immenses monolithes baignés de lumière chaude.",
+    "MeshKey {{version}} release notes": "Notes de version de MeshKey {{version}}",
+    "Find models for image generation, video creation, and upscaling. Compare prices and see what each model accepts.": "Filtrez les modèles par usage (image, vidéo ou agrandissement), comparez les prix et vérifiez les entrées acceptées.",
+    "Open a gallery example, edit its prompt, and use it in an API request example.": "Ouvrez une œuvre de la galerie, modifiez son prompt et insérez-le dans un exemple de requête API.",
+    "Copy the request examples to submit a media task and check its result using the task ID.": "Copiez les exemples de requêtes pour lancer une tâche image ou vidéo, puis consultez le résultat avec son ID."
   }
 }

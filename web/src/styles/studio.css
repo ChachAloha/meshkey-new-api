@@ -145,7 +145,36 @@ For commercial licensing, please contact support@quantumnous.com
 .mk-brand-row {
   gap: 8px;
   flex: none;
-  container-type: normal;
+}
+.mk-version {
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+.mk-version:hover,
+.mk-version[aria-expanded='true'] {
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+}
+.mk-header[data-overlay='true'] .mk-version {
+  background: #260f09ab;
+  border-color: #ffb99070;
+  color: #ffd4b5;
+}
+.mk-release-cover {
+  min-height: 132px;
+  padding-top: 42px;
+  background:
+    linear-gradient(90deg, #140c09f5, #24140d80 70%, #130d0a18),
+    linear-gradient(0deg, #140a06ac, transparent 84%),
+    url('../../public/mk/v1/solar.webp') center 33% / cover;
+}
+.mk-release [data-slot='dialog-close'] {
+  background: #0a070695;
+  color: white;
+  border-radius: 50%;
+}
+.mk-release [data-slot='dialog-close']:hover {
+  background: #0a0706db;
 }
 .mk-brand {
   display: block;

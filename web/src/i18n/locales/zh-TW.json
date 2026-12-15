@@ -7893,6 +7893,10 @@
     "Glass & Petals": "琉璃花露",
     "Upscale the perfume still life to 4K. Inspect the fluted glass, the cap silhouette and reflections on the water.": "將香水瓶靜物照的解析度提高到 4K。檢視玻璃上的直紋、瓶蓋輪廓與水面倒影。",
     "Under the Rings": "星環之下",
-    "A lone rider crosses rust-red dunes beneath a giant ringed planet. Pull back from dust kicked up by the horse, revealing towering stone monoliths in warm light.": "一名騎士穿越赤紅沙丘，頭頂是巨大行星的光環。鏡頭從馬蹄揚起的沙塵緩緩拉遠，暖光中顯露出高聳的石柱。"
+    "A lone rider crosses rust-red dunes beneath a giant ringed planet. Pull back from dust kicked up by the horse, revealing towering stone monoliths in warm light.": "一名騎士穿越赤紅沙丘，頭頂是巨大行星的光環。鏡頭從馬蹄揚起的沙塵緩緩拉遠，暖光中顯露出高聳的石柱。",
+    "MeshKey {{version}} release notes": "MeshKey {{version}} 版本說明",
+    "Find models for image generation, video creation, and upscaling. Compare prices and see what each model accepts.": "依圖像、影片或超解析度篩選模型，比較價格與輸入需求。",
+    "Open a gallery example, edit its prompt, and use it in an API request example.": "開啟喜歡的作品，編輯提示詞，一鍵套用到 API 請求範例。",
+    "Copy the request examples to submit a media task and check its result using the task ID.": "複製請求範例來提交圖像或影片任務，再用任務 ID 查詢結果。"
   }
 }

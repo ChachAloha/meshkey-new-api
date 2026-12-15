@@ -67,7 +67,7 @@ export function SidebarModulesSection({
   const sectionMeta: Record<string, { title: string; description: string }> = {
     chat: {
       title: t('Creation'),
-      description: t('Canvas and chat shortcuts'),
+      description: t('Canvas shortcut'),
     },
     console: {
       title: t('Console area'),
@@ -93,10 +93,6 @@ export function SidebarModulesSection({
         description: t(
           'Generate images and videos or upscale a reference on the canvas.'
         ),
-      },
-      chat: {
-        title: t('Chat'),
-        description: t('Access previous conversations and start new ones.'),
       },
     },
     console: {
@@ -210,8 +206,11 @@ export function SidebarModulesSection({
               title: toTitleCase(sectionKey),
               description: t('Custom sidebar section'),
             }
+            // Keep the legacy chat preference in saved configs without offering a dead shortcut.
             const modules = Object.entries(sectionConfig).filter(
-              ([moduleKey]) => moduleKey !== 'enabled'
+              ([moduleKey]) =>
+                moduleKey !== 'enabled' &&
+                !(sectionKey === 'chat' && moduleKey === 'chat')
             )
 
             return (

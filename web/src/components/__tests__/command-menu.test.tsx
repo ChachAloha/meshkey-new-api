@@ -107,6 +107,7 @@ async function searchEntriesFor(role: number, sidebarModulesAdmin = '') {
 test('regular users only find their own console pages in search', async () => {
   const entries = await searchEntriesFor(ROLE.USER)
 
+  expect(entries).not.toContain('Chat')
   expect(entries).toEqual(
     expect.arrayContaining([
       'Canvas',

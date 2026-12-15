@@ -63,7 +63,7 @@ export function SidebarModulesCard() {
     {
       key: 'chat',
       title: t('Creation'),
-      description: t('Canvas and chat shortcuts'),
+      description: t('Canvas shortcut'),
       modules: [
         {
           key: 'playground',
@@ -71,11 +71,6 @@ export function SidebarModulesCard() {
           description: t(
             'Generate images and videos or upscale a reference on the canvas.'
           ),
-        },
-        {
-          key: 'chat',
-          title: t('Chat'),
-          description: t('Chat session management'),
         },
       ],
     },

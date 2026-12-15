@@ -95,23 +95,19 @@ function sidebarFor(admin?: object, user?: object, canConfigure = true) {
 }
 
 describe('creation sidebar visibility', () => {
-  it('lists Canvas before the existing chat presets under Creation', () => {
-    const { result } = sidebarFor()
+  it('shows only Canvas even when legacy settings enable chat presets', () => {
+    const legacy = { chat: { enabled: true, playground: true, chat: true } }
+    const { result } = sidebarFor(legacy, legacy)
     const group = result.current.find((item) => item.id === 'chat')
     expect(group?.title).toBe('Creation')
-    expect(group?.items[0]).toMatchObject({
-      title: 'Canvas',
-      url: '/playground',
-    })
-    expect(group?.items[1]).toMatchObject({
-      title: 'Chat',
-      type: 'chat-presets',
-    })
+    expect(group?.items).toMatchObject([
+      { title: 'Canvas', url: '/playground' },
+    ])
   })
-  it('keeps the playground permission independent of chat presets', () => {
+  it('hides the empty Creation group when Canvas is disabled', () => {
     const { result } = sidebarFor(undefined, { chat: { playground: false } })
     const group = result.current.find((item) => item.id === 'chat')
-    expect(group?.items.map((item) => item.title)).toEqual(['Chat'])
+    expect(group).toBeUndefined()
   })
 })
 

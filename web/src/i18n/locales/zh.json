@@ -7910,7 +7910,7 @@
     "Shorten the prompt for this model.": "提示词过长，请缩短后再试。",
     "Canvas": "画布",
     "Creation": "创作",
-    "Canvas and chat shortcuts": "画布和聊天入口",
+    "Canvas shortcut": "画布入口",
     "Generate images and videos or upscale a reference on the canvas.": "在画布上生成图片和视频，或提升参考素材的分辨率。",
     "Use in canvas": "在画布中使用",
     "Create images and videos on the canvas, or upscale your artwork.": "用画布生成图像、创作视频，或提升作品画质。",

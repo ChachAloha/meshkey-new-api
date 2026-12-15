@@ -55,6 +55,7 @@ import {
   formatUptimePct,
   getSuccessRateTextClass,
 } from '@/features/performance-metrics/lib/format'
+import { CanvasButton } from '@/features/studio/canvas-button'
 import { PluginIcon } from '@/features/task-plugins/components/plugin-icon'
 import { getLobeIcon } from '@/lib/lobe-icon'
 import { requireServerSuccess } from '@/lib/server-error-message'
@@ -79,7 +80,7 @@ import {
   type DynamicPriceEntry,
 } from '../lib/dynamic-price'
 import { parseTags } from '../lib/filters'
-import { mediaEndpoint } from '../lib/media-samples'
+import { canvasDraftForModel, mediaEndpoint } from '../lib/media-samples'
 import { getAvailableGroups, isTokenBasedModel } from '../lib/model-helpers'
 import {
   withBasePricing,
@@ -607,6 +608,7 @@ function ModelHeader(props: { model: PricingModel }) {
   const modelIcon = modelIconKey ? getLobeIcon(modelIconKey, 20) : null
   const description = model.description || model.vendor_description || null
   const media = mediaEndpoint(model)
+  const canvasDraft = canvasDraftForModel(model)
   const artwork = media?.endsWith('/videos') ? 'drive' : 'bloom'
 
   return (
@@ -656,6 +658,7 @@ function ModelHeader(props: { model: PricingModel }) {
           {description}
         </p>
       )}
+      {canvasDraft && <CanvasButton className='mt-4' draft={canvasDraft} />}
     </header>
   )
 }

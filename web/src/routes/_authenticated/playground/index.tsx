@@ -19,7 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { createFileRoute, redirect } from '@tanstack/react-router'
 
 import { Main } from '@/components/layout'
-import { Playground } from '@/features/playground'
+import { Canvas } from '@/features/canvas'
 import { isSidebarModuleEnabled } from '@/lib/nav-modules'
 
 export const Route = createFileRoute('/_authenticated/playground/')({
@@ -28,13 +28,13 @@ export const Route = createFileRoute('/_authenticated/playground/')({
       throw redirect({ to: '/dashboard' })
     }
   },
-  component: PlaygroundPage,
+  component: CanvasPage,
 })
 
-function PlaygroundPage() {
+function CanvasPage() {
   return (
     <Main className='p-0'>
-      <Playground />
+      <Canvas />
     </Main>
   )
 }

@@ -16,6 +16,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import type { CanvasDraft } from '@/features/studio/canvas-draft'
+
 import type { PricingModel } from '../types'
 import { parseTags } from './filters'
 
@@ -24,6 +26,17 @@ export function mediaEndpoint(model: PricingModel): string | undefined {
   const types = model.supported_endpoint_types
   if (types?.includes('APIPod Images')) return '/apipod/v1/images'
   if (types?.includes('APIPod Videos')) return '/apipod/v1/videos'
+}
+
+export function canvasDraftForModel(model: PricingModel): CanvasDraft | null {
+  const endpoint = mediaEndpoint(model)
+  if (!endpoint || !model.model_name) return null
+  const draft: CanvasDraft = {
+    model: model.model_name,
+    kind: endpoint.endsWith('/videos') ? 'video' : 'image',
+  }
+  if (parseTags(model.tags).includes('超分辨率')) draft.kind = 'upscale'
+  return draft
 }
 
 export function sampleBody(

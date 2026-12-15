@@ -108,7 +108,13 @@ test('regular users only find their own console pages in search', async () => {
   const entries = await searchEntriesFor(ROLE.USER)
 
   expect(entries).toEqual(
-    expect.arrayContaining(['API Keys', 'Usage Logs', 'Wallet', 'Profile'])
+    expect.arrayContaining([
+      'Canvas',
+      'API Keys',
+      'Usage Logs',
+      'Wallet',
+      'Profile',
+    ])
   )
   for (const entry of [...adminEntries, ...superAdminEntries]) {
     expect(entries).not.toContain(entry)
@@ -136,9 +142,13 @@ test('super admins find Request processing right after Plugins', async () => {
 test('pages hidden in the sidebar settings stay out of search', async () => {
   const entries = await searchEntriesFor(
     ROLE.USER,
-    JSON.stringify({ personal: { enabled: true, topup: false } })
+    JSON.stringify({
+      chat: { playground: false },
+      personal: { enabled: true, topup: false },
+    })
   )
 
+  expect(entries).not.toContain('Canvas')
   expect(entries).not.toContain('Wallet')
   expect(entries).toContain('Profile')
 })

@@ -122,6 +122,7 @@ describe('overview setup guide', () => {
     await renderOverview()
 
     const toggle = await screen.findByRole('button', { name: 'Setup guide' })
+    expect(screen.getByRole('button', { name: 'Canvas' })).toBeVisible()
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
     expect(
       screen.getAllByRole('heading').map((heading) => heading.textContent)

@@ -22,11 +22,11 @@ import {
   ClipboardList,
   CreditCard,
   FileText,
-  FlaskConical,
   Key,
   LayoutDashboard,
   ListTodo,
   MessageSquare,
+  Palette,
   PlugZap,
   Radio,
   ServerCog,
@@ -56,12 +56,12 @@ export function useSidebarData(badges: SidebarBadges = {}): SidebarData {
     navGroups: [
       {
         id: 'chat',
-        title: t('Chat'),
+        title: t('Creation'),
         items: [
           {
-            title: t('Playground'),
+            title: t('Canvas'),
             url: '/playground',
-            icon: FlaskConical,
+            icon: Palette,
           },
           {
             title: t('Chat'),

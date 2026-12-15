@@ -58,7 +58,12 @@ test.each([ROLE.ADMIN, ROLE.SUPER_ADMIN])(
     await user.tab()
     await user.keyboard('{Enter}')
     const dialog = await screen.findByRole('dialog', { name })
-    for (const title of ['Model Square', 'Inspiration gallery', 'API guide']) {
+    for (const title of [
+      'Canvas',
+      'Model Square',
+      'Inspiration gallery',
+      'API guide',
+    ]) {
       expect(within(dialog).getByRole('heading', { name: title })).toBeVisible()
     }
     expect(fetch).not.toHaveBeenCalled()

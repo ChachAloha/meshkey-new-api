@@ -16,7 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { Boxes, CodeXml, Images } from 'lucide-react'
+import { Boxes, CodeXml, Images, Palette } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Dialog } from '@/components/dialog'
@@ -39,6 +39,13 @@ export function StudioReleaseNotes() {
   })
   const highlights = [
     {
+      icon: Palette,
+      title: t('Canvas'),
+      description: t(
+        'Generate images and videos or upscale a reference on the canvas.'
+      ),
+    },
+    {
       icon: Boxes,
       title: t('Model Square'),
       description: t(
@@ -49,7 +56,7 @@ export function StudioReleaseNotes() {
       icon: Images,
       title: t('Inspiration gallery'),
       description: t(
-        'Open a gallery example, edit its prompt, and use it in an API request example.'
+        'Edit a gallery prompt and use it on the canvas or in an API example.'
       ),
     },
     {

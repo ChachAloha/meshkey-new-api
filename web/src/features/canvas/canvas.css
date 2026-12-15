@@ -1,0 +1,917 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+.mc-workspace {
+  --mc-stroke: color-mix(in srgb, var(--foreground) 11%, transparent);
+  --mc-panel: color-mix(in srgb, var(--card) 92%, var(--foreground) 4%);
+  --mc-dot: color-mix(in srgb, var(--foreground) 13%, transparent);
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  isolation: isolate;
+  overflow: hidden;
+  container: canvas / size;
+  background:
+    radial-gradient(
+      ellipse at 50% 39%,
+      color-mix(in srgb, var(--primary) 5%, transparent),
+      transparent 61%
+    ),
+    radial-gradient(var(--mc-dot) 0.85px, transparent 1px) center/22px 22px,
+    var(--background);
+}
+.mc-topbar,
+.mc-topbar h1,
+.mc-top-tools,
+.mc-funds,
+.mc-modes,
+.mc-input-row,
+.mc-submit-row,
+.mc-inline-settings,
+.mc-result-tools,
+.mc-counter,
+.mc-settings label,
+.mc-setting-fields,
+.mc-error {
+  display: flex;
+  align-items: center;
+}
+.mc-topbar {
+  padding: 20px 24px 8px;
+  gap: 5px;
+  flex: none;
+}
+.mc-topbar h1 {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  gap: 10px;
+  margin-right: 7px;
+}
+.mc-topbar h1 > svg {
+  color: var(--primary);
+  width: 21px;
+}
+.mc-top-tools {
+  margin-left: auto;
+  gap: 14px;
+}
+.mc-top-tools .mc-history {
+  font-size: 13px;
+  background: var(--background);
+  color: var(--muted-foreground);
+  gap: 7px;
+}
+.mc-top-tools .mc-history:hover {
+  color: var(--foreground);
+}
+.mc-funds {
+  gap: 7px;
+  background: var(--card);
+  font-size: 12px;
+  border: 1px solid var(--mc-stroke);
+  border-radius: 12px;
+  padding: 5px 7px 5px 12px;
+  min-height: 36px;
+  white-space: nowrap;
+}
+.mc-funds b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  max-width: 150px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.mc-funds span {
+  color: var(--muted-foreground);
+}
+.mc-funds svg {
+  width: 16px;
+  height: 16px;
+  color: var(--primary);
+}
+.mc-funds svg:last-child {
+  width: 22px;
+  height: 22px;
+  padding: 4px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  margin-left: 2px;
+}
+.mc-funds:hover,
+.mc-model:hover {
+  border-color: var(--primary);
+}
+.mc-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.mc-inspire {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 4.4cqh, 48px);
+  padding: 10px 16px;
+  text-align: center;
+}
+.mc-inspire h2 {
+  font-size: clamp(24px, 3cqw, 36px);
+  font-weight: 640;
+  letter-spacing: -0.045em;
+  line-height: 1.3;
+}
+.mc-inspire p {
+  font-size: 13px;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.mc-samples {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  isolation: isolate;
+  margin: 8px 0;
+}
+.mc-samples .mc-sample {
+  position: relative;
+  width: clamp(95px, min(22cqw, 28cqh), 242px);
+  height: auto;
+  aspect-ratio: 1.32;
+  border: 1px solid #ffffff38;
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  color: white;
+  box-shadow: 0 12px 30px #0003;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.mc-sample:nth-child(1) {
+  transform: rotate(-7deg) translateX(2.5%);
+}
+.mc-sample:nth-child(2) {
+  transform: translateY(-6%);
+  z-index: 2;
+}
+.mc-sample:nth-child(3) {
+  transform: rotate(7deg) translateX(-2.5%);
+}
+.mc-sample img,
+.mc-sample::before,
+.mc-sample::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mc-sample::after {
+  content: '';
+  background: linear-gradient(
+    180deg,
+    transparent 28%,
+    #09050620 50%,
+    #090506d6
+  );
+  pointer-events: none;
+}
+.mc-sample:hover,
+.mc-sample:focus-visible {
+  z-index: 3;
+  transform: translateY(-13%) scale(1.04);
+  box-shadow: 0 20px 36px #0004;
+  color: #fff;
+}
+.mc-example-label {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 15px 17px;
+  font-size: 14px;
+  font-weight: 600;
+  text-shadow: 0 1px 5px #0007;
+}
+.mc-example-go {
+  position: absolute;
+  z-index: 1;
+  bottom: 17px;
+  right: 15px;
+}
+.mc-sample:first-child .mc-example-go {
+  right: 26px;
+}
+.mc-sample:last-child .mc-example-label {
+  margin-left: clamp(17px, 3cqw, 26px);
+}
+:root:not(:lang(zh)) .mc-example-go {
+  display: none;
+}
+:root:not(:lang(zh)) .mc-example-label {
+  white-space: normal;
+  text-wrap: balance;
+  line-height: 1.25;
+  text-align: start;
+  margin-right: 12px;
+}
+.mc-split {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 49%;
+  border-right: 1px solid #fff9;
+  backdrop-filter: blur(3px);
+}
+.mc-split svg {
+  background: #14141590;
+  padding: 4px;
+  border-radius: 50%;
+  position: absolute;
+  right: -12px;
+  top: 35%;
+  width: 24px !important;
+  height: 24px !important;
+}
+.mc-dock {
+  position: relative;
+  width: min(840px, calc(100% - 52px));
+  margin: 10px auto clamp(16px, 4cqh, 48px);
+  z-index: 4;
+  flex: none;
+}
+.mc-compose {
+  background: var(--mc-panel);
+  box-shadow:
+    inset 0 1px 0 #fff1,
+    0 16px 44px #0002;
+  border-radius: 23px;
+  backdrop-filter: blur(22px);
+  border: 1px solid color-mix(in srgb, var(--foreground) 15%, transparent);
+  padding: 12px 16px 15px;
+  transition: border-color 0.18s;
+}
+.mc-compose:focus-within {
+  border-color: color-mix(in srgb, var(--primary) 52%, transparent);
+}
+.mc-modes {
+  gap: 5px;
+}
+.mc-modes button {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  font-weight: 530;
+  padding: 0 11px;
+  height: 32px;
+  gap: 6px;
+}
+.mc-modes button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--primary) 13%, transparent);
+  color: var(--primary);
+}
+.mc-modes .mc-clear {
+  margin-left: auto;
+  padding: 0;
+}
+.mc-input-row {
+  gap: 12px;
+  padding: 16px 3px 12px;
+  align-items: flex-start;
+}
+.mc-input-row textarea {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  height: clamp(54px, 8cqh, 98px);
+  line-height: 1.6;
+  resize: none;
+  font-size: 15px;
+  padding: 2px 1px;
+  min-height: 0;
+  border-radius: 0;
+}
+.mc-input-row p {
+  color: var(--muted-foreground);
+  min-height: 50px;
+}
+.mc-input-row .mc-add,
+.mc-input-row .mc-thumbnail {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  padding: 0;
+  color: var(--muted-foreground);
+}
+.mc-input-row .mc-add {
+  background: color-mix(in srgb, var(--foreground) 3%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--foreground) 28%, transparent);
+}
+.mc-add span {
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  color: var(--primary);
+}
+.mc-add svg,
+.mc-thumbnail svg:first-child {
+  height: 21px !important;
+  width: 21px !important;
+}
+.mc-input-row .mc-add:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.mc-thumbnail img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.mc-thumbnail svg:last-child {
+  position: absolute;
+  right: -4px;
+  top: -4px;
+  background: var(--card);
+  border-radius: 50%;
+  padding: 2px;
+  box-shadow: 0 0 0 1px var(--border);
+}
+.mc-submit-row,
+.mc-inline-settings,
+.mc-setting-fields {
+  gap: 7px;
+}
+.mc-submit-row .mc-choice,
+.mc-inline-settings select {
+  background: color-mix(in srgb, var(--foreground) 3%, transparent);
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--mc-stroke);
+  font-size: 13px;
+}
+.mc-submit-row .mc-model {
+  min-width: 0;
+  max-width: 240px;
+  flex-shrink: 1;
+  padding-inline: 11px;
+  gap: 8px;
+}
+.mc-model span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.mc-model svg:first-child {
+  color: var(--primary);
+}
+.mc-submit-row .mc-advanced {
+  position: relative;
+  width: 34px;
+}
+.mc-advanced b {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+  right: 1px;
+  top: 0;
+}
+.mc-submit-row .mc-generate {
+  margin-left: auto;
+  font-size: 14px;
+  gap: 8px;
+  min-width: 116px;
+  height: 39px;
+  color: #fff;
+  border: 1px solid #ffab7640;
+  background: linear-gradient(110deg, #fa8136, #f5531c);
+  box-shadow: 0 3px 14px #ed592225;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.mc-generate:hover {
+  filter: brightness(1.09);
+}
+.mc-error {
+  font-size: 13px;
+  gap: 8px;
+  border: 1px solid var(--mc-stroke);
+  background: var(--card);
+  padding: 9px 14px;
+  border-radius: 14px;
+  margin: 0 auto 8px;
+}
+.mc-error span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.mc-error a,
+.mc-check a,
+.mc-pending a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.mc-flow.react-flow {
+  --xy-controls-button-background-color: var(--card);
+  --xy-controls-button-color: var(--foreground);
+  --xy-controls-button-border-color: var(--border);
+  --xy-background-pattern-dots-color-default: var(--mc-dot);
+}
+.mc-flow .react-flow__controls {
+  border-radius: 12px;
+  box-shadow: 0 4px 16px #0002;
+}
+.mc-flow .react-flow__controls button {
+  width: 31px;
+  height: 31px;
+}
+.mc-flow .react-flow__attribution {
+  font-size: 9px;
+  opacity: 0.6;
+}
+.mc-flow .mc-card {
+  width: 326px;
+  border-radius: 17px;
+  box-shadow: 0 12px 42px #0002;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  gap: 0;
+}
+.mc-flow .selected .mc-card {
+  border-color: var(--primary);
+}
+.mc-flow .react-flow__handle {
+  background: var(--primary);
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--background);
+}
+.mc-card header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 12px;
+  min-height: 42px;
+}
+.mc-card header > svg {
+  color: var(--primary);
+  width: 16px;
+}
+.mc-card header strong {
+  flex: 1;
+  min-width: 0;
+  font-weight: 550;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mc-pending,
+.mc-result {
+  position: relative;
+  background: color-mix(in srgb, var(--background) 88%, var(--foreground) 3%);
+  border-radius: 10px;
+  margin: 0 8px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.mc-pending {
+  padding: 18px 10px;
+  min-height: 172px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.mc-pending svg {
+  color: var(--primary);
+}
+.mc-result img,
+.mc-result video {
+  display: block;
+  width: 100%;
+  height: 195px;
+  object-fit: contain;
+  background: #08080a;
+}
+.mc-result .mc-expand {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #0008;
+  color: #fff;
+}
+.mc-result-tools {
+  gap: 2px;
+  padding: 6px 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.mc-result-tools button:first-child {
+  margin-right: auto;
+}
+.mc-counter {
+  font-size: 11px;
+}
+.mc-spent {
+  padding: 0 15px 9px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+.mc-full :is(video, img) {
+  display: block;
+  margin: auto;
+  max-height: 67dvh;
+  max-width: 100%;
+  border-radius: 10px;
+}
+.mc-search {
+  display: flex;
+  position: relative;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.mc-search svg {
+  width: 17px;
+  position: absolute;
+  left: 12px;
+  color: var(--muted-foreground);
+}
+.mc-search input {
+  padding-inline-start: 38px;
+  height: 40px;
+}
+.mc-options {
+  max-height: min(50dvh, 475px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 3px;
+}
+.mc-options button,
+.mc-records button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: auto;
+  text-align: left;
+  gap: 12px;
+  padding: 10px;
+}
+.mc-options button > span:not(:first-child),
+.mc-records button span {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 2px;
+}
+.mc-options strong,
+.mc-records strong {
+  font-size: 14px;
+  font-weight: 560;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mc-options small,
+.mc-records small {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mc-options button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--primary);
+}
+.mc-model-glyph {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  width: 32px;
+  border-radius: 10px;
+  background: var(--muted);
+  color: var(--foreground);
+}
+.mc-settings,
+.mc-records,
+.mc-check {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mc-settings p,
+.mc-records p,
+.mc-check p {
+  font-size: 13px;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.mc-settings label {
+  font-weight: 600;
+  gap: 6px;
+}
+.mc-settings label svg {
+  width: 16px;
+}
+.mc-settings .mc-upload {
+  height: 103px;
+  flex-direction: column;
+  gap: 5px;
+  border-style: dashed;
+}
+.mc-settings .mc-upload small {
+  color: var(--muted-foreground);
+}
+.mc-settings .mc-upload svg {
+  color: var(--primary);
+  width: 24px;
+  height: 24px;
+}
+.mc-setting-fields {
+  flex-wrap: wrap;
+}
+.mc-setting-fields:empty {
+  display: none;
+}
+.mc-check {
+  padding: 8px 0 4px;
+}
+.mc-check > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.mc-check strong {
+  font-weight: 600;
+  text-align: end;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+.mc-check strong.text-primary {
+  color: var(--primary);
+  font-size: 18px;
+}
+@container canvas (max-width:800px) {
+  .mc-topbar {
+    padding: 14px 14px 6px;
+  }
+  .mc-dock {
+    width: calc(100% - 28px);
+    margin-bottom: 15px;
+  }
+  .mc-example-label {
+    font-size: 13px;
+    margin-left: 12px;
+    gap: 5px;
+  }
+  .mc-example-go {
+    display: none;
+  }
+  .mc-inline-settings {
+    display: none;
+  }
+}
+@container canvas (max-width:610px) {
+  .mc-topbar {
+    gap: 1px;
+  }
+  .mc-topbar h1 {
+    font-size: 15px;
+    gap: 7px;
+    margin-right: 2px;
+  }
+  .mc-topbar h1 > svg {
+    width: 18px;
+  }
+  .mc-top-tools {
+    gap: 3px;
+  }
+  .mc-top-tools .mc-history {
+    height: 30px;
+    width: 30px;
+    padding: 0;
+  }
+  .mc-top-tools .mc-history span,
+  .mc-funds span {
+    display: none;
+  }
+  .mc-funds {
+    font-size: 12px;
+    min-height: 32px;
+    padding: 4px 6px 4px 9px;
+    gap: 4px;
+  }
+  .mc-funds b {
+    max-width: 94px;
+  }
+  .mc-funds svg:last-child {
+    width: 19px;
+    height: 19px;
+  }
+  .mc-inspire {
+    gap: 26px;
+  }
+  .mc-inspire h2 {
+    font-size: 22px;
+  }
+  .mc-inspire p {
+    font-size: 12px;
+    max-width: 260px;
+  }
+  .mc-samples .mc-sample {
+    width: 29cqw;
+    aspect-ratio: 0.8;
+    border-radius: 14px;
+  }
+  .mc-example-label {
+    margin: 0 0 12px 10px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .mc-example-label svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+  .mc-dock {
+    width: calc(100% - 20px);
+    margin-bottom: 10px;
+  }
+  .mc-compose {
+    padding: 9px 10px 11px;
+    border-radius: 19px;
+  }
+  .mc-modes {
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .mc-modes button {
+    padding: 0 9px;
+    font-size: 12px;
+    height: 30px;
+    gap: 5px;
+  }
+  .mc-input-row {
+    padding: 14px 2px 11px;
+    gap: 9px;
+  }
+  .mc-input-row .mc-add,
+  .mc-input-row .mc-thumbnail {
+    height: 43px;
+    width: 43px;
+  }
+  .mc-input-row textarea {
+    font-size: 16px;
+    height: 76px;
+  }
+  .mc-submit-row {
+    gap: 5px;
+  }
+  .mc-submit-row .mc-generate {
+    min-width: 80px;
+    padding-inline: 12px;
+    height: 36px;
+    font-size: 13px;
+  }
+  .mc-submit-row .mc-model {
+    padding-inline: 9px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .mc-flow .react-flow__controls {
+    left: 0;
+    bottom: 0;
+    margin: 3px;
+  }
+  .mc-flow .react-flow__controls button {
+    width: 25px;
+    height: 28px;
+  }
+  .mc-settings .mc-upload {
+    height: 95px;
+  }
+  :root:not(:lang(zh)) .mc-example-label {
+    white-space: normal;
+    line-height: 1.3;
+    text-align: start;
+    margin-inline: 8px;
+  }
+  :root:not(:lang(zh)) .mc-example-label svg {
+    display: none;
+  }
+}
+@container canvas (max-width:380px) {
+  .mc-modes button {
+    padding: 0 6px;
+  }
+  .mc-modes .mc-clear {
+    display: none;
+  }
+  .mc-submit-row .mc-model svg:first-child {
+    display: none;
+  }
+  .mc-example-label {
+    margin-left: 7px;
+    font-size: 11px;
+  }
+  .mc-example-label svg {
+    display: none;
+  }
+  .mc-topbar h1 > svg {
+    display: none;
+  }
+}
+@container canvas (max-height:570px) {
+  .mc-topbar {
+    padding-top: 6px;
+  }
+  .mc-inspire {
+    gap: 13px;
+  }
+  .mc-inspire p {
+    display: none;
+  }
+  .mc-inspire h2 {
+    font-size: 19px;
+  }
+  .mc-samples .mc-sample {
+    height: min(23cqh, 112px);
+  }
+  .mc-dock {
+    margin-bottom: 7px;
+  }
+  .mc-input-row {
+    padding-block: 8px;
+  }
+  .mc-input-row textarea {
+    height: 49px;
+  }
+}
+@container canvas (max-height:425px) {
+  .mc-inspire h2,
+  .mc-inspire p,
+  .mc-topbar h1 svg {
+    display: none;
+  }
+  .mc-inspire {
+    overflow-y: auto;
+    max-height: 100%;
+  }
+  .mc-topbar {
+    padding-block: 3px;
+  }
+  .mc-dock {
+    margin-top: 2px;
+  }
+  .mc-samples .mc-sample {
+    height: 19cqh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc-sample {
+    transition: none !important;
+  }
+}

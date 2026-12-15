@@ -94,6 +94,27 @@ function sidebarFor(admin?: object, user?: object, canConfigure = true) {
   return result
 }
 
+describe('creation sidebar visibility', () => {
+  it('lists Canvas before the existing chat presets under Creation', () => {
+    const { result } = sidebarFor()
+    const group = result.current.find((item) => item.id === 'chat')
+    expect(group?.title).toBe('Creation')
+    expect(group?.items[0]).toMatchObject({
+      title: 'Canvas',
+      url: '/playground',
+    })
+    expect(group?.items[1]).toMatchObject({
+      title: 'Chat',
+      type: 'chat-presets',
+    })
+  })
+  it('keeps the playground permission independent of chat presets', () => {
+    const { result } = sidebarFor(undefined, { chat: { playground: false } })
+    const group = result.current.find((item) => item.id === 'chat')
+    expect(group?.items.map((item) => item.title)).toEqual(['Chat'])
+  })
+})
+
 describe('security sidebar visibility', () => {
   it('old configurations show Security & Access immediately after Profile and keep API Keys', () => {
     const { result } = sidebarFor(

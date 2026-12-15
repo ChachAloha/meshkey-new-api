@@ -18,7 +18,12 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { describe, it, expect } from 'vitest'
 
-import { mediaEndpoint, mediaSample, sampleBody } from '../lib/media-samples'
+import {
+  canvasDraftForModel,
+  mediaEndpoint,
+  mediaSample,
+  sampleBody,
+} from '../lib/media-samples'
 import type { PricingModel } from '../types'
 
 const video: PricingModel = {
@@ -32,6 +37,36 @@ const video: PricingModel = {
   supported_endpoint_types: ['openai', 'APIPod Videos', 'openai-video'],
 }
 const base = 'https://meshkey.ai'
+describe('Canvas model handoff', () => {
+  it('chooses media and upscaling modes by supported endpoint and capabilities', () => {
+    expect(canvasDraftForModel(video)).toEqual({
+      model: video.model_name,
+      kind: 'video',
+    })
+    const image = {
+      ...video,
+      model_name: 'gpt-image-2',
+      supported_endpoint_types: ['APIPod Images'],
+    }
+    expect(canvasDraftForModel(image)).toEqual({
+      model: 'gpt-image-2',
+      kind: 'image',
+    })
+    expect(
+      canvasDraftForModel({
+        ...image,
+        model_name: 'nano-banana-3',
+        tags: '图像,超分辨率',
+      })
+    ).toEqual({ model: 'nano-banana-3', kind: 'upscale' })
+  })
+  it('omits the canvas action for unrelated endpoints', () => {
+    expect(
+      canvasDraftForModel({ ...video, supported_endpoint_types: ['openai'] })
+    ).toBeNull()
+  })
+})
+
 describe('Media API examples', () => {
   it('selects native task endpoints ahead of legacy aliases', () => {
     expect(mediaEndpoint(video)).toBe('/apipod/v1/videos')

@@ -1,0 +1,3790 @@
+{
+  "models": [
+    {
+      "id": "gpt-image-2",
+      "name": "GPT Image 2",
+      "provider": "OPENAI",
+      "docs": "docs/zh-CN/gpt-image-2/gpt-image-2"
+    },
+    {
+      "id": "gpt-image-2-1k",
+      "name": "GPT Image 2 1K",
+      "provider": "OPENAI",
+      "docs": "docs/zh-CN/gpt-image-2/gpt-image-2-1k"
+    },
+    {
+      "id": "gpt-image-2-fast",
+      "name": "GPT Image 2 Fast",
+      "provider": "OPENAI",
+      "docs": "docs/zh-CN/gpt-image-2/gpt-image-2-fast"
+    },
+    {
+      "id": "gpt-image-2-lite",
+      "name": "GPT Image 2 Lite",
+      "provider": "OPENAI",
+      "docs": "docs/zh-CN/gpt-image-2/gpt-image-2-lite"
+    },
+    {
+      "id": "gpt-image-2.5-flare",
+      "name": "GPT Image 2.5 Flare",
+      "provider": "OPENAI",
+      "docs": "docs/zh-CN/gpt-image-2.5/gpt-image-2.5-flare",
+      "profile": "gpt-image-2"
+    },
+    {
+      "id": "gpt-image-2.5-flare-lite",
+      "name": "GPT Image 2.5 Flare Lite",
+      "provider": "OPENAI",
+      "docs": "docs/zh-CN/gpt-image-2.5/gpt-image-2.5-flare-lite",
+      "profile": "gpt-image-2"
+    },
+    {
+      "id": "gpt-image-2.5-sunburst",
+      "name": "GPT Image 2.5 Sunburst",
+      "provider": "OPENAI",
+      "docs": "docs/zh-CN/gpt-image-2.5/gpt-image-2.5-sunburst",
+      "profile": "gpt-image-2"
+    },
+    {
+      "id": "gpt-image-2.5-sunburst-lite",
+      "name": "GPT Image 2.5 Sunburst Lite",
+      "provider": "OPENAI",
+      "docs": "docs/zh-CN/gpt-image-2.5/gpt-image-2.5-sunburst-lite",
+      "profile": "gpt-image-2"
+    },
+    {
+      "id": "gpt-image-2.6-flare",
+      "name": "GPT Image 2.6 Flare Official",
+      "provider": "OPENAI",
+      "docs": "docs/zh-CN/gpt-image-2.6/gpt-image-2.6-flare"
+    },
+    {
+      "id": "gpt-image-2.6-flare-hd",
+      "name": "GPT Image 2.6 Flare HD",
+      "provider": "OPENAI",
+      "docs": "docs/zh-CN/gpt-image-2.6/gpt-image-2.6-flare-hd"
+    },
+    {
+      "id": "gpt-image-2.6-flare-lite",
+      "name": "GPT Image 2.6 Flare Lite",
+      "provider": "OPENAI",
+      "docs": "docs/zh-CN/gpt-image-2.6/gpt-image-2.6-flare-lite"
+    },
+    {
+      "id": "gpt-image-2.6-sunburst",
+      "name": "GPT Image 2.6 Sunburst Official",
+      "provider": "OPENAI",
+      "docs": "docs/zh-CN/gpt-image-2.6/gpt-image-2.6-sunburst",
+      "profile": "gpt-image-2.6-flare"
+    },
+    {
+      "id": "gpt-image-2.6-sunburst-hd",
+      "name": "GPT Image 2.6 Sunburst HD",
+      "provider": "OPENAI",
+      "docs": "docs/zh-CN/gpt-image-2.6/gpt-image-2.6-sunburst-hd",
+      "profile": "gpt-image-2.6-flare-hd"
+    },
+    {
+      "id": "gpt-image-2.6-sunburst-lite",
+      "name": "GPT Image 2.6 Sunburst Lite",
+      "provider": "OPENAI",
+      "docs": "docs/zh-CN/gpt-image-2.6/gpt-image-2.6-sunburst-lite",
+      "profile": "gpt-image-2.6-flare-lite"
+    },
+    {
+      "id": "nano-banana-2",
+      "name": "Nano Banana 2",
+      "provider": "Google",
+      "docs": "docs/zh-CN/nano-banana/nano-banana-2"
+    },
+    {
+      "id": "nano-banana-2-lite",
+      "name": "Nano Banana 2 Lite",
+      "provider": "Google",
+      "docs": "docs/zh-CN/nano-banana/nano-banana-2-lite"
+    },
+    {
+      "id": "nano-banana-2.1",
+      "name": "Nano Banana 2.1",
+      "provider": "Google",
+      "docs": "docs/zh-CN/nano-banana/nano-banana-2.1"
+    },
+    {
+      "id": "nano-banana-3",
+      "name": "Nano Banana 3",
+      "provider": "Google",
+      "docs": "docs/zh-CN/nano-banana/nano-banana-3"
+    },
+    {
+      "id": "nano-banana-pro",
+      "name": "Nano Banana Pro",
+      "provider": "Google",
+      "docs": "docs/zh-CN/nano-banana/nano-banana-pro"
+    },
+    {
+      "id": "qwen-image-2.1-pro",
+      "name": "Qwen Image 2.1 Pro",
+      "provider": "Alibaba",
+      "docs": "docs/zh-CN/qwen-image/qwen-image-2.1-pro"
+    },
+    {
+      "id": "qwen-image-2.1-turbo",
+      "name": "Qwen Image 2.1 Turbo",
+      "provider": "Alibaba",
+      "docs": "docs/zh-CN/qwen-image/qwen-image-2.1-turbo",
+      "profile": "qwen-image-2.1-pro"
+    },
+    {
+      "id": "qwen-image-3.0",
+      "name": "Qwen Image 3.0",
+      "provider": "Alibaba",
+      "docs": "docs/zh-CN/qwen-image/qwen-image-3.0",
+      "profile": "qwen-image-2.1-pro"
+    },
+    {
+      "id": "qwen-image-3.0-pro",
+      "name": "Qwen Image 3.0 Pro",
+      "provider": "Alibaba",
+      "docs": "docs/zh-CN/qwen-image/qwen-image-3.0-pro",
+      "profile": "qwen-image-2.1-pro"
+    },
+    {
+      "id": "qwen-image-edit-spicy",
+      "name": "Qwen Image Edit Spicy (18+)",
+      "provider": "Alibaba",
+      "docs": "models/qwen-image-spicy/qwen-image-edit-spicy"
+    },
+    {
+      "id": "seedream-5.0-flash",
+      "name": "Seedream 5.0 Flash",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedream/5-0-flash-text-to-image"
+    },
+    {
+      "id": "seedream-5.0-flash-edit",
+      "name": "Seedream 5.0 Flash Edit",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedream/5-0-flash-image-to-image"
+    },
+    {
+      "id": "seedream-5.0-flash-layer",
+      "name": "Seedream 5.0 Flash Layer",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedream/5-0-flash-layer"
+    },
+    {
+      "id": "seedream-5.0-pro",
+      "name": "Seedream 5.0 Pro",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedream/5-0-pro-text-to-image",
+      "profile": "seedream-5.0-flash"
+    },
+    {
+      "id": "seedream-5.0-pro-edit",
+      "name": "Seedream 5.0 Pro Edit",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedream/5-0-pro-image-to-image",
+      "profile": "seedream-5.0-flash-edit"
+    },
+    {
+      "id": "seedream-5.0-pro-layer",
+      "name": "Seedream 5.0 Pro Layer",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedream/5-0-pro-layer",
+      "profile": "seedream-5.0-flash-layer"
+    },
+    {
+      "id": "seedream-5.5",
+      "name": "Seedream 5.5 Text to Image",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedream/5-5-text-to-image"
+    },
+    {
+      "id": "seedream-5.5-edit",
+      "name": "Seedream 5.5 Edit",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedream/5-5-image-to-image"
+    },
+    {
+      "id": "seedream-5.5-layer",
+      "name": "Seedream 5.5 Layer",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedream/5-5-layer"
+    },
+    {
+      "id": "seedream-5.5-spicy",
+      "name": "Seedream 5.5 Spicy (18+)",
+      "provider": "ByteDance",
+      "docs": "models/seedream-5.5-spicy/seedream-5.5-spicy",
+      "profile": "seedream-5.5"
+    },
+    {
+      "id": "seedream-5.5-spicy-edit",
+      "name": "Seedream 5.5 Spicy Edit (18+)",
+      "provider": "ByteDance",
+      "docs": "models/seedream-5.5-spicy/seedream-5.5-spicy-edit",
+      "profile": "seedream-5.5-edit"
+    },
+    {
+      "id": "wan2.7-image",
+      "name": "WAN 2.7 Text to Image",
+      "provider": "Alibaba",
+      "docs": "docs/zh-CN/wan/2-7-text-to-image"
+    },
+    {
+      "id": "wan2.7-image-edit",
+      "name": "WAN 2.7 Image Edit",
+      "provider": "Alibaba",
+      "docs": "docs/zh-CN/wan/2-7-image-to-image"
+    },
+    {
+      "id": "wan2.7-image-pro",
+      "name": "WAN 2.7 Text to Image Pro",
+      "provider": "Alibaba",
+      "docs": "docs/zh-CN/wan/2-7-text-to-image-pro"
+    },
+    {
+      "id": "wan2.7-image-pro-edit",
+      "name": "WAN 2.7 Image Edit Pro",
+      "provider": "Alibaba",
+      "docs": "docs/zh-CN/wan/2-7-image-to-image-pro"
+    },
+    {
+      "id": "wan2.7-image-pro-spicy",
+      "name": "Wan 2.7 Image Pro Spicy (18+)",
+      "provider": "Alibaba",
+      "docs": "models/wan2.7-image-spicy/wan2.7-image-pro-spicy"
+    },
+    {
+      "id": "wan2.7-image-pro-spicy-edit",
+      "name": "Wan 2.7 Image Pro Spicy Edit (18+)",
+      "provider": "Alibaba",
+      "docs": "models/wan2.7-image-spicy/wan2.7-image-pro-spicy-edit"
+    },
+    {
+      "id": "wan2.7-image-spicy",
+      "name": "Wan 2.7 Image Spicy (18+)",
+      "provider": "Alibaba",
+      "docs": "models/wan2.7-image-spicy/wan2.7-image-spicy"
+    },
+    {
+      "id": "wan2.7-image-spicy-edit",
+      "name": "Wan 2.7 Image Spicy Edit (18+)",
+      "provider": "Alibaba",
+      "docs": "models/wan2.7-image-spicy/wan2.7-image-spicy-edit"
+    },
+    {
+      "id": "z-image-spicy",
+      "name": "Z-Image Spicy (18+)",
+      "provider": "Alibaba",
+      "docs": "models/qwen-image-spicy/z-image-spicy"
+    },
+    {
+      "id": "z-image-spicy-pro",
+      "name": "Z-Image Spicy Pro (18+)",
+      "provider": "Alibaba",
+      "docs": "models/qwen-image-spicy/z-image-spicy-pro",
+      "profile": "z-image-spicy"
+    },
+    {
+      "id": "gemini-omni-extend",
+      "name": "Gemini Omni Extend",
+      "provider": "Google",
+      "docs": "docs/zh-CN/gemini-omni/gemini-omni-extend"
+    },
+    {
+      "id": "gemini-omni-flash-1.1-extend",
+      "name": "Gemini Omni Flash 1.1 Video Extend",
+      "provider": "Google",
+      "docs": "models/gemini-omni-flash-1.1/gemini-omni-flash-1.1-extend"
+    },
+    {
+      "id": "gemini-omni-flash-1.1-i2v",
+      "name": "Gemini Omni Flash 1.1 Image to Video",
+      "provider": "Google",
+      "docs": "models/gemini-omni-flash-1.1/gemini-omni-flash-1.1-i2v"
+    },
+    {
+      "id": "gemini-omni-flash-1.1-lite-i2v",
+      "name": "Gemini Omni Flash 1.1 Lite Image to Video",
+      "provider": "Google",
+      "docs": "docs/zh-CN/gemini-omni-flash-1.1-lite/gemini-omni-flash-1.1-lite-i2v"
+    },
+    {
+      "id": "gemini-omni-flash-1.1-lite-r2v",
+      "name": "Gemini Omni Flash 1.1 Lite Reference to Video",
+      "provider": "Google",
+      "docs": "docs/zh-CN/gemini-omni-flash-1.1-lite/gemini-omni-flash-1.1-lite-r2v",
+      "profile": "gemini-omni-flash-1.1-lite-i2v"
+    },
+    {
+      "id": "gemini-omni-flash-1.1-lite-t2v",
+      "name": "Gemini Omni Flash 1.1 Lite Text to Video",
+      "provider": "Google",
+      "docs": "docs/zh-CN/gemini-omni-flash-1.1-lite/gemini-omni-flash-1.1-lite-t2v"
+    },
+    {
+      "id": "gemini-omni-flash-1.1-r2v",
+      "name": "Gemini Omni Flash 1.1 Reference to Video",
+      "provider": "Google",
+      "docs": "models/gemini-omni-flash-1.1/gemini-omni-flash-1.1-r2v",
+      "profile": "gemini-omni-flash-1.1-i2v"
+    },
+    {
+      "id": "gemini-omni-flash-1.1-t2v",
+      "name": "Gemini Omni Flash 1.1 Text to Video",
+      "provider": "Google",
+      "docs": "models/gemini-omni-flash-1.1/gemini-omni-flash-1.1-t2v"
+    },
+    {
+      "id": "gemini-omni-flash-1.2-edit",
+      "name": "Gemini Omni Flash 1.2 Video Edit",
+      "provider": "Google",
+      "docs": "docs/zh-CN/gemini-omni-flash-1.2/gemini-omni-flash-1.2-edit"
+    },
+    {
+      "id": "gemini-omni-flash-1.2-extend",
+      "name": "Gemini Omni Flash 1.2 Video Extend",
+      "provider": "Google",
+      "docs": "docs/zh-CN/gemini-omni-flash-1.2/gemini-omni-flash-1.2-extend"
+    },
+    {
+      "id": "gemini-omni-flash-1.2-i2v",
+      "name": "Gemini Omni Flash 1.2 Image to Video",
+      "provider": "Google",
+      "docs": "docs/zh-CN/gemini-omni-flash-1.2/gemini-omni-flash-1.2-i2v"
+    },
+    {
+      "id": "gemini-omni-flash-1.2-lite-edit",
+      "name": "Gemini Omni Flash 1.2 Lite Video Edit",
+      "provider": "Google",
+      "docs": "docs/zh-CN/gemini-omni-flash-1.2-lite/gemini-omni-flash-1.2-lite-edit",
+      "profile": "gemini-omni-flash-1.2-edit"
+    },
+    {
+      "id": "gemini-omni-flash-1.2-lite-extend",
+      "name": "Gemini Omni Flash 1.2 Lite Video Extend",
+      "provider": "Google",
+      "docs": "docs/zh-CN/gemini-omni-flash-1.2-lite/gemini-omni-flash-1.2-lite-extend",
+      "profile": "gemini-omni-flash-1.2-extend"
+    },
+    {
+      "id": "gemini-omni-flash-1.2-lite-i2v",
+      "name": "Gemini Omni Flash 1.2 Lite Image to Video",
+      "provider": "Google",
+      "docs": "docs/zh-CN/gemini-omni-flash-1.2-lite/gemini-omni-flash-1.2-lite-i2v",
+      "profile": "gemini-omni-flash-1.2-i2v"
+    },
+    {
+      "id": "gemini-omni-flash-1.2-lite-r2v",
+      "name": "Gemini Omni Flash 1.2 Lite Reference to Video",
+      "provider": "Google",
+      "docs": "docs/zh-CN/gemini-omni-flash-1.2-lite/gemini-omni-flash-1.2-lite-r2v",
+      "profile": "gemini-omni-flash-1.2-i2v"
+    },
+    {
+      "id": "gemini-omni-flash-1.2-lite-t2v",
+      "name": "Gemini Omni Flash 1.2 Lite Text to Video",
+      "provider": "Google",
+      "docs": "docs/zh-CN/gemini-omni-flash-1.2-lite/gemini-omni-flash-1.2-lite-t2v"
+    },
+    {
+      "id": "gemini-omni-flash-1.2-r2v",
+      "name": "Gemini Omni Flash 1.2 Reference to Video",
+      "provider": "Google",
+      "docs": "docs/zh-CN/gemini-omni-flash-1.2/gemini-omni-flash-1.2-r2v",
+      "profile": "gemini-omni-flash-1.2-i2v"
+    },
+    {
+      "id": "gemini-omni-flash-1.2-t2v",
+      "name": "Gemini Omni Flash 1.2 Text to Video",
+      "provider": "Google",
+      "docs": "docs/zh-CN/gemini-omni-flash-1.2/gemini-omni-flash-1.2-t2v",
+      "profile": "gemini-omni-flash-1.2-lite-t2v"
+    },
+    {
+      "id": "gemini-omni-i2v",
+      "name": "Gemini Omni Image to Video",
+      "provider": "Google",
+      "docs": "docs/zh-CN/gemini-omni/gemini-omni-i2v"
+    },
+    {
+      "id": "gemini-omni-r2v",
+      "name": "Gemini Omni Reference to video",
+      "provider": "Google",
+      "docs": "docs/zh-CN/gemini-omni/gemini-omni-r2v",
+      "profile": "gemini-omni-i2v"
+    },
+    {
+      "id": "gemini-omni-t2v",
+      "name": "Gemini Omni Text to Video",
+      "provider": "Google",
+      "docs": "docs/zh-CN/gemini-omni/gemini-omni-t2v"
+    },
+    {
+      "id": "genjutsu-1.0-motion-transfer",
+      "name": "Genjutsu Motion Transfer",
+      "provider": "Higgsfield",
+      "docs": "docs/zh-CN/genjutsu/genjutsu-1-0-motion-transfer"
+    },
+    {
+      "id": "genjutsu-1.0-object-swap",
+      "name": "Genjutsu Object Swap",
+      "provider": "Higgsfield",
+      "docs": "docs/zh-CN/genjutsu/genjutsu-1-0-object-swap",
+      "profile": "genjutsu-1.0-motion-transfer"
+    },
+    {
+      "id": "genjutsu-light-1.0-object-swap",
+      "name": "Genjutsu Light Object Swap",
+      "provider": "Higgsfield",
+      "docs": "docs/zh-CN/genjutsu/genjutsu-light-1-0-object-swap"
+    },
+    {
+      "id": "grok-imagine-1.5-fast",
+      "name": "Grok Imagine Video 1.5 Fast",
+      "provider": "xAI",
+      "docs": "docs/zh-CN/grok-imagine-1-5/grok-imagine-1-5-fast"
+    },
+    {
+      "id": "grok-imagine-1.5-preview",
+      "name": "Grok Imagine Video 1.5 Preview",
+      "provider": "xAI",
+      "docs": "docs/zh-CN/grok-imagine-1-5/grok-imagine-1-5-preview"
+    },
+    {
+      "id": "grok-imagine-1.5-vip",
+      "name": "Grok Imagine Video 1.5 VIP",
+      "provider": "xAI",
+      "docs": "docs/zh-CN/grok-imagine-1-5/grok-imagine-1-5-vip"
+    },
+    {
+      "id": "grok-imagine-i2v",
+      "name": "Grok Imagine Image to Video",
+      "provider": "xAI",
+      "docs": "docs/zh-CN/grok-imagine/grok-imagine-i2v"
+    },
+    {
+      "id": "grok-imagine-t2v",
+      "name": "Grok Imagine Text to Video",
+      "provider": "xAI",
+      "docs": "docs/zh-CN/grok-imagine/grok-imagine-t2v"
+    },
+    {
+      "id": "happywan",
+      "name": "HappyWan",
+      "provider": "Alibaba",
+      "docs": "models/happywan/happywan"
+    },
+    {
+      "id": "happywan-edit",
+      "name": "HappyWan Video Edit",
+      "provider": "Alibaba",
+      "docs": "models/happywan/happywan-edit"
+    },
+    {
+      "id": "happywan-extend",
+      "name": "HappyWan Video Extend",
+      "provider": "Alibaba",
+      "docs": "models/happywan/happywan-extend"
+    },
+    {
+      "id": "happywan-i2v",
+      "name": "HappyWan Image to Video",
+      "provider": "Alibaba",
+      "docs": "models/happywan/happywan-i2v"
+    },
+    {
+      "id": "happywan-lite",
+      "name": "HappyWan Lite",
+      "provider": "Alibaba",
+      "docs": "docs/zh-CN/happywan-lite/happywan-lite"
+    },
+    {
+      "id": "happywan-prime",
+      "name": "HappyWan Prime",
+      "provider": "Alibaba",
+      "docs": "models/happywan-prime/happywan-prime"
+    },
+    {
+      "id": "happywan-prime-edit",
+      "name": "HappyWan Prime Video Edit",
+      "provider": "Alibaba",
+      "docs": "models/happywan-prime/happywan-prime-edit",
+      "profile": "happywan-edit"
+    },
+    {
+      "id": "happywan-prime-extend",
+      "name": "HappyWan Prime Video Extend",
+      "provider": "Alibaba",
+      "docs": "models/happywan-prime/happywan-prime-extend",
+      "profile": "happywan-extend"
+    },
+    {
+      "id": "happywan-prime-i2v",
+      "name": "HappyWan Prime Image to Video",
+      "provider": "Alibaba",
+      "docs": "models/happywan-prime/happywan-prime-i2v",
+      "profile": "happywan-i2v"
+    },
+    {
+      "id": "happywan-prime-lite",
+      "name": "HappyWan Prime Lite",
+      "provider": "Alibaba",
+      "docs": "docs/zh-CN/happywan-prime-lite/happywan-prime-lite"
+    },
+    {
+      "id": "happywan-prime-r2v",
+      "name": "HappyWan Prime Reference to Video",
+      "provider": "Alibaba",
+      "docs": "models/happywan-prime/happywan-prime-r2v"
+    },
+    {
+      "id": "happywan-prime-t2v",
+      "name": "HappyWan Prime Text to Video",
+      "provider": "Alibaba",
+      "docs": "models/happywan-prime/happywan-prime-t2v"
+    },
+    {
+      "id": "happywan-r2v",
+      "name": "HappyWan Reference to Video",
+      "provider": "Alibaba",
+      "docs": "models/happywan/happywan-r2v",
+      "profile": "happywan-prime-r2v"
+    },
+    {
+      "id": "happywan-t2v",
+      "name": "HappyWan Text to Video",
+      "provider": "Alibaba",
+      "docs": "models/happywan/happywan-t2v",
+      "profile": "happywan-prime-t2v"
+    },
+    {
+      "id": "heygen-avatar-6-i2v",
+      "name": "HeyGen Avatar 6 Image to Video",
+      "provider": "HeyGen",
+      "docs": "docs/zh-CN/heygen-avatar/heygen-avatar-6-i2v"
+    },
+    {
+      "id": "heygen-avatar-6-turbo-i2v",
+      "name": "HeyGen Avatar 6 Turbo Image to Video",
+      "provider": "HeyGen",
+      "docs": "docs/zh-CN/heygen-avatar/heygen-avatar-6-turbo-i2v",
+      "profile": "heygen-avatar-6-i2v"
+    },
+    {
+      "id": "heygen-avatar-6-turbo-v2v",
+      "name": "HeyGen Avatar 6 Turbo Reference Video to Video",
+      "provider": "HeyGen",
+      "docs": "docs/zh-CN/heygen-avatar/heygen-avatar-6-turbo-v2v"
+    },
+    {
+      "id": "heygen-avatar-6-v2v",
+      "name": "HeyGen Avatar 6 Reference Video to Video",
+      "provider": "HeyGen",
+      "docs": "docs/zh-CN/heygen-avatar/heygen-avatar-6-v2v",
+      "profile": "heygen-avatar-6-turbo-v2v"
+    },
+    {
+      "id": "kling-2.6-motion-control",
+      "name": "Kling 2.6 Motion Control",
+      "provider": "KLING",
+      "docs": "docs/zh-CN/kling/kling-2-6-motion-control"
+    },
+    {
+      "id": "kling-3.0-i2v",
+      "name": "Kling 3.0 Image to Video",
+      "provider": "KLING",
+      "docs": "docs/zh-CN/kling-3.0/kling-3.0-i2v"
+    },
+    {
+      "id": "kling-3.0-t2v",
+      "name": "Kling 3.0 Text to Video",
+      "provider": "KLING",
+      "docs": "docs/zh-CN/kling-3.0/kling-3.0-t2v"
+    },
+    {
+      "id": "kling-4.0-i2v",
+      "name": "Kling 4.0 Image to Video",
+      "provider": "KLING",
+      "docs": "docs/zh-CN/kling-4.0/kling-4.0-i2v"
+    },
+    {
+      "id": "kling-4.0-r2v",
+      "name": "Kling 4.0 Reference to Video",
+      "provider": "KLING",
+      "docs": "docs/zh-CN/kling-4.0/kling-4.0-r2v"
+    },
+    {
+      "id": "kling-4.0-t2v",
+      "name": "Kling 4.0 Text to Video",
+      "provider": "KLING",
+      "docs": "docs/zh-CN/kling-4.0/kling-4.0-t2v"
+    },
+    {
+      "id": "magi-2-i2v",
+      "name": "MAGI-2 Image to Video",
+      "provider": "Sand AI",
+      "docs": "docs/zh-CN/magi-2/magi-2-i2v"
+    },
+    {
+      "id": "magi-2-lite-i2v",
+      "name": "MAGI-2 Lite Image to Video",
+      "provider": "Sand AI",
+      "docs": "docs/zh-CN/magi-2-lite/magi-2-lite-i2v"
+    },
+    {
+      "id": "magi-2-lite-r2v",
+      "name": "MAGI-2 Lite Reference to Video",
+      "provider": "Sand AI",
+      "docs": "docs/zh-CN/magi-2-lite/magi-2-lite-r2v"
+    },
+    {
+      "id": "magi-2-lite-t2v",
+      "name": "MAGI-2 Lite Text to Video",
+      "provider": "Sand AI",
+      "docs": "docs/zh-CN/magi-2-lite/magi-2-lite-t2v"
+    },
+    {
+      "id": "magi-2-r2v",
+      "name": "MAGI-2 Reference to Video",
+      "provider": "Sand AI",
+      "docs": "docs/zh-CN/magi-2/magi-2-r2v"
+    },
+    {
+      "id": "magi-2-t2v",
+      "name": "MAGI-2 Text to Video",
+      "provider": "Sand AI",
+      "docs": "docs/zh-CN/magi-2/magi-2-t2v"
+    },
+    {
+      "id": "minimax-h3-i2v",
+      "name": "MiniMax H3 Image to Video",
+      "provider": "MiniMax",
+      "docs": "docs/zh-CN/minimax-h3/minimax-h3-i2v"
+    },
+    {
+      "id": "minimax-h3-lite",
+      "name": "MiniMax H3 Lite",
+      "provider": "MiniMax",
+      "docs": "docs/zh-CN/minimax-h3-lite/minimax-h3-lite"
+    },
+    {
+      "id": "minimax-h3-lite-i2v",
+      "name": "MiniMax H3 Lite Image to Video",
+      "provider": "MiniMax",
+      "docs": "docs/zh-CN/minimax-h3-lite/minimax-h3-lite-i2v"
+    },
+    {
+      "id": "minimax-h3-lite-r2v",
+      "name": "MiniMax H3 Lite Reference to Video",
+      "provider": "MiniMax",
+      "docs": "docs/zh-CN/minimax-h3-lite/minimax-h3-lite-r2v"
+    },
+    {
+      "id": "minimax-h3-lite-t2v",
+      "name": "MiniMax H3 Lite Text to Video",
+      "provider": "MiniMax",
+      "docs": "docs/zh-CN/minimax-h3-lite/minimax-h3-lite-t2v"
+    },
+    {
+      "id": "minimax-h3-max-i2v",
+      "name": "MiniMax H3 Max Image to Video",
+      "provider": "fal.ai",
+      "docs": "docs/zh-CN/minimax-h3-max/minimax-h3-max-i2v"
+    },
+    {
+      "id": "minimax-h3-max-lip-sync",
+      "name": "MiniMax H3 Max Lip Sync",
+      "provider": "fal.ai",
+      "docs": "docs/zh-CN/minimax-h3-max/minimax-h3-max-lip-sync"
+    },
+    {
+      "id": "minimax-h3-max-r2v",
+      "name": "MiniMax H3 Max Reference to Video",
+      "provider": "fal.ai",
+      "docs": "docs/zh-CN/minimax-h3-max/minimax-h3-max-r2v"
+    },
+    {
+      "id": "minimax-h3-max-t2v",
+      "name": "MiniMax H3 Max Text to Video",
+      "provider": "fal.ai",
+      "docs": "docs/zh-CN/minimax-h3-max/minimax-h3-max-t2v"
+    },
+    {
+      "id": "minimax-h3-r2v",
+      "name": "MiniMax H3 Reference to Video",
+      "provider": "MiniMax",
+      "docs": "docs/zh-CN/minimax-h3/minimax-h3-r2v"
+    },
+    {
+      "id": "minimax-h3-t2v",
+      "name": "MiniMax H3 Text to Video",
+      "provider": "MiniMax",
+      "docs": "docs/zh-CN/minimax-h3/minimax-h3-t2v"
+    },
+    {
+      "id": "motion-control-m1",
+      "name": "Motion Control",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/motion-control/motion-control-m1"
+    },
+    {
+      "id": "muse-video-i2v",
+      "name": "Muse Video Image to Video",
+      "provider": "Meta",
+      "docs": "docs/zh-CN/muse-video/muse-video-i2v"
+    },
+    {
+      "id": "muse-video-r2v",
+      "name": "Muse Video Reference to Video",
+      "provider": "Meta",
+      "docs": "docs/zh-CN/muse-video/muse-video-r2v"
+    },
+    {
+      "id": "muse-video-t2v",
+      "name": "Muse Video Text to Video",
+      "provider": "Meta",
+      "docs": "docs/zh-CN/muse-video/muse-video-t2v"
+    },
+    {
+      "id": "seedance-1.0-lite-i2v",
+      "name": "Seedance 1.0 Lite Image to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/seedance-1-0-lite-i2v"
+    },
+    {
+      "id": "seedance-1.0-lite-i2v-ref",
+      "name": "Seedance 1.0 Lite Image to Video Reference",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/seedance-1-0-lite-i2v-ref"
+    },
+    {
+      "id": "seedance-1.0-lite-t2v",
+      "name": "Seedance 1.0 Lite Text to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/seedance-1-0-lite-t2v"
+    },
+    {
+      "id": "seedance-1.0-pro-fast-i2v",
+      "name": "Seedance 1.0 Pro Fast Image to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/seedance-1-0-pro-fast-i2v"
+    },
+    {
+      "id": "seedance-1.0-pro-fast-t2v",
+      "name": "Seedance 1.0 Pro Fast Text to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/seedance-1-0-pro-fast-t2v"
+    },
+    {
+      "id": "seedance-1.0-pro-i2v",
+      "name": "Seedance 1.0 Pro Image to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/seedance-1-0-pro-i2v"
+    },
+    {
+      "id": "seedance-1.0-pro-t2v",
+      "name": "Seedance 1.0 Pro Text to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/seedance-1-0-pro-t2v",
+      "profile": "seedance-1.0-pro-fast-t2v"
+    },
+    {
+      "id": "seedance-2.0-fast-i2v",
+      "name": "Seedance 2.0 Fast Image to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-0-fast-image-to-video"
+    },
+    {
+      "id": "seedance-2.0-fast-lite-i2v",
+      "name": "Seedance 2.0 Fast Image to Video(Lite)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.0-fast-lite/seedance-2.0-fast-lite-i2v"
+    },
+    {
+      "id": "seedance-2.0-fast-lite-r2v",
+      "name": "Seedance 2.0 Fast Reference to Video(Lite)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.0-fast-lite/seedance-2.0-fast-lite-r2v"
+    },
+    {
+      "id": "seedance-2.0-fast-lite-t2v",
+      "name": "Seedance 2.0 Fast Text to Video(Lite)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.0-fast-lite/seedance-2.0-fast-lite-t2v"
+    },
+    {
+      "id": "seedance-2.0-fast-r2v",
+      "name": "Seedance 2.0 Fast Reference to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-0-fast-reference-to-video"
+    },
+    {
+      "id": "seedance-2.0-fast-t2v",
+      "name": "Seedance 2.0 Fast Text to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-0-fast-text-to-video"
+    },
+    {
+      "id": "seedance-2.0-i2v",
+      "name": "Seedance 2.0 Image to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-0-image-to-video"
+    },
+    {
+      "id": "seedance-2.0-lite-i2v",
+      "name": "Seedance 2.0 Image to Video(Lite)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.0-lite/seedance-2.0-lite-i2v"
+    },
+    {
+      "id": "seedance-2.0-lite-r2v",
+      "name": "Seedance 2.0 Reference to Video(Lite)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.0-lite/seedance-2.0-lite-r2v"
+    },
+    {
+      "id": "seedance-2.0-lite-t2v",
+      "name": "Seedance 2.0 Text to Video(Lite)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.0-lite/seedance-2.0-lite-t2v"
+    },
+    {
+      "id": "seedance-2.0-mini-i2v",
+      "name": "Seedance 2.0 Mini Image to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-0-mini-image-to-video",
+      "profile": "seedance-2.0-fast-i2v"
+    },
+    {
+      "id": "seedance-2.0-mini-lite-i2v",
+      "name": "Seedance 2.0 Mini Image to Video(Lite)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.0-mini-lite/seedance-2.0-mini-lite-i2v",
+      "profile": "seedance-2.0-fast-lite-i2v"
+    },
+    {
+      "id": "seedance-2.0-mini-lite-r2v",
+      "name": "Seedance 2.0 Mini Reference to Video(Lite)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.0-mini-lite/seedance-2.0-mini-lite-r2v",
+      "profile": "seedance-2.0-fast-lite-r2v"
+    },
+    {
+      "id": "seedance-2.0-mini-lite-t2v",
+      "name": "Seedance 2.0 Mini Text to Video(Lite)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.0-mini-lite/seedance-2.0-mini-lite-t2v",
+      "profile": "seedance-2.0-fast-lite-t2v"
+    },
+    {
+      "id": "seedance-2.0-mini-r2v",
+      "name": "Seedance 2.0 Mini Reference to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-0-mini-reference-to-video",
+      "profile": "seedance-2.0-fast-r2v"
+    },
+    {
+      "id": "seedance-2.0-mini-t2v",
+      "name": "Seedance 2.0 Mini Text to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-0-mini-text-to-video",
+      "profile": "seedance-2.0-fast-t2v"
+    },
+    {
+      "id": "seedance-2.0-r2v",
+      "name": "Seedance 2.0 Reference",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-0-reference-to-video"
+    },
+    {
+      "id": "seedance-2.0-spicy-i2v",
+      "name": "Seedance 2.0 Spicy I2V (18+)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.0-spicy/seedance-2.0-spicy-i2v"
+    },
+    {
+      "id": "seedance-2.0-spicy-r2v",
+      "name": "Seedance 2.0 Spicy R2V (18+)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.0-spicy/seedance-2.0-spicy-r2v"
+    },
+    {
+      "id": "seedance-2.0-spicy-t2v",
+      "name": "Seedance 2.0 Spicy T2V (18+)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.0-spicy/seedance-2.0-spicy-t2v"
+    },
+    {
+      "id": "seedance-2.0-t2v",
+      "name": "Seedance 2.0 Text to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-0-text-to-video"
+    },
+    {
+      "id": "seedance-2.0-x-i2v",
+      "name": "Seedance 2.0 Image to Video",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.0-x/seedance-2.0-x-i2v"
+    },
+    {
+      "id": "seedance-2.0-x-r2v",
+      "name": "Seedance 2.0 Reference to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-0-x-reference-to-video"
+    },
+    {
+      "id": "seedance-2.0-x-t2v",
+      "name": "Seedance 2.0 Text to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-0-x-text-to-video"
+    },
+    {
+      "id": "seedance-2.5-draft",
+      "name": "Seedance 2.5 Draft",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-5-draft"
+    },
+    {
+      "id": "seedance-2.5-edit",
+      "name": "Seedance 2.5 Video Edit",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-5-video-edit"
+    },
+    {
+      "id": "seedance-2.5-extend",
+      "name": "Seedance 2.5 Video Extend",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-5-video-extend"
+    },
+    {
+      "id": "seedance-2.5-flash-edit",
+      "name": "Seedance 2.5 Flash Video Edit",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-flash/seedance-2.5-flash-edit"
+    },
+    {
+      "id": "seedance-2.5-flash-extend",
+      "name": "Seedance 2.5 Flash Video Extend",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-flash/seedance-2.5-flash-extend"
+    },
+    {
+      "id": "seedance-2.5-flash-i2v",
+      "name": "Seedance 2.5 Flash Image to Video",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-flash/seedance-2.5-flash-i2v"
+    },
+    {
+      "id": "seedance-2.5-flash-lite-edit",
+      "name": "Seedance 2.5 Flash Video Edit(UpScale)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-flash-lite/seedance-2.5-flash-lite-edit"
+    },
+    {
+      "id": "seedance-2.5-flash-lite-extend",
+      "name": "Seedance 2.5 Flash Video Extend(UpScale)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-flash-lite/seedance-2.5-flash-lite-extend"
+    },
+    {
+      "id": "seedance-2.5-flash-lite-i2v",
+      "name": "Seedance 2.5 Flash I2V(UpScale)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-flash-lite/seedance-2.5-flash-lite-i2v"
+    },
+    {
+      "id": "seedance-2.5-flash-lite-r2v",
+      "name": "Seedance 2.5 Flash R2V(UpScale)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-flash-lite/seedance-2.5-flash-lite-r2v"
+    },
+    {
+      "id": "seedance-2.5-flash-lite-t2v",
+      "name": "Seedance 2.5 Flash T2V(UpScale)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-flash-lite/seedance-2.5-flash-lite-t2v"
+    },
+    {
+      "id": "seedance-2.5-flash-r2v",
+      "name": "Seedance 2.5 Flash Reference to Video",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-flash/seedance-2.5-flash-r2v"
+    },
+    {
+      "id": "seedance-2.5-flash-spicy-edit",
+      "name": "Seedance 2.5 Flash Spicy Video Edit (18+)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-flash-spicy/seedance-2.5-flash-spicy-edit"
+    },
+    {
+      "id": "seedance-2.5-flash-spicy-extend",
+      "name": "Seedance 2.5 Flash Spicy Video Extend (18+)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-flash-spicy/seedance-2.5-flash-spicy-extend"
+    },
+    {
+      "id": "seedance-2.5-flash-spicy-i2v",
+      "name": "Seedance 2.5 Flash Spicy I2V (18+)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-flash-spicy/seedance-2.5-flash-spicy-i2v"
+    },
+    {
+      "id": "seedance-2.5-flash-spicy-r2v",
+      "name": "Seedance 2.5 Flash Spicy R2V (18+)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-flash-spicy/seedance-2.5-flash-spicy-r2v"
+    },
+    {
+      "id": "seedance-2.5-flash-spicy-t2v",
+      "name": "Seedance 2.5 Flash Spicy T2V (18+)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-flash-spicy/seedance-2.5-flash-spicy-t2v"
+    },
+    {
+      "id": "seedance-2.5-flash-t2v",
+      "name": "Seedance 2.5 Flash Text to Video",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-flash/seedance-2.5-flash-t2v"
+    },
+    {
+      "id": "seedance-2.5-i2v",
+      "name": "Seedance 2.5 Image to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-5-image-to-video"
+    },
+    {
+      "id": "seedance-2.5-lite-i2v",
+      "name": "Seedance 2.5 Image to Video(Lite)",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-5-lite-image-to-video"
+    },
+    {
+      "id": "seedance-2.5-lite-r2v",
+      "name": "Seedance 2.5 Reference to Video(Lite)",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-5-lite-reference-to-video"
+    },
+    {
+      "id": "seedance-2.5-lite-t2v",
+      "name": "Seedance 2.5 Text to Video(Lite)",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-5-lite-text-to-video"
+    },
+    {
+      "id": "seedance-2.5-r2v",
+      "name": "Seedance 2.5 Reference to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-5-reference-to-video"
+    },
+    {
+      "id": "seedance-2.5-spicy-edit",
+      "name": "Seedance 2.5 Spicy Edit (18+)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-spicy/seedance-2.5-spicy-edit"
+    },
+    {
+      "id": "seedance-2.5-spicy-extend",
+      "name": "Seedance 2.5 Spicy Extend (18+)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-spicy/seedance-2.5-spicy-extend"
+    },
+    {
+      "id": "seedance-2.5-spicy-i2v",
+      "name": "Seedance 2.5 Spicy Image to Video (18+)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-spicy/seedance-2.5-spicy-i2v"
+    },
+    {
+      "id": "seedance-2.5-spicy-r2v",
+      "name": "Seedance 2.5 Spicy Reference (18+)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-spicy/seedance-2.5-spicy-r2v"
+    },
+    {
+      "id": "seedance-2.5-spicy-t2v",
+      "name": "Seedance 2.5 Spicy Text (18+)",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-spicy/seedance-2.5-spicy-t2v"
+    },
+    {
+      "id": "seedance-2.5-t2v",
+      "name": "Seedance 2.5 Text to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-5-text-to-video"
+    },
+    {
+      "id": "seedance-2.5-x-i2v",
+      "name": "Seedance 2.5 Image to Video",
+      "provider": "ByteDance",
+      "docs": "models/seedance-2.5-x/seedance-2.5-x-i2v"
+    },
+    {
+      "id": "seedance-2.5-x-r2v",
+      "name": "Seedance 2.5 Reference to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-5-x-reference-to-video"
+    },
+    {
+      "id": "seedance-2.5-x-t2v",
+      "name": "Seedance 2.5 Text to Video",
+      "provider": "ByteDance",
+      "docs": "docs/zh-CN/seedance/2-5-x-text-to-video"
+    },
+    {
+      "id": "veo3-1-fast",
+      "name": "Veo 3.1 Fast",
+      "provider": "Google",
+      "docs": "docs/zh-CN/veo/3-1-fast"
+    },
+    {
+      "id": "veo3-1-fast-4k",
+      "name": "Veo 3.1 Fast 4K",
+      "provider": "Google",
+      "docs": "docs/zh-CN/veo/3-1-fast-4k"
+    },
+    {
+      "id": "veo3-1-fast-ref",
+      "name": "Veo 3.1 Fast Reference",
+      "provider": "Google",
+      "docs": "docs/zh-CN/veo/3-1-fast-ref"
+    },
+    {
+      "id": "veo3-1-lite",
+      "name": "Veo 3.1 Lite",
+      "provider": "Google",
+      "docs": "docs/zh-CN/veo/3-1-lite",
+      "profile": "veo3-1-fast"
+    },
+    {
+      "id": "veo3-1-lite-4k",
+      "name": "Veo 3.1 Lite 4K",
+      "provider": "Google",
+      "docs": "docs/zh-CN/veo/3-1-lite-4k",
+      "profile": "veo3-1-fast-4k"
+    },
+    {
+      "id": "veo3-1-quality",
+      "name": "Veo 3.1 Quality",
+      "provider": "Google",
+      "docs": "docs/zh-CN/veo/3-1-quality",
+      "profile": "veo3-1-fast"
+    },
+    {
+      "id": "veo3-1-quality-4k",
+      "name": "Veo 3.1 Quality 4K",
+      "provider": "Google",
+      "docs": "docs/zh-CN/veo/3-1-quality-4k",
+      "profile": "veo3-1-fast-4k"
+    },
+    {
+      "id": "wan2.7-i2v",
+      "name": "WAN 2.7 Image to Video",
+      "provider": "Alibaba",
+      "docs": "docs/zh-CN/wan/wan2-7-i2v"
+    },
+    {
+      "id": "wan2.7-t2v",
+      "name": "WAN 2.7 Text to Video",
+      "provider": "Alibaba",
+      "docs": "docs/zh-CN/wan/wan2-7-t2v"
+    },
+    {
+      "id": "wan2.7-videoedit",
+      "name": "WAN 2.7 Video Edit",
+      "provider": "Alibaba",
+      "docs": "docs/zh-CN/wan/wan2-7-videoedit"
+    },
+    {
+      "id": "wan3.0-i2v",
+      "name": "WAN 3.0 Image to Video",
+      "provider": "Alibaba",
+      "docs": "docs/zh-CN/wan/wan3-0-i2v"
+    },
+    {
+      "id": "wan3.0-prime-i2v",
+      "name": "WAN 3.0 Prime Image to Video",
+      "provider": "Alibaba",
+      "docs": "docs/zh-CN/wan/wan3-0-prime-i2v",
+      "profile": "wan3.0-i2v"
+    },
+    {
+      "id": "wan3.0-prime-pro-spicy-i2v",
+      "name": "Wan 3.0 Prime Pro Spicy I2V (18+)",
+      "provider": "Alibaba",
+      "docs": "models/wan3.0-video-prime-pro-spicy/wan3.0-prime-pro-spicy-i2v"
+    },
+    {
+      "id": "wan3.0-prime-pro-spicy-r2v",
+      "name": "Wan 3.0 Prime Pro Spicy R2V (18+)",
+      "provider": "Alibaba",
+      "docs": "models/wan3.0-video-prime-pro-spicy/wan3.0-prime-pro-spicy-r2v"
+    },
+    {
+      "id": "wan3.0-prime-pro-spicy-t2v",
+      "name": "Wan 3.0 Prime Pro Spicy T2V (18+)",
+      "provider": "Alibaba",
+      "docs": "models/wan3.0-video-prime-pro-spicy/wan3.0-prime-pro-spicy-t2v"
+    },
+    {
+      "id": "wan3.0-prime-r2v",
+      "name": "WAN 3.0 Prime Reference to Video",
+      "provider": "Alibaba",
+      "docs": "docs/zh-CN/wan/wan3-0-prime-r2v"
+    },
+    {
+      "id": "wan3.0-prime-spicy-i2v",
+      "name": "Wan 3.0 Prime Spicy I2V (18+)",
+      "provider": "Alibaba",
+      "docs": "models/wan3.0-video-prime-spicy/wan3.0-prime-spicy-i2v"
+    },
+    {
+      "id": "wan3.0-prime-spicy-r2v",
+      "name": "Wan 3.0 Prime Spicy R2V (18+)",
+      "provider": "Alibaba",
+      "docs": "models/wan3.0-video-prime-spicy/wan3.0-prime-spicy-r2v"
+    },
+    {
+      "id": "wan3.0-prime-spicy-t2v",
+      "name": "Wan 3.0 Prime Spicy T2V (18+)",
+      "provider": "Alibaba",
+      "docs": "models/wan3.0-video-prime-spicy/wan3.0-prime-spicy-t2v"
+    },
+    {
+      "id": "wan3.0-prime-t2v",
+      "name": "WAN 3.0 Prime Text to Video",
+      "provider": "Alibaba",
+      "docs": "docs/zh-CN/wan/wan3-0-prime-t2v"
+    },
+    {
+      "id": "wan3.0-pro-spicy-i2v",
+      "name": "Wan 3.0 Pro Spicy I2V (18+)",
+      "provider": "Alibaba",
+      "docs": "models/wan3.0-video-pro-spicy/wan3.0-pro-spicy-i2v",
+      "profile": "wan3.0-prime-pro-spicy-i2v"
+    },
+    {
+      "id": "wan3.0-pro-spicy-r2v",
+      "name": "Wan 3.0 Pro Spicy R2V (18+)",
+      "provider": "Alibaba",
+      "docs": "models/wan3.0-video-pro-spicy/wan3.0-pro-spicy-r2v",
+      "profile": "wan3.0-prime-pro-spicy-r2v"
+    },
+    {
+      "id": "wan3.0-pro-spicy-t2v",
+      "name": "Wan 3.0 Pro Spicy T2V (18+)",
+      "provider": "Alibaba",
+      "docs": "models/wan3.0-video-pro-spicy/wan3.0-pro-spicy-t2v",
+      "profile": "wan3.0-prime-pro-spicy-t2v"
+    },
+    {
+      "id": "wan3.0-r2v",
+      "name": "WAN 3.0 Reference to Video",
+      "provider": "Alibaba",
+      "docs": "docs/zh-CN/wan/wan3-0-r2v",
+      "profile": "wan3.0-prime-r2v"
+    },
+    {
+      "id": "wan3.0-spicy-i2v",
+      "name": "Wan 3.0 Spicy I2V (18+)",
+      "provider": "Alibaba",
+      "docs": "models/wan3.0-video-spicy/wan3.0-spicy-i2v"
+    },
+    {
+      "id": "wan3.0-spicy-r2v",
+      "name": "Wan 3.0 Spicy R2V (18+)",
+      "provider": "Alibaba",
+      "docs": "models/wan3.0-video-spicy/wan3.0-spicy-r2v",
+      "profile": "wan3.0-prime-spicy-r2v"
+    },
+    {
+      "id": "wan3.0-spicy-t2v",
+      "name": "Wan 3.0 Spicy T2V (18+)",
+      "provider": "Alibaba",
+      "docs": "models/wan3.0-video-spicy/wan3.0-spicy-t2v",
+      "profile": "wan3.0-prime-spicy-t2v"
+    },
+    {
+      "id": "wan3.0-t2v",
+      "name": "WAN 3.0 Text to Video",
+      "provider": "Alibaba",
+      "docs": "docs/zh-CN/wan/wan3-0-t2v",
+      "profile": "wan3.0-prime-t2v"
+    }
+  ],
+  "profiles": {
+    "gpt-image-2": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 32000,
+      "imageField": "image_urls",
+      "ratios": [
+        "1:1",
+        "auto",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "4:5",
+        "5:4",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "resolutions": ["1K", "2K", "4K"],
+      "advancedFields": ["background", "image_urls", "quality"]
+    },
+    "gpt-image-2-1k": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 32000,
+      "imageField": "image_urls",
+      "ratios": [
+        "1:1",
+        "auto",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "16:9",
+        "9:16",
+        "21:9",
+        "9:21"
+      ],
+      "resolutions": ["1K"],
+      "advancedFields": ["image_urls"]
+    },
+    "gpt-image-2-fast": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 36000,
+      "imageField": "image_urls",
+      "ratios": [
+        "1:1",
+        "auto",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "4:5",
+        "5:4",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "resolutions": ["1K", "2K", "4K"],
+      "advancedFields": ["image_urls", "quality"]
+    },
+    "gpt-image-2-lite": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 32000,
+      "imageField": "image_urls",
+      "ratios": [
+        "1:1",
+        "auto",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "4:5",
+        "5:4",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "resolutions": ["1K", "2K", "4K"],
+      "advancedFields": ["image_urls"]
+    },
+    "gpt-image-2.6-flare": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 32000,
+      "imageField": "image_urls",
+      "ratios": [
+        "1:1",
+        "auto",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "4:5",
+        "5:4",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "resolutions": ["1K", "2K", "4K"],
+      "advancedFields": [
+        "background",
+        "complexity",
+        "frame_count",
+        "frame_duration_ms",
+        "image_urls",
+        "markup_url",
+        "mask_url",
+        "output_compression",
+        "output_format",
+        "quality",
+        "size",
+        "svg"
+      ]
+    },
+    "gpt-image-2.6-flare-hd": {
+      "endpoint": "images",
+      "upscale": true,
+      "promptRequired": true,
+      "promptLimit": 32000,
+      "imageField": "image_urls",
+      "ratios": [
+        "1:1",
+        "auto",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "4:5",
+        "5:4",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "resolutions": ["1K", "2K", "4K"],
+      "advancedFields": [
+        "background",
+        "complexity",
+        "image_urls",
+        "markup_url",
+        "mask_url",
+        "output_compression",
+        "output_format",
+        "quality",
+        "size"
+      ]
+    },
+    "gpt-image-2.6-flare-lite": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 32000,
+      "imageField": "image_urls",
+      "ratios": [
+        "1:1",
+        "auto",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "4:5",
+        "5:4",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "resolutions": ["1K", "2K", "4K"],
+      "advancedFields": [
+        "background",
+        "complexity",
+        "frame_count",
+        "frame_duration_ms",
+        "image_urls",
+        "markup_url",
+        "mask_url",
+        "output_compression",
+        "output_format",
+        "quality",
+        "size"
+      ]
+    },
+    "nano-banana-2": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 3993,
+      "imageField": "image_urls",
+      "ratios": [
+        "1:1",
+        "1:4",
+        "1:8",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:1",
+        "4:3",
+        "4:5",
+        "5:4",
+        "8:1",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "resolutionField": "quality",
+      "resolutions": ["1K", "512px", "2K", "4K"],
+      "advancedFields": ["image_urls"]
+    },
+    "nano-banana-2-lite": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 3993,
+      "imageField": "image_urls",
+      "ratios": [
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "4:5",
+        "5:4",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "resolutionField": "quality",
+      "resolutions": ["1K"],
+      "advancedFields": ["image_urls"]
+    },
+    "nano-banana-2.1": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 3993,
+      "imageField": "image_urls",
+      "ratios": [
+        "1:1",
+        "1:4",
+        "1:8",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:1",
+        "4:3",
+        "4:5",
+        "5:4",
+        "8:1",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "resolutionField": "quality",
+      "resolutions": ["1K", "2K", "4K"],
+      "advancedFields": ["image_urls"]
+    },
+    "nano-banana-3": {
+      "endpoint": "images",
+      "upscale": true,
+      "promptRequired": true,
+      "imageField": "image_urls",
+      "ratios": [
+        "1:1",
+        "auto",
+        "1:4",
+        "1:8",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:1",
+        "4:3",
+        "4:5",
+        "5:4",
+        "8:1",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "resolutions": ["1K", "2K", "4K", "8K"],
+      "advancedFields": [
+        "background",
+        "google_search",
+        "image_search",
+        "image_urls",
+        "mask_url",
+        "output_format",
+        "task",
+        "thinking_level"
+      ]
+    },
+    "nano-banana-pro": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 4000,
+      "imageField": "image_urls",
+      "ratios": [
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "4:5",
+        "5:4",
+        "9:16",
+        "16:9",
+        "21:9"
+      ],
+      "resolutionField": "quality",
+      "resolutions": ["1K", "2K", "4K"],
+      "advancedFields": ["image_urls"]
+    },
+    "qwen-image-2.1-pro": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 32000,
+      "imageField": "image_urls",
+      "ratios": [
+        "auto",
+        "1:1",
+        "1:2",
+        "2:1",
+        "1:3",
+        "3:1",
+        "1:4",
+        "4:1",
+        "1:8",
+        "8:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "4:5",
+        "5:4",
+        "9:16",
+        "16:9",
+        "9:21",
+        "21:9"
+      ],
+      "resolutions": ["2K", "1K"],
+      "advancedFields": [
+        "enable_thinking",
+        "image_urls",
+        "n",
+        "prompt_extend",
+        "prompt_extend_mode",
+        "seed",
+        "size",
+        "watermark"
+      ]
+    },
+    "qwen-image-edit-spicy": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 2000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "advancedFields": ["image_urls", "seed"]
+    },
+    "seedream-5.0-flash": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 2000,
+      "ratios": ["1:1", "2:3", "3:2", "3:4", "4:3", "16:9", "9:16", "21:9"],
+      "resolutionField": "quality",
+      "resolutions": ["2K", "1K", "1.5K"]
+    },
+    "seedream-5.0-flash-edit": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 2000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["1:1", "2:3", "3:2", "3:4", "4:3", "16:9", "9:16", "21:9"],
+      "resolutionField": "quality",
+      "resolutions": ["2K", "1K", "1.5K"],
+      "advancedFields": ["background", "image_urls"]
+    },
+    "seedream-5.0-flash-layer": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 2000,
+      "imageField": "image_url",
+      "imageRequired": true,
+      "resolutionField": "quality",
+      "resolutions": ["auto", "1K", "1.5K", "2K"],
+      "advancedFields": ["image_url"]
+    },
+    "seedream-5.5": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 2000,
+      "ratios": [
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "4:5",
+        "5:4",
+        "9:16",
+        "16:9",
+        "21:9",
+        "9:21",
+        "1:4",
+        "4:1",
+        "1:8",
+        "8:1"
+      ],
+      "resolutions": ["1K", "1.5K", "2K", "3K"],
+      "advancedFields": ["background", "output_format"]
+    },
+    "seedream-5.5-edit": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 2000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": [
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "4:5",
+        "5:4",
+        "9:16",
+        "16:9",
+        "21:9",
+        "9:21",
+        "1:4",
+        "4:1",
+        "1:8",
+        "8:1"
+      ],
+      "resolutions": ["1K", "1.5K", "2K", "3K"],
+      "advancedFields": ["background", "image_urls", "output_format"]
+    },
+    "seedream-5.5-layer": {
+      "endpoint": "images",
+      "promptLimit": 2000,
+      "imageField": "image_url",
+      "imageRequired": true,
+      "resolutions": ["1K", "1.5K", "2K", "3K"],
+      "advancedFields": ["image_url", "max_images", "output_format"]
+    },
+    "wan2.7-image": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 5000,
+      "ratios": [
+        "16:9",
+        "1:1",
+        "1:4",
+        "1:8",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:1",
+        "4:3",
+        "4:5",
+        "5:4",
+        "8:1",
+        "9:16",
+        "21:9"
+      ],
+      "resolutionField": "size",
+      "resolutions": ["1K", "2K"],
+      "advancedFields": ["n", "thinking_mode", "watermark"]
+    },
+    "wan2.7-image-edit": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 5000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "resolutionField": "size",
+      "resolutions": ["1K", "2K"],
+      "advancedFields": ["image_urls", "n", "watermark"]
+    },
+    "wan2.7-image-pro": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 5000,
+      "ratios": [
+        "16:9",
+        "1:1",
+        "1:4",
+        "1:8",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:1",
+        "4:3",
+        "4:5",
+        "5:4",
+        "8:1",
+        "9:16",
+        "21:9"
+      ],
+      "resolutionField": "size",
+      "resolutions": ["2K", "1K", "4K"],
+      "advancedFields": ["n", "thinking_mode", "watermark"]
+    },
+    "wan2.7-image-pro-edit": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 5000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "resolutionField": "size",
+      "resolutions": ["2K", "1K"],
+      "advancedFields": ["image_urls", "n", "watermark"]
+    },
+    "wan2.7-image-pro-spicy": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 5000,
+      "ratios": [
+        "16:9",
+        "1:1",
+        "1:4",
+        "1:8",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:1",
+        "4:3",
+        "4:5",
+        "5:4",
+        "8:1",
+        "9:16",
+        "21:9"
+      ],
+      "resolutionField": "size",
+      "resolutions": ["2K", "1K", "4K"],
+      "advancedFields": ["thinking_mode", "watermark"]
+    },
+    "wan2.7-image-pro-spicy-edit": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 5000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "resolutionField": "size",
+      "resolutions": ["2K", "1K"],
+      "advancedFields": ["image_urls", "watermark"]
+    },
+    "wan2.7-image-spicy": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 5000,
+      "ratios": [
+        "16:9",
+        "1:1",
+        "1:4",
+        "1:8",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:1",
+        "4:3",
+        "4:5",
+        "5:4",
+        "8:1",
+        "9:16",
+        "21:9"
+      ],
+      "resolutionField": "size",
+      "resolutions": ["1K", "2K"],
+      "advancedFields": ["thinking_mode", "watermark"]
+    },
+    "wan2.7-image-spicy-edit": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 5000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "resolutionField": "size",
+      "resolutions": ["1K", "2K"],
+      "advancedFields": ["image_urls", "watermark"]
+    },
+    "z-image-spicy": {
+      "endpoint": "images",
+      "promptRequired": true,
+      "promptLimit": 2000,
+      "ratios": ["1:1", "2:3", "3:2", "3:4", "4:3", "16:9", "9:16"],
+      "advancedFields": ["prompt_extend", "seed"]
+    },
+    "gemini-omni-extend": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 4000,
+      "imageField": "image_urls",
+      "videoField": "video_url",
+      "videoRequired": true,
+      "ratios": ["16:9", "9:16"],
+      "resolutions": ["720p", "1080p"],
+      "advancedFields": ["image_urls", "video_url"]
+    },
+    "gemini-omni-flash-1.1-extend": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 20000,
+      "imageField": "image_urls",
+      "videoField": "video_url",
+      "videoRequired": true,
+      "ratios": ["16:9", "9:16"],
+      "resolutions": ["720p", "360p", "1080p", "4k"],
+      "advancedFields": ["image_urls", "video_url"]
+    },
+    "gemini-omni-flash-1.1-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 20000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["16:9", "9:16"],
+      "resolutions": ["720p", "360p", "1080p", "4k"],
+      "durations": [10, 4, 6, 8],
+      "advancedFields": ["image_urls"]
+    },
+    "gemini-omni-flash-1.1-lite-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["16:9", "9:16"],
+      "resolutions": ["720p", "1080p"],
+      "durations": [10],
+      "advancedFields": ["image_urls"]
+    },
+    "gemini-omni-flash-1.1-lite-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "ratios": ["16:9", "9:16"],
+      "resolutions": ["720p", "1080p"],
+      "durations": [10]
+    },
+    "gemini-omni-flash-1.1-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 20000,
+      "ratios": ["16:9", "9:16"],
+      "resolutions": ["720p", "360p", "1080p", "4k"],
+      "durations": [10, 4, 6, 8]
+    },
+    "gemini-omni-flash-1.2-edit": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 50000,
+      "videoField": "video_urls",
+      "videoRequired": true,
+      "resolutions": ["360p", "720p", "1080p", "4k"],
+      "advancedFields": ["video_urls"]
+    },
+    "gemini-omni-flash-1.2-extend": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 50000,
+      "videoField": "video_urls",
+      "videoRequired": true,
+      "resolutions": ["360p", "720p", "1080p", "4k"],
+      "durations": [3, 4, 5, 6, 7, 8, 9, 10],
+      "advancedFields": ["video_urls"]
+    },
+    "gemini-omni-flash-1.2-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 50000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["16:9", "9:16"],
+      "resolutions": ["360p", "720p", "1080p", "4k"],
+      "durations": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": ["image_urls"]
+    },
+    "gemini-omni-flash-1.2-lite-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 50000,
+      "ratios": ["16:9", "9:16"],
+      "resolutions": ["360p", "720p", "1080p", "4k"],
+      "durations": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    },
+    "gemini-omni-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 4000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["16:9", "9:16"],
+      "resolutions": ["720p", "1080p"],
+      "durations": [10],
+      "advancedFields": ["image_urls"]
+    },
+    "gemini-omni-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 4000,
+      "ratios": ["16:9", "9:16"],
+      "resolutions": ["720p", "1080p"],
+      "durations": [10]
+    },
+    "genjutsu-1.0-motion-transfer": {
+      "endpoint": "videos",
+      "promptLimit": 5000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "videoField": "video_urls",
+      "videoRequired": true,
+      "resolutions": ["720p", "480p", "1080p"],
+      "advancedFields": ["image_urls", "video_urls"]
+    },
+    "genjutsu-light-1.0-object-swap": {
+      "endpoint": "videos",
+      "promptLimit": 5000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "videoField": "video_urls",
+      "videoRequired": true,
+      "resolutions": ["720p", "1080p"],
+      "advancedFields": ["image_urls", "video_urls"]
+    },
+    "grok-imagine-1.5-fast": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 4000,
+      "imageField": "image_urls",
+      "ratios": ["16:9", "1:1", "9:16", "3:2", "2:3"],
+      "resolutions": ["720p", "480p"],
+      "durations": [
+        10, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
+        25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["image_urls"]
+    },
+    "grok-imagine-1.5-preview": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 4000,
+      "imageField": "image_url",
+      "imageRequired": true,
+      "ratios": ["16:9", "1:1", "9:16"],
+      "resolutions": ["720p", "480p"],
+      "durations": [10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15],
+      "advancedFields": ["image_url"]
+    },
+    "grok-imagine-1.5-vip": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 4000,
+      "imageField": "image_url",
+      "imageRequired": true,
+      "ratios": ["16:9", "1:1", "9:16", "4:3", "3:4", "3:2", "2:3"],
+      "resolutions": ["720p", "480p", "1080p"],
+      "durations": [8, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": ["image_url", "voice_ids"]
+    },
+    "grok-imagine-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 4000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["16:9", "2:3", "3:2", "1:1", "9:16"],
+      "resolutions": ["720p", "480p"],
+      "durations": [6, 10, 15],
+      "advancedFields": ["image_urls"]
+    },
+    "grok-imagine-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 4000,
+      "ratios": ["16:9", "2:3", "3:2", "1:1", "9:16"],
+      "resolutions": ["720p", "480p"],
+      "durations": [6, 10, 15]
+    },
+    "happywan": {
+      "endpoint": "videos",
+      "promptLimit": 25000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "ratios": ["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080P", "480P", "720P"],
+      "durations": [
+        4, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+        22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
+        40, 41, 42, 43, 44, 45
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "first_frame_image",
+        "generate_audio",
+        "image_urls",
+        "last_frame_image",
+        "output_format",
+        "reference_task_type",
+        "return_last_frame",
+        "video_urls",
+        "watermark"
+      ]
+    },
+    "happywan-edit": {
+      "endpoint": "videos",
+      "promptLimit": 25000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "videoRequired": true,
+      "resolutions": ["1080P", "480P", "720P"],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "output_format",
+        "return_last_frame",
+        "video_urls",
+        "watermark"
+      ]
+    },
+    "happywan-extend": {
+      "endpoint": "videos",
+      "promptLimit": 25000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "videoRequired": true,
+      "resolutions": ["1080P", "480P", "720P"],
+      "durations": [
+        2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+        22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
+        40, 41, 42, 43, 44, 45
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "output_format",
+        "return_last_frame",
+        "video_urls",
+        "watermark"
+      ]
+    },
+    "happywan-i2v": {
+      "endpoint": "videos",
+      "promptLimit": 25000,
+      "imageField": "first_frame_image",
+      "imageRequired": true,
+      "ratios": ["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080P", "480P", "720P"],
+      "durations": [
+        2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+        22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
+        40, 41, 42, 43, 44, 45
+      ],
+      "advancedFields": [
+        "first_frame_image",
+        "generate_audio",
+        "last_frame_image",
+        "output_format",
+        "return_last_frame",
+        "watermark"
+      ]
+    },
+    "happywan-lite": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 25000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "ratios": ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
+      "resolutions": ["720p", "480p", "1080p"],
+      "durations": [
+        5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
+        41, 42, 43, 44, 45
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "first_frame_image",
+        "image_urls",
+        "last_frame_image",
+        "video_urls"
+      ]
+    },
+    "happywan-prime": {
+      "endpoint": "videos",
+      "promptLimit": 25000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "ratios": ["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080P", "480P", "720P"],
+      "durations": [
+        2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+        22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
+        40, 41, 42, 43, 44, 45
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "first_frame_image",
+        "generate_audio",
+        "image_urls",
+        "last_frame_image",
+        "output_format",
+        "reference_task_type",
+        "return_last_frame",
+        "video_urls",
+        "watermark"
+      ]
+    },
+    "happywan-prime-lite": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 25000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "ratios": ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"],
+      "resolutions": ["720p"],
+      "durations": [
+        5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
+        41, 42, 43, 44, 45
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "first_frame_image",
+        "image_urls",
+        "last_frame_image",
+        "video_urls"
+      ]
+    },
+    "happywan-prime-r2v": {
+      "endpoint": "videos",
+      "promptLimit": 25000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080P", "480P", "720P"],
+      "durations": [
+        2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+        22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
+        40, 41, 42, 43, 44, 45
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "output_format",
+        "return_last_frame",
+        "video_urls",
+        "watermark"
+      ]
+    },
+    "happywan-prime-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 25000,
+      "ratios": ["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080P", "480P", "720P"],
+      "durations": [
+        2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+        22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
+        40, 41, 42, 43, 44, 45
+      ],
+      "advancedFields": [
+        "generate_audio",
+        "output_format",
+        "return_last_frame",
+        "watermark"
+      ]
+    },
+    "heygen-avatar-6-i2v": {
+      "endpoint": "videos",
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "resolutions": ["1080p", "2k"],
+      "advancedFields": ["audio_urls", "image_urls", "motion_expressiveness"],
+      "advancedRequired": ["audio_urls"]
+    },
+    "heygen-avatar-6-turbo-v2v": {
+      "endpoint": "videos",
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "videoRequired": true,
+      "resolutions": ["1080p", "2k"],
+      "advancedFields": [
+        "audio_urls",
+        "image_urls",
+        "motion_expressiveness",
+        "video_urls"
+      ],
+      "advancedRequired": ["audio_urls"]
+    },
+    "kling-2.6-motion-control": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 2500,
+      "imageField": "image_url",
+      "imageRequired": true,
+      "videoField": "video_url",
+      "videoRequired": true,
+      "advancedFields": [
+        "character_orientation",
+        "image_url",
+        "keep_original_sound",
+        "quality",
+        "video_url"
+      ]
+    },
+    "kling-3.0-i2v": {
+      "endpoint": "videos",
+      "promptLimit": 2500,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "resolutions": ["720p", "1080p", "4k"],
+      "durations": [5, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": [
+        "generate_audio",
+        "image_urls",
+        "multi_prompt",
+        "multi_shot"
+      ]
+    },
+    "kling-3.0-t2v": {
+      "endpoint": "videos",
+      "promptLimit": 2500,
+      "ratios": ["16:9", "9:16", "1:1"],
+      "resolutions": ["720p", "1080p", "4k"],
+      "durations": [5, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": [
+        "generate_audio",
+        "kling_elements",
+        "multi_prompt",
+        "multi_shot"
+      ]
+    },
+    "kling-4.0-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 8000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "resolutions": ["720p", "1080p"],
+      "durations": [
+        5, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["image_urls", "keyframe_urls"]
+    },
+    "kling-4.0-r2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 8000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["1:1", "auto", "16:9", "9:16", "21:9"],
+      "resolutions": ["720p", "1080p"],
+      "durations": [
+        5, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "image_urls",
+        "keep_original_sound",
+        "kling_elements",
+        "video_urls",
+        "voices"
+      ]
+    },
+    "kling-4.0-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 8000,
+      "ratios": ["16:9", "9:16", "1:1", "21:9"],
+      "resolutions": ["720p", "1080p"],
+      "durations": [
+        5, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ]
+    },
+    "magi-2-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 8000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["16:9", "21:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080p"],
+      "durations": [
+        5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["generate_audio", "image_urls"]
+    },
+    "magi-2-lite-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 8000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080p"],
+      "durations": [
+        5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["image_urls"]
+    },
+    "magi-2-lite-r2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 8000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["16:9", "21:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080p"],
+      "durations": [
+        5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["audio_urls", "image_urls", "video_urls"]
+    },
+    "magi-2-lite-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 8000,
+      "ratios": ["16:9", "21:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080p"],
+      "durations": [
+        5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ]
+    },
+    "magi-2-r2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 8000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["16:9", "21:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080p"],
+      "durations": [
+        5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "video_urls"
+      ]
+    },
+    "magi-2-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 8000,
+      "ratios": ["16:9", "21:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080p"],
+      "durations": [
+        5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["generate_audio"]
+    },
+    "minimax-h3-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 7000,
+      "imageField": "first_frame_image",
+      "imageRequired": true,
+      "resolutions": ["2K", "768P"],
+      "durations": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": ["first_frame_image", "last_frame_image"]
+    },
+    "minimax-h3-lite": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 4000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "ratios": ["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["768P", "480p", "1080p", "2K"],
+      "durations": [
+        5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "context_ir_enabled",
+        "first_frame_image",
+        "image_urls",
+        "last_frame_image",
+        "reference_images",
+        "video_urls"
+      ]
+    },
+    "minimax-h3-lite-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 4000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["768P", "480p", "1080p", "2K"],
+      "durations": [
+        5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "context_ir_enabled",
+        "first_frame_image",
+        "image_urls",
+        "last_frame_image",
+        "reference_images"
+      ]
+    },
+    "minimax-h3-lite-r2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 4000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["768P", "480p", "1080p", "2K"],
+      "durations": [
+        5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "context_ir_enabled",
+        "first_frame_image",
+        "image_urls",
+        "last_frame_image",
+        "reference_images",
+        "video_urls"
+      ]
+    },
+    "minimax-h3-lite-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 4000,
+      "ratios": ["16:9", "21:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["768P", "480p", "1080p", "2K"],
+      "durations": [
+        5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["context_ir_enabled"]
+    },
+    "minimax-h3-max-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 7000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "resolutions": ["768P", "480P", "1080P"],
+      "durations": [5, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": [
+        "first_frame_image",
+        "image_urls",
+        "last_frame_image",
+        "prompt_expansion_mode",
+        "seed",
+        "target_audio_url"
+      ]
+    },
+    "minimax-h3-max-lip-sync": {
+      "endpoint": "videos",
+      "noPrompt": true,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "resolutions": ["768P", "480P", "1080P", "2K"],
+      "advancedFields": [
+        "audio_urls",
+        "enable_transcription",
+        "image_urls",
+        "seed"
+      ],
+      "advancedRequired": ["audio_urls"]
+    },
+    "minimax-h3-max-r2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 7000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["768P", "480P", "1080P"],
+      "durations": [5, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": [
+        "audio_urls",
+        "image_urls",
+        "prompt_expansion_mode",
+        "seed",
+        "target_audio_url",
+        "video_urls"
+      ]
+    },
+    "minimax-h3-max-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 7000,
+      "ratios": ["16:9", "21:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["768P", "480P", "1080P"],
+      "durations": [5, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": ["prompt_expansion_mode", "seed", "target_audio_url"]
+    },
+    "minimax-h3-r2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 7000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["2K", "768P"],
+      "durations": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": ["audio_urls", "image_urls", "video_urls"]
+    },
+    "minimax-h3-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 7000,
+      "ratios": ["16:9", "1:1", "3:4", "4:3", "9:16", "21:9"],
+      "resolutions": ["2K", "768P"],
+      "durations": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    },
+    "motion-control-m1": {
+      "endpoint": "videos",
+      "noPrompt": true,
+      "imageField": "image_url",
+      "imageRequired": true,
+      "videoField": "video_url",
+      "videoRequired": true,
+      "advancedFields": ["image_url", "video_url"]
+    },
+    "muse-video-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 4000,
+      "imageField": "first_frame_image",
+      "imageRequired": true,
+      "ratios": ["16:9", "9:16", "1:1", "4:3", "3:4"],
+      "resolutions": ["720p"],
+      "durations": [5, 10, 20, 30, 40, 50, 60],
+      "advancedFields": ["first_frame_image", "generate_audio", "style_preset"]
+    },
+    "muse-video-r2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 4000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["16:9", "9:16", "1:1", "4:3", "3:4"],
+      "resolutions": ["720p"],
+      "durations": [5, 10, 20, 30, 40, 50, 60],
+      "advancedFields": ["generate_audio", "image_urls", "style_preset"]
+    },
+    "muse-video-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 4000,
+      "ratios": ["16:9", "9:16", "1:1", "4:3", "3:4"],
+      "resolutions": ["720p"],
+      "durations": [5, 10, 20, 30, 40, 50, 60],
+      "advancedFields": ["generate_audio", "style_preset"]
+    },
+    "seedance-1.0-lite-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 2000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16", "21:9"],
+      "resolutions": ["480p", "720p", "1080p"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12],
+      "advancedFields": ["camera_fixed", "image_urls"]
+    },
+    "seedance-1.0-lite-i2v-ref": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 2000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16", "21:9"],
+      "resolutions": ["720p", "480p"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12],
+      "advancedFields": ["image_urls"]
+    },
+    "seedance-1.0-lite-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "ratios": ["16:9", "4:3", "1:1", "3:4", "9:16", "21:9"],
+      "resolutions": ["720p", "480p", "1080p"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12],
+      "advancedFields": ["camera_fixed"]
+    },
+    "seedance-1.0-pro-fast-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 2000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["720p", "480p", "1080p"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12],
+      "advancedFields": ["camera_fixed", "image_urls"]
+    },
+    "seedance-1.0-pro-fast-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 2000,
+      "ratios": ["16:9", "21:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080p", "480p", "720p"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12],
+      "advancedFields": ["camera_fixed"]
+    },
+    "seedance-1.0-pro-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 2000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["adaptive", "16:9", "21:9", "4:3", "3:4", "9:16", "1:1"],
+      "resolutions": ["1080p", "480p", "720p"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12],
+      "advancedFields": ["camera_fixed", "image_urls"]
+    },
+    "seedance-2.0-fast-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["16:9", "adaptive", "4:3", "1:1", "3:4", "9:16", "21:9"],
+      "resolutions": ["720p", "480p"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": ["generate_audio", "image_urls", "web_search"]
+    },
+    "seedance-2.0-fast-lite-i2v": {
+      "endpoint": "videos",
+      "upscale": true,
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["16:9", "adaptive", "4:3", "1:1", "3:4", "9:16", "21:9"],
+      "resolutions": ["720p"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": ["generate_audio", "image_urls", "watermark"]
+    },
+    "seedance-2.0-fast-lite-r2v": {
+      "endpoint": "videos",
+      "upscale": true,
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["adaptive", "1:1", "3:4", "4:3", "9:16", "16:9", "21:9"],
+      "resolutions": ["720p"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "video_urls",
+        "watermark"
+      ]
+    },
+    "seedance-2.0-fast-lite-t2v": {
+      "endpoint": "videos",
+      "upscale": true,
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16", "21:9"],
+      "resolutions": ["720p"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": ["generate_audio", "watermark"]
+    },
+    "seedance-2.0-fast-r2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["adaptive", "1:1", "3:4", "4:3", "9:16", "16:9", "21:9"],
+      "resolutions": ["720p", "480p"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "video_urls",
+        "web_search"
+      ]
+    },
+    "seedance-2.0-fast-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16", "21:9"],
+      "resolutions": ["720p", "480p"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": ["generate_audio", "web_search"]
+    },
+    "seedance-2.0-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["16:9", "adaptive", "4:3", "1:1", "3:4", "9:16", "21:9"],
+      "resolutions": ["720p", "480p", "1080p", "4k"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": ["generate_audio", "image_urls", "web_search"]
+    },
+    "seedance-2.0-lite-i2v": {
+      "endpoint": "videos",
+      "upscale": true,
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["adaptive", "1:1", "3:4", "4:3", "9:16", "16:9", "21:9"],
+      "resolutions": ["720p"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": [
+        "generate_audio",
+        "image_urls",
+        "real_person",
+        "return_last_frame",
+        "watermark",
+        "web_search"
+      ]
+    },
+    "seedance-2.0-lite-r2v": {
+      "endpoint": "videos",
+      "upscale": true,
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["adaptive", "1:1", "3:4", "4:3", "9:16", "16:9", "21:9"],
+      "resolutions": ["720p"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "real_person",
+        "return_last_frame",
+        "video_urls",
+        "watermark",
+        "web_search"
+      ]
+    },
+    "seedance-2.0-lite-t2v": {
+      "endpoint": "videos",
+      "upscale": true,
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "ratios": ["adaptive", "1:1", "3:4", "4:3", "9:16", "16:9", "21:9"],
+      "resolutions": ["720p"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": [
+        "generate_audio",
+        "return_last_frame",
+        "watermark",
+        "web_search"
+      ]
+    },
+    "seedance-2.0-r2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["adaptive", "1:1", "3:4", "4:3", "9:16", "16:9", "21:9"],
+      "resolutions": ["720p", "480p", "1080p", "4k"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "video_urls",
+        "web_search"
+      ]
+    },
+    "seedance-2.0-spicy-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["16:9", "adaptive", "4:3", "1:1", "3:4", "9:16", "21:9"],
+      "resolutions": ["720p", "480p", "1080p", "4k"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": [
+        "generate_audio",
+        "image_urls",
+        "watermark",
+        "web_search"
+      ]
+    },
+    "seedance-2.0-spicy-r2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["adaptive", "1:1", "3:4", "4:3", "9:16", "16:9", "21:9"],
+      "resolutions": ["720p", "480p", "1080p", "4k"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "video_urls",
+        "watermark",
+        "web_search"
+      ]
+    },
+    "seedance-2.0-spicy-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16", "21:9"],
+      "resolutions": ["720p", "480p", "1080p", "4k"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": ["generate_audio", "watermark", "web_search"]
+    },
+    "seedance-2.0-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16", "21:9"],
+      "resolutions": ["720p", "480p", "1080p", "4k"],
+      "durations": [5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": ["generate_audio", "web_search"]
+    },
+    "seedance-2.0-x-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["16:9", "9:16", "4:3", "3:4", "1:1", "21:9"],
+      "resolutions": ["720p"],
+      "durations": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": ["image_urls"]
+    },
+    "seedance-2.0-x-r2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["16:9", "9:16", "4:3", "3:4", "1:1", "21:9"],
+      "resolutions": ["720p"],
+      "durations": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": ["audio_urls", "image_urls", "video_urls"]
+    },
+    "seedance-2.0-x-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "ratios": ["16:9", "9:16", "4:3", "3:4", "1:1", "21:9"],
+      "resolutions": ["720p"],
+      "durations": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    },
+    "seedance-2.5-draft": {
+      "endpoint": "videos",
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16", "21:9"],
+      "resolutions": ["480p", "1080p", "4k"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "draft_task_id",
+        "generate_audio",
+        "image_urls",
+        "output_format",
+        "video_urls",
+        "watermark"
+      ]
+    },
+    "seedance-2.5-edit": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "videoRequired": true,
+      "resolutions": ["720p", "480p", "1080p", "4k"],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "output_format",
+        "video_urls"
+      ]
+    },
+    "seedance-2.5-extend": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "videoRequired": true,
+      "resolutions": ["720p", "480p", "1080p", "4k"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "output_format",
+        "video_urls"
+      ]
+    },
+    "seedance-2.5-flash-edit": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "videoRequired": true,
+      "resolutions": ["720p", "480p"],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "video_urls",
+        "web_search"
+      ]
+    },
+    "seedance-2.5-flash-extend": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "videoRequired": true,
+      "resolutions": ["720p", "480p"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "video_urls",
+        "web_search"
+      ]
+    },
+    "seedance-2.5-flash-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "resolutions": ["720p", "480p"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["generate_audio", "image_urls", "web_search"]
+    },
+    "seedance-2.5-flash-lite-edit": {
+      "endpoint": "videos",
+      "upscale": true,
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "videoRequired": true,
+      "resolutions": ["720p"],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "video_urls",
+        "web_search"
+      ]
+    },
+    "seedance-2.5-flash-lite-extend": {
+      "endpoint": "videos",
+      "upscale": true,
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "videoRequired": true,
+      "resolutions": ["720p"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "video_urls",
+        "web_search"
+      ]
+    },
+    "seedance-2.5-flash-lite-i2v": {
+      "endpoint": "videos",
+      "upscale": true,
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "resolutions": ["720p"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["generate_audio", "image_urls", "web_search"]
+    },
+    "seedance-2.5-flash-lite-r2v": {
+      "endpoint": "videos",
+      "upscale": true,
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["adaptive", "1:1", "3:4", "4:3", "9:16", "16:9", "21:9"],
+      "resolutions": ["720p"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "video_urls",
+        "web_search"
+      ]
+    },
+    "seedance-2.5-flash-lite-t2v": {
+      "endpoint": "videos",
+      "upscale": true,
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "ratios": ["adaptive", "1:1", "3:4", "4:3", "9:16", "16:9", "21:9"],
+      "resolutions": ["720p"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["generate_audio", "web_search"]
+    },
+    "seedance-2.5-flash-r2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["adaptive", "1:1", "3:4", "4:3", "9:16", "16:9", "21:9"],
+      "resolutions": ["720p", "480p"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "video_urls",
+        "web_search"
+      ]
+    },
+    "seedance-2.5-flash-spicy-edit": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "videoRequired": true,
+      "resolutions": ["720p", "480p"],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "output_format",
+        "video_urls",
+        "web_search"
+      ]
+    },
+    "seedance-2.5-flash-spicy-extend": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "videoRequired": true,
+      "resolutions": ["720p", "480p"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "output_format",
+        "video_urls",
+        "web_search"
+      ]
+    },
+    "seedance-2.5-flash-spicy-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "resolutions": ["720p", "480p"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "generate_audio",
+        "image_urls",
+        "output_format",
+        "web_search"
+      ]
+    },
+    "seedance-2.5-flash-spicy-r2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["adaptive", "1:1", "3:4", "4:3", "9:16", "16:9", "21:9"],
+      "resolutions": ["720p", "480p"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "output_format",
+        "video_urls",
+        "web_search"
+      ]
+    },
+    "seedance-2.5-flash-spicy-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "ratios": ["adaptive", "1:1", "3:4", "4:3", "9:16", "16:9", "21:9"],
+      "resolutions": ["720p", "480p"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["generate_audio", "output_format", "web_search"]
+    },
+    "seedance-2.5-flash-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "ratios": ["adaptive", "1:1", "3:4", "4:3", "9:16", "16:9", "21:9"],
+      "resolutions": ["720p", "480p"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["generate_audio", "web_search"]
+    },
+    "seedance-2.5-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "resolutions": ["720p", "480p", "1080p", "4k"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["generate_audio", "image_urls", "output_format"]
+    },
+    "seedance-2.5-lite-i2v": {
+      "endpoint": "videos",
+      "upscale": true,
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16", "21:9"],
+      "resolutions": ["720p"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["generate_audio", "image_urls"]
+    },
+    "seedance-2.5-lite-r2v": {
+      "endpoint": "videos",
+      "upscale": true,
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16", "21:9"],
+      "resolutions": ["720p"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "video_urls"
+      ]
+    },
+    "seedance-2.5-lite-t2v": {
+      "endpoint": "videos",
+      "upscale": true,
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16", "21:9"],
+      "resolutions": ["720p"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["generate_audio"]
+    },
+    "seedance-2.5-r2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16", "21:9"],
+      "resolutions": ["720p", "480p", "1080p", "4k"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "output_format",
+        "video_urls"
+      ]
+    },
+    "seedance-2.5-spicy-edit": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "videoRequired": true,
+      "resolutions": ["720p", "480p", "1080p"],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "output_format",
+        "video_urls",
+        "web_search"
+      ]
+    },
+    "seedance-2.5-spicy-extend": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "videoRequired": true,
+      "resolutions": ["720p", "480p", "1080p"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "output_format",
+        "video_urls",
+        "web_search"
+      ]
+    },
+    "seedance-2.5-spicy-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["adaptive"],
+      "resolutions": ["720p", "480p", "1080p"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "generate_audio",
+        "image_urls",
+        "output_format",
+        "web_search"
+      ]
+    },
+    "seedance-2.5-spicy-r2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["adaptive", "1:1", "3:4", "4:3", "9:16", "16:9", "21:9"],
+      "resolutions": ["720p", "480p", "1080p"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "generate_audio",
+        "image_urls",
+        "output_format",
+        "video_urls",
+        "web_search"
+      ]
+    },
+    "seedance-2.5-spicy-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "ratios": ["adaptive", "1:1", "3:4", "4:3", "9:16", "16:9", "21:9"],
+      "resolutions": ["720p", "480p", "1080p"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["generate_audio", "output_format", "web_search"]
+    },
+    "seedance-2.5-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16", "21:9"],
+      "resolutions": ["720p", "480p", "1080p", "4k"],
+      "durations": [
+        4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["generate_audio", "output_format"]
+    },
+    "seedance-2.5-x-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["16:9", "9:16", "1:1"],
+      "resolutions": ["720p"],
+      "durations": [
+        5, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["image_urls"]
+    },
+    "seedance-2.5-x-r2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "2:3", "3:2"],
+      "resolutions": ["720p"],
+      "durations": [
+        5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+        24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["audio_urls", "image_urls", "video_urls"]
+    },
+    "seedance-2.5-x-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 30000,
+      "ratios": ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9", "2:3", "3:2"],
+      "resolutions": ["720p"],
+      "durations": [
+        5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+        24, 25, 26, 27, 28, 29, 30
+      ]
+    },
+    "veo3-1-fast": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 4000,
+      "imageField": "image_urls",
+      "ratios": ["16:9", "9:16"],
+      "resolutions": ["720p", "1080p"],
+      "advancedFields": ["image_urls"]
+    },
+    "veo3-1-fast-4k": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 4000,
+      "imageField": "image_urls",
+      "ratios": ["16:9", "9:16"],
+      "advancedFields": ["image_urls"]
+    },
+    "veo3-1-fast-ref": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 4000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["16:9", "9:16"],
+      "resolutions": ["720p", "1080p"],
+      "advancedFields": ["image_urls"]
+    },
+    "wan2.7-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 5000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "videoField": "video_url",
+      "resolutions": ["1080P", "720P"],
+      "durations": [5, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": [
+        "audio_url",
+        "image_urls",
+        "negative_prompt",
+        "prompt_extend",
+        "video_url",
+        "watermark"
+      ]
+    },
+    "wan2.7-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 5000,
+      "ratios": ["16:9", "9:16", "1:1", "4:3", "3:4"],
+      "resolutions": ["1080P", "720P"],
+      "durations": [5, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "advancedFields": [
+        "audio_url",
+        "negative_prompt",
+        "prompt_extend",
+        "watermark"
+      ]
+    },
+    "wan2.7-videoedit": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 5000,
+      "imageField": "image_urls",
+      "videoField": "video_url",
+      "videoRequired": true,
+      "resolutions": ["1080P", "720P"],
+      "durations": [2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "advancedFields": [
+        "audio_setting",
+        "image_urls",
+        "negative_prompt",
+        "prompt_extend",
+        "video_url",
+        "watermark"
+      ]
+    },
+    "wan3.0-i2v": {
+      "endpoint": "videos",
+      "promptLimit": 20000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080P", "480P", "720P"],
+      "durations": [
+        5, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+        22, 23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["generate_audio", "image_urls", "watermark"]
+    },
+    "wan3.0-prime-pro-spicy-i2v": {
+      "endpoint": "videos",
+      "promptLimit": 20000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080P", "2K", "4K"],
+      "durations": [
+        5, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+        22, 23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "generate_audio",
+        "image_urls",
+        "prompt_extend",
+        "watermark"
+      ]
+    },
+    "wan3.0-prime-pro-spicy-r2v": {
+      "endpoint": "videos",
+      "promptLimit": 20000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080P", "2K", "4K"],
+      "durations": [
+        5, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+        22, 23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "file_url",
+        "generate_audio",
+        "image_urls",
+        "link_url",
+        "prompt_extend",
+        "video_urls",
+        "watermark"
+      ]
+    },
+    "wan3.0-prime-pro-spicy-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 20000,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080P", "2K", "4K"],
+      "durations": [
+        5, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+        22, 23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["generate_audio", "prompt_extend", "watermark"]
+    },
+    "wan3.0-prime-r2v": {
+      "endpoint": "videos",
+      "promptLimit": 20000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080P", "480P", "720P"],
+      "durations": [
+        5, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+        22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
+        40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "file_url",
+        "generate_audio",
+        "image_urls",
+        "link_url",
+        "video_urls",
+        "watermark"
+      ]
+    },
+    "wan3.0-prime-spicy-i2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 20000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080P", "480P", "720P"],
+      "durations": [
+        5, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+        22, 23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "generate_audio",
+        "image_urls",
+        "prompt_extend",
+        "watermark"
+      ]
+    },
+    "wan3.0-prime-spicy-r2v": {
+      "endpoint": "videos",
+      "promptLimit": 20000,
+      "imageField": "image_urls",
+      "videoField": "video_urls",
+      "referenceRequired": true,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080P", "480P", "720P"],
+      "durations": [
+        5, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+        22, 23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "audio_urls",
+        "file_url",
+        "generate_audio",
+        "image_urls",
+        "link_url",
+        "prompt_extend",
+        "video_urls",
+        "watermark"
+      ]
+    },
+    "wan3.0-prime-spicy-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 20000,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080P", "480P", "720P"],
+      "durations": [
+        5, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+        22, 23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["generate_audio", "prompt_extend", "watermark"]
+    },
+    "wan3.0-prime-t2v": {
+      "endpoint": "videos",
+      "promptRequired": true,
+      "promptLimit": 20000,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080P", "480P", "720P"],
+      "durations": [
+        5, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+        22, 23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": ["generate_audio", "watermark"]
+    },
+    "wan3.0-spicy-i2v": {
+      "endpoint": "videos",
+      "promptLimit": 20000,
+      "imageField": "image_urls",
+      "imageRequired": true,
+      "ratios": ["adaptive", "16:9", "4:3", "1:1", "3:4", "9:16"],
+      "resolutions": ["1080P", "480P", "720P"],
+      "durations": [
+        5, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+        22, 23, 24, 25, 26, 27, 28, 29, 30
+      ],
+      "advancedFields": [
+        "generate_audio",
+        "image_urls",
+        "prompt_extend",
+        "watermark"
+      ]
+    }
+  }
+}

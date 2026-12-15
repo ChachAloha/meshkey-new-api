@@ -40,7 +40,10 @@ import { Footer } from '@/components/layout/components/footer'
 import { PageTransition } from '@/components/page-transition'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
+import { useIsSidebarModuleVisible } from '@/hooks/use-sidebar-config'
 
+import { CanvasButton } from './canvas-button'
+import { saveCanvasDraft } from './canvas-draft'
 import { StudioGuide } from './guide'
 import { studioContent, type Work, type Kind } from './media'
 
@@ -68,6 +71,7 @@ const mediaPath = (id: string) => `/mk/v1/${id}.webp`
 
 function Hero(props: { slides: Work[]; onSelect: (work: Work) => void }) {
   const { t, i18n } = useTranslation()
+  const canvasVisible = useIsSidebarModuleVisible('/playground')
   const [index, setIndex] = useState(0)
   const touch = useRef<{ x: number; y: number } | null>(null)
   const move = (delta: number) =>
@@ -121,11 +125,25 @@ function Hero(props: { slides: Work[]; onSelect: (work: Work) => void }) {
             {t('Imagine it.')}
             <em>{t('Frame it.')}</em>
           </h1>
-          <p>{t('One API for AI images, video and upscaling.')}</p>
+          <p>
+            {canvasVisible
+              ? t(
+                  'Create images and videos on the canvas, or upscale your artwork.'
+                )
+              : t('One API for AI images, video and upscaling.')}
+          </p>
           <div className='mk-actions'>
             <Button
               className='mk-main-btn'
-              onClick={() => props.onSelect(props.slides[index])}
+              render={
+                canvasVisible ? (
+                  <Link to='/playground' preload={false} />
+                ) : undefined
+              }
+              onClick={() => {
+                if (canvasVisible) saveCanvasDraft()
+                else props.onSelect(props.slides[index])
+              }}
             >
               {t('Start creating')}
               <ArrowRight />
@@ -361,6 +379,7 @@ function PromptDialog(props: {
       contentHeight='auto'
       contentClassName='mk-dialog sm:max-w-[760px]'
       initialFocus={false}
+      footerClassName='sm:flex-wrap'
       footer={
         <>
           <CopyButton
@@ -372,6 +391,7 @@ function PromptDialog(props: {
             {action}
           </CopyButton>
           <Button
+            variant='outline'
             size='lg'
             disabled={!upscale && !prompt.trim()}
             onClick={() => props.onUse({ ...props.item, prompt })}
@@ -379,6 +399,17 @@ function PromptDialog(props: {
             <CodeXml />
             {t('Use in API example')}
           </Button>
+          <CanvasButton
+            size='lg'
+            disabled={!upscale && !prompt.trim()}
+            draft={{
+              model: model.id,
+              kind: props.item.kind,
+              ...(upscale
+                ? { image: new URL(image, location.origin).href }
+                : { prompt }),
+            }}
+          />
         </>
       }
     >

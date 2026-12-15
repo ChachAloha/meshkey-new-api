@@ -88,6 +88,27 @@ afterEach(() => {
 })
 
 describe('model cards', () => {
+  it('uses a readable media title and preserves the exact copyable model ID', async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+    const model = pricingModel({
+      model_name: 'veo3-1-fast',
+      supported_endpoint_types: ['APIPod Videos'],
+      description: 'Veo 3.1 Fast。Async route /apipod/v1/videos/generations',
+      tags: '视频,文生视频,图生视频',
+    })
+    render(<ModelCard model={model} onClick={onClick} />)
+    expect(screen.getByText('veo3-1-fast')).toBeVisible()
+    expect(
+      within(screen.getByRole('group', { name: 'Tags' })).getByText('图生视频')
+    ).toBeVisible()
+    await user.click(screen.getByRole('button', { name: 'Copy model name' }))
+    expect(await navigator.clipboard.readText()).toBe('veo3-1-fast')
+    expect(onClick).not.toHaveBeenCalled()
+    await user.click(screen.getByRole('button', { name: 'Veo 3.1 Fast' }))
+    expect(onClick).toHaveBeenCalledWith('veo3-1-fast')
+  })
+
   it('shows separate generic and image cache prices including a free image cache', () => {
     render(
       <CachedPriceCell

@@ -21,6 +21,7 @@ import { memo, useMemo, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { CopyButton } from '@/components/copy-button'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
 import { getLobeIcon } from '@/lib/lobe-icon'
@@ -37,6 +38,7 @@ import {
   isUnconfiguredTaskUsageModel,
 } from '../lib/dynamic-price'
 import { parseTags } from '../lib/filters'
+import { mediaEndpoint } from '../lib/media-samples'
 import { isTokenBasedModel } from '../lib/model-helpers'
 import { withBasePricing } from '../lib/plugin-pricing'
 import { formatPrice, formatRequestPrice } from '../lib/price'
@@ -67,6 +69,8 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
   const isTokenBased = isTokenBasedModel(model)
   const tokenUnitLabel = tokenUnit === 'K' ? '1K' : '1M'
   const tags = parseTags(props.model.tags)
+  const media = mediaEndpoint(props.model)
+  const headline = media ? props.model.description?.split('。')[0] : null
   const groups = props.model.enable_groups || []
   const endpoints = props.model.supported_endpoint_types || []
   const modelIconKey = props.model.icon || props.model.vendor_icon
@@ -270,11 +274,11 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
   }
 
   return (
-    <Card className='hover:ring-foreground/20 h-full min-w-0 gap-3 transition-colors'>
+    <Card className='hover:ring-primary/50 focus-within:ring-primary/50 h-full min-w-0 gap-4 rounded-2xl transition duration-200 motion-safe:hover:-translate-y-0.5'>
       <CardHeader className='flex flex-row items-start gap-3'>
         <div
           aria-hidden
-          className='bg-muted/50 flex size-10 shrink-0 items-center justify-center rounded-lg'
+          className='bg-muted flex size-11 shrink-0 items-center justify-center rounded-xl'
         >
           {modelIcon || (
             <span className='text-muted-foreground text-sm font-bold'>
@@ -284,10 +288,16 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
         </div>
         <div className='min-w-0 flex-1'>
           <h3
-            className='line-clamp-2 font-mono text-[15px] leading-snug font-semibold [overflow-wrap:anywhere]'
+            className='line-clamp-2 text-base leading-snug font-semibold tracking-tight [overflow-wrap:anywhere]'
             title={props.model.model_name}
           >
-            {props.model.model_name}
+            <Button
+              variant='link'
+              className='text-foreground hover:text-primary h-auto w-full justify-start rounded-sm p-0 text-left text-base leading-snug font-semibold whitespace-normal hover:no-underline'
+              onClick={() => props.onClick(props.model.model_name)}
+            >
+              {headline || props.model.model_name}
+            </Button>
           </h3>
           {props.model.vendor_name && (
             <p
@@ -307,10 +317,39 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
       </CardHeader>
       <CardContent className='flex flex-1 flex-col gap-3'>
         <div className='flex min-w-0 flex-col gap-1.5'>
-          <p className='text-muted-foreground line-clamp-2 text-[13px] leading-5 break-words'>
-            {props.model.description || t('No description available.')}
-          </p>
-          {tags.length > 0 && (
+          {media ? (
+            <code
+              className='text-muted-foreground truncate font-mono text-xs'
+              title={props.model.model_name}
+            >
+              {props.model.model_name}
+            </code>
+          ) : (
+            <p className='text-muted-foreground line-clamp-2 text-[13px] leading-5 break-words'>
+              {props.model.description || t('No description available.')}
+            </p>
+          )}
+          {media && tags.length > 0 && (
+            <div
+              role='group'
+              aria-label={t('Tags')}
+              className='mt-1 flex flex-wrap gap-1.5'
+            >
+              {tags.map((tag, index) => (
+                <Badge
+                  key={tag}
+                  variant='secondary'
+                  className={cn(
+                    'h-6 rounded-lg px-2 font-normal',
+                    index === 0 && 'bg-primary/10 text-primary'
+                  )}
+                >
+                  {tag}
+                </Badge>
+              ))}
+            </div>
+          )}
+          {!media && tags.length > 0 && (
             <div
               role='group'
               aria-label={t('Tags')}
@@ -347,7 +386,7 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
             {priceSummary}
           </div>
         </div>
-        {(groups.length > 0 || endpoints.length > 0) && (
+        {!media && (groups.length > 0 || endpoints.length > 0) && (
           <dl
             className={cn(
               'grid min-w-0 grid-cols-2 gap-3 text-xs',
@@ -398,19 +437,42 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
         )}
       </CardContent>
       <CardFooter className='mt-auto border-0 bg-transparent pt-0'>
-        <ModelPerfBadge
-          perf={props.perf}
-          className='border-border/60 border-t pt-2'
-        >
-          <Button
-            variant='ghost'
-            size='sm'
-            onClick={() => props.onClick(props.model.model_name || '')}
+        {media && !props.perf ? (
+          <div className='border-border/70 flex w-full min-w-0 items-center justify-between gap-2 border-t pt-3'>
+            <span
+              className='text-muted-foreground truncate text-xs'
+              title={groups.join(', ')}
+            >
+              {groups.join(', ')}
+            </span>
+            <Button
+              variant='ghost'
+              size='sm'
+              className='text-primary hover:text-primary'
+              onClick={() => props.onClick(props.model.model_name)}
+            >
+              {t('Details')}
+              <ChevronRight aria-hidden className='size-3.5' />
+            </Button>
+          </div>
+        ) : (
+          <ModelPerfBadge
+            perf={props.perf}
+            className={cn(
+              'border-border/60 border-t pt-2',
+              media && 'flex-wrap [&_dl]:gap-3'
+            )}
           >
-            {t('Details')}
-            <ChevronRight aria-hidden className='size-3.5' />
-          </Button>
-        </ModelPerfBadge>
+            <Button
+              variant='ghost'
+              size='sm'
+              onClick={() => props.onClick(props.model.model_name || '')}
+            >
+              {t('Details')}
+              <ChevronRight aria-hidden className='size-3.5' />
+            </Button>
+          </ModelPerfBadge>
+        )}
       </CardFooter>
     </Card>
   )

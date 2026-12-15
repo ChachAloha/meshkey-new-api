@@ -18,7 +18,7 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { createFileRoute } from '@tanstack/react-router'
 
-import { Home } from '@/features/home'
+import { Home } from '@/features/studio'
 
 export const Route = createFileRoute('/')({
   component: Home,

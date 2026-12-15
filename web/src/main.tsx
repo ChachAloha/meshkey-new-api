@@ -37,6 +37,7 @@ import { routeTree } from './routeTree.gen'
 
 // Styles
 import './styles/index.css'
+import './styles/studio.css'
 
 // Ensure VChart theme is initialized before any chart mounts (prevents white default theme flash)
 // VChart theme is driven by our ThemeProvider (html.light/html.dark) via per-chart `theme` prop.
@@ -53,6 +54,7 @@ const router = createRouter({
   context: { queryClient },
   defaultPreload: 'intent',
   defaultPreloadStaleTime: 0,
+  scrollRestoration: true,
 })
 
 // Register the router instance for type safety
@@ -105,7 +107,7 @@ if (!rootElement.innerHTML) {
   root.render(
     <StrictMode>
       <QueryClientProvider client={queryClient}>
-        <ThemeProvider>
+        <ThemeProvider defaultTheme='dark'>
           <FontProvider>
             <DirectionProvider>
               <RouterProvider router={router} />

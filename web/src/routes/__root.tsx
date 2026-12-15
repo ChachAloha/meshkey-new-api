@@ -23,10 +23,12 @@ import {
   Outlet,
   redirect,
   useNavigate,
+  useRouterState,
 } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 import { useEffect } from 'react'
 
+import { PublicHeader } from '@/components/layout/components/public-header'
 import { NavigationProgress } from '@/components/navigation-progress'
 import { Toaster } from '@/components/ui/sonner'
 import { ThemeCustomizationProvider } from '@/context/theme-customization-provider'
@@ -46,6 +48,14 @@ import { useAuthStore } from '@/stores/auth-store'
 
 function RootComponent() {
   const navigate = useNavigate()
+  const showHeader = useRouterState({
+    select: (state) =>
+      !state.matches.some(
+        (match) =>
+          match.routeId.startsWith('/_authenticated') ||
+          match.routeId.startsWith('/setup')
+      ),
+  })
   const queryClient = useQueryClient()
 
   // Load system configuration (logo, system name, etc.) from backend
@@ -95,8 +105,9 @@ function RootComponent() {
   return (
     <ThemeCustomizationProvider>
       <NavigationProgress />
+      {showHeader && <PublicHeader />}
       <Outlet />
-      <Toaster closeButton duration={5000} position='top-center' richColors />
+      <Toaster closeButton duration={3500} position='bottom-right' richColors />
       {import.meta.env.MODE === 'development' && (
         <>
           <ReactQueryDevtools buttonPosition='bottom-left' />

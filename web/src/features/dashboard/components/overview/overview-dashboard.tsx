@@ -74,14 +74,12 @@ const SETUP_GUIDE_VISIBILITY_STORAGE_KEY =
   'dashboard_overview_setup_guide_expanded'
 
 const SETUP_GUIDE_CODE_PATTERN = [
-  'const request = await client.responses.create({',
-  "  model: 'gpt-4.1-mini',",
-  "  input: 'Start routing traffic',",
-  '})',
+  'POST /apipod/v1/images/generations',
+  '  "model": "gpt-image-2",',
+  '  "prompt": "A cinematic sunrise."',
   '',
-  'if (request.output_text) {',
-  '  console.log(request.output_text)',
-  '}',
+  'GET /apipod/v1/images/status/{task_id}',
+  '  data.result',
 ].join('\n')
 
 type DashboardActionPath =
@@ -145,20 +143,11 @@ function getCurrentOrigin(): string {
   return window.location.origin
 }
 
-function normalizeEndpoint(sourceUrl?: string): string {
-  const fallback = `${getCurrentOrigin()}/v1/chat/completions`
-  const trimmed = sourceUrl?.trim()
-  if (!trimmed) return fallback
-
-  const withoutTrailingSlash = trimmed.replace(/\/+$/, '')
-  if (withoutTrailingSlash.endsWith('/v1/chat/completions')) {
-    return withoutTrailingSlash
-  }
-  if (withoutTrailingSlash.endsWith('/v1')) {
-    return `${withoutTrailingSlash}/chat/completions`
-  }
-  return `${withoutTrailingSlash}/v1/chat/completions`
-}
+const examples = [
+  { model: 'gpt-image-2', type: 'images' },
+  { model: 'veo3-1-fast', type: 'videos' },
+  { model: 'seedream-5.5', type: 'images' },
+] as const
 
 function getPreferredKey(keys: ApiKey[]): ApiKey | null {
   return keys.find((item) => item.status === 1) ?? keys[0] ?? null
@@ -179,7 +168,7 @@ function buildCurlCommand(args: {
     `curl ${args.endpoint} \\`,
     '  -H "Content-Type: application/json" \\',
     `  -H "Authorization: Bearer ${args.apiKey}" \\`,
-    `  -d '{"model":"${args.model}","messages":[{"role":"user","content":"Say hello in one sentence."}]}'`,
+    `  -d '{"model":"${args.model}","prompt":"A cinematic sunrise over the mountains."}'`,
   ].join('\n')
 }
 
@@ -383,7 +372,7 @@ function RequestPreview(props: {
           {previewLines.map((line) => (
             <code
               key={line}
-              className='text-muted-foreground truncate'
+              className='text-muted-foreground break-all whitespace-pre-wrap'
               title={line}
             >
               {line}
@@ -522,8 +511,8 @@ export function OverviewDashboard() {
       },
       {
         title: t('Send a request'),
-        description: t('Verify routing with Playground or your client'),
-        to: '/playground',
+        description: t('API guide'),
+        to: '/pricing',
         icon: TerminalSquare,
         completed: requestCount > 0,
       },
@@ -567,6 +556,12 @@ export function OverviewDashboard() {
     [isAdmin, quickActions]
   )
 
+  const selectedExample = examples.find(
+    ({ model }) =>
+      modelsQuery.data?.includes(model) &&
+      (!preferredKey?.model_limits_enabled ||
+        preferredKey.model_limits?.split(',').includes(model))
+  )
   const heroSignals = useMemo<HeroSignal[]>(
     () => [
       {
@@ -583,19 +578,21 @@ export function OverviewDashboard() {
       },
       {
         label: t('Model selected'),
-        value: modelsQuery.data?.[0] ?? t('Loading'),
+        value: selectedExample?.model ?? t('Model Square'),
         icon: Timer,
         tone: 'chart-4',
       },
     ],
-    [apiInfoItems.length, modelsQuery.data, preferredKey, t]
+    [apiInfoItems.length, selectedExample, preferredKey, t]
   )
 
   const requestExample = useMemo<RequestExample>(() => {
-    const endpoint = normalizeEndpoint(apiInfoItems[0]?.url)
-    const model = modelsQuery.data?.[0] ?? 'gpt-4o-mini'
+    const { model, type } = selectedExample ?? examples[0]
+    const endpoint = `${getCurrentOrigin()}/apipod/v1/${type}/generations`
     const keyName = preferredKey?.name ?? t('No API key yet')
-    const ready = Boolean(preferredKey?.id && model)
+    const ready = Boolean(
+      preferredKey?.id && preferredKey.status === 1 && selectedExample
+    )
 
     return {
       endpoint,
@@ -607,7 +604,7 @@ export function OverviewDashboard() {
         : 'sk-...',
       ready,
     }
-  }, [apiInfoItems, modelsQuery.data, preferredKey, t])
+  }, [selectedExample, preferredKey, t])
 
   const completedStepCount = startSteps.filter((step) => step.completed).length
   const setupComplete = completedStepCount === startSteps.length

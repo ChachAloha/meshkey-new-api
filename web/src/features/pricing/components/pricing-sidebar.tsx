@@ -96,7 +96,7 @@ function FilterChip(props: {
       size='sm'
       onClick={props.onClick}
       aria-pressed={props.active}
-      className='h-auto max-w-full gap-1.5 px-2 py-1 text-xs'
+      className='aria-pressed:border-primary/40 aria-pressed:text-primary aria-pressed:bg-primary/10 h-auto max-w-full gap-1.5 px-2 py-1 text-xs'
       title={props.option.label}
     >
       {props.option.icon && (
@@ -243,13 +243,22 @@ export const PricingSidebar = memo(function PricingSidebar(
     })),
   ]
 
+  const mediaCatalog =
+    counts.endpoints.has('APIPod Images') ||
+    counts.endpoints.has('APIPod Videos')
+  const endpointLabels = mediaCatalog
+    ? [...counts.endpoints.keys()].map((key) => [
+        key,
+        key === ENDPOINT_TYPES.OPENAI ? t('Task') : key,
+      ])
+    : Object.entries(endpointTypeLabels)
   const endpointOptions: FilterOption[] = [
     {
       value: ENDPOINT_TYPES.ALL,
       label: endpointTypeLabels[ENDPOINT_TYPES.ALL],
       count: props.models.length,
     },
-    ...Object.entries(endpointTypeLabels)
+    ...endpointLabels
       .filter(([value]) => value !== ENDPOINT_TYPES.ALL)
       .map(([value, label]) => ({
         value,
@@ -259,7 +268,7 @@ export const PricingSidebar = memo(function PricingSidebar(
   ]
 
   return (
-    <aside className={cn('bg-card rounded-xl border p-3', props.className)}>
+    <aside className={cn('bg-card/70 rounded-2xl border p-4', props.className)}>
       <div className='mb-2.5 flex items-center justify-between gap-2'>
         <div>
           <h2 className='text-foreground text-sm font-bold'>{t('Filter')}</h2>

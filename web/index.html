@@ -6,22 +6,22 @@
     <meta name="google" content="notranslate" />
 
     <!-- Primary Meta Tags -->
-    <title>New API</title>
+    <title>Meshkey.ai · New API</title>
     <meta name="title" content="New API" />
     <meta
       name="description"
-      content="Unified AI API gateway and admin dashboard."
+      content="Meshkey.ai · AI 视觉创作平台。图像生成、视频创作与超分增强。Unified AI API gateway and admin dashboard."
     />
 
-    <meta name="theme-color" content="#fff" />
+    <meta name="theme-color" content="#0c0c0e" />
     <!-- Resolve the theme before first paint so the page never flashes light
          and one-shot detectors (e.g. Dark Reader) see the real theme.
          Keep in sync with ThemeProvider and THEME_STORAGE_KEYS.mode. -->
     <script>
       ;(function () {
-        var theme = 'system'
+        var theme = 'dark'
         try {
-          theme = localStorage.getItem('newapi:theme:v1:mode') || 'system'
+          theme = localStorage.getItem('newapi:theme:v1:mode') || 'dark'
         } catch (e) {}
         if (theme !== 'dark' && theme !== 'light') {
           theme = window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -30,6 +30,21 @@
         }
         document.documentElement.classList.add(theme)
       })()
+    </script>
+    <style>
+      html {background:#0c0c0e} html.light {background:#faf9f7}
+      #root:empty::before{content:'';display:block;width:89%;height:52vh;margin:5rem auto;border-radius:22px;background:linear-gradient(115deg,#ffffff05,#ffffff0d,#ffffff05)}
+      #root:empty::after{content:'';position:fixed;top:40%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%);background:center/contain no-repeat url('/mk/v1/icon.svg')}
+    </style>
+    <link rel="icon" href="/mk/v1/icon.svg" type="image/svg+xml"/>
+    <script>
+      if (location.pathname === '/') {
+        const hero = document.createElement('link')
+        hero.rel = 'preload'
+        hero.as = 'image'
+        hero.href = window.matchMedia('(max-width: 680px)').matches ? '/mk/v1/solar-sm.webp' : '/mk/v1/solar.webp'
+        document.head.appendChild(hero)
+      }
     </script>
     <!--umami-->
     <!--Google Analytics-->

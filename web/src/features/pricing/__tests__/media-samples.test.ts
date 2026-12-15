@@ -1,0 +1,84 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+import { describe, it, expect } from 'vitest'
+
+import { mediaEndpoint, mediaSample, sampleBody } from '../lib/media-samples'
+import type { PricingModel } from '../types'
+
+const video: PricingModel = {
+  id: 1,
+  model_name: 'veo3-1-fast',
+  quota_type: 0,
+  completion_ratio: 1,
+  model_ratio: 1,
+  enable_groups: ['default'],
+  tags: '视频,文生视频,图生视频',
+  supported_endpoint_types: ['openai', 'APIPod Videos', 'openai-video'],
+}
+const base = 'https://meshkey.ai'
+describe('Media API examples', () => {
+  it('selects native task endpoints ahead of legacy aliases', () => {
+    expect(mediaEndpoint(video)).toBe('/apipod/v1/videos')
+    expect(
+      mediaEndpoint({ ...video, supported_endpoint_types: ['APIPod Images'] })
+    ).toBe('/apipod/v1/images')
+    expect(
+      mediaEndpoint({ ...video, supported_endpoint_types: ['openai'] })
+    ).toBeUndefined()
+  })
+  it('provides a public input image for Nano Banana upscaling', () => {
+    const body = sampleBody({ ...video, model_name: 'nano-banana-3' }, base)
+    expect(JSON.parse(body ?? 'null')).toMatchObject({
+      resolution: '4K',
+      task: 'upscale',
+      image_urls: ['https://meshkey.ai/mk/v1/fox.webp'],
+    })
+  })
+  it.each(['curl', 'python', 'javascript', 'typescript'] as const)(
+    'uses %s environment variables, preserving separate submit and status operations',
+    (lang) => {
+      const url = base + mediaEndpoint(video)
+      const submit = mediaSample(
+        lang,
+        `${url}/generations`,
+        video.model_name,
+        false,
+        sampleBody(video, base)
+      )
+      expect(submit).toContain('MESHKEY_API_KEY')
+      expect(submit).toContain('prompt')
+      expect(submit).not.toContain('messages')
+      const status = mediaSample(
+        lang,
+        `${url}/status/`,
+        video.model_name,
+        true,
+        undefined
+      )
+      expect(status).toContain('TASK_ID')
+      expect(status).not.toContain('params.json')
+      expect(status).not.toContain('POST')
+      const editBody = sampleBody({ ...video, tags: '视频编辑' }, base)
+      expect(editBody).toBeUndefined()
+      expect(
+        mediaSample(lang, `${url}/generations`, 'edit-model', false, editBody)
+      ).toContain('params.json')
+    }
+  )
+})

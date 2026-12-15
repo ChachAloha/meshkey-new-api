@@ -23,12 +23,11 @@ import { ProfileDropdown } from '@/components/profile-dropdown'
 import { Search } from '@/components/search'
 import { SystemUpdateAction } from '@/features/system-update/system-update-action'
 import { useNotifications } from '@/hooks/use-notifications'
-import { useTopNavLinks } from '@/hooks/use-top-nav-links'
 
 import { defaultTopNavLinks } from '../config/top-nav.config'
 import type { TopNavLink } from '../types'
 import { Header } from './header'
-import { SystemBrand } from './system-brand'
+import { StudioNav, StudioWordmark } from './studio-nav'
 import { TopNav } from './top-nav'
 
 /**
@@ -104,29 +103,26 @@ export function AppHeader({
   showConfigDrawer = true,
   showProfileDropdown = true,
 }: AppHeaderProps) {
-  // Prioritize dynamically generated links from backend
-  const dynamicLinks = useTopNavLinks()
-  const links = dynamicLinks.length > 0 ? dynamicLinks : navLinks
-
   // Notifications hook
   const notifications = useNotifications()
 
   return (
-    <Header>
+    <Header className='mk-admin-bar'>
       <div className='@container/system-brand flex min-w-0 flex-1 items-center gap-1'>
-        <SystemBrand variant='inline' />
+        <StudioWordmark />
         <SystemUpdateAction presentation='version' />
       </div>
 
+      {showTopNav && navLinks === defaultTopNavLinks && <StudioNav />}
       {leftContent ? (
         <div className='ms-2 flex items-center'>{leftContent}</div>
       ) : null}
 
       {rightContent ?? (
         <div className='ms-auto flex shrink-0 items-center gap-1 sm:gap-2'>
-          {showTopNav && (
+          {showTopNav && navLinks !== defaultTopNavLinks && (
             <div className='me-1 hidden lg:block'>
-              <TopNav links={links} />
+              <TopNav links={navLinks} />
             </div>
           )}
           {showSearch && (

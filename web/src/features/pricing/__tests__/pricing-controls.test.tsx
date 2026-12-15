@@ -62,6 +62,24 @@ function toolbarProps(): PricingToolbarProps {
 }
 
 describe('pricing controls', () => {
+  it('offers actual media protocols instead of labeling unified task endpoints as chat', async () => {
+    const user = userEvent.setup()
+    const props = toolbarProps()
+    const model: PricingModel = {
+      id: 1,
+      model_name: 'test',
+      quota_type: 0,
+      model_ratio: 1,
+      completion_ratio: 1,
+      enable_groups: ['default'],
+      supported_endpoint_types: ['openai', 'APIPod Videos', 'openai-video'],
+    }
+    render(<PricingSidebar {...props} models={[model]} />)
+    expect(screen.queryByRole('button', { name: /^Chat/ })).toBeNull()
+    await user.click(screen.getByRole('button', { name: /^APIPod Videos/ }))
+    expect(props.onEndpointTypeChange).toHaveBeenCalledWith('APIPod Videos')
+  })
+
   it.each<{
     name: string
     pricing: Partial<PricingModel>

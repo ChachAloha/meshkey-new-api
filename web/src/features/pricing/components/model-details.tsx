@@ -79,6 +79,7 @@ import {
   type DynamicPriceEntry,
 } from '../lib/dynamic-price'
 import { parseTags } from '../lib/filters'
+import { mediaEndpoint } from '../lib/media-samples'
 import { getAvailableGroups, isTokenBasedModel } from '../lib/model-helpers'
 import {
   withBasePricing,
@@ -605,12 +606,33 @@ function ModelHeader(props: { model: PricingModel }) {
   const modelIconKey = model.icon || model.vendor_icon
   const modelIcon = modelIconKey ? getLobeIcon(modelIconKey, 20) : null
   const description = model.description || model.vendor_description || null
+  const media = mediaEndpoint(model)
+  const artwork = media?.endsWith('/videos') ? 'drive' : 'bloom'
 
   return (
-    <header className='pb-4'>
+    <header
+      className={cn(
+        'pb-4',
+        media &&
+          'bg-card relative isolate overflow-hidden rounded-2xl border p-5 sm:p-7 sm:pr-[25%]'
+      )}
+    >
+      {media && (
+        <>
+          <img
+            src={`/mk/v1/${artwork}.webp`}
+            alt=''
+            className='absolute inset-0 -z-20 size-full object-cover object-[78%_52%] opacity-70'
+          />
+          <div
+            aria-hidden
+            className='from-card via-card/90 absolute inset-0 -z-10 bg-linear-to-r via-60% to-transparent'
+          />
+        </>
+      )}
       <div className='flex items-center gap-2.5'>
         {modelIcon}
-        <h1 className='font-mono text-xl font-bold tracking-tight sm:text-2xl'>
+        <h1 className='min-w-0 text-xl font-bold tracking-tight [overflow-wrap:anywhere] sm:text-2xl'>
           {model.model_name}
         </h1>
         <CopyButton
@@ -630,7 +652,7 @@ function ModelHeader(props: { model: PricingModel }) {
         <ModelBillingModeBadge model={model} />
       </div>
       {description && (
-        <p className='text-muted-foreground mt-2 text-sm leading-relaxed'>
+        <p className='text-muted-foreground mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]'>
           {description}
         </p>
       )}
@@ -1530,14 +1552,14 @@ export function ModelDetailsContent(props: ModelDetailsContentProps) {
       <ModelHeader model={props.model} />
 
       <Tabs defaultValue='overview' className='gap-4'>
-        <TabsList className='bg-muted/60 grid w-full grid-cols-3 gap-1 rounded-lg p-1 group-data-horizontal/tabs:h-auto'>
+        <TabsList className='bg-muted/60 grid w-full grid-cols-3 gap-1 rounded-xl p-1 group-data-horizontal/tabs:h-auto'>
           {TAB_VALUES.map((value) => {
             const Icon = TAB_META[value].icon
             return (
               <TabsTrigger
                 key={value}
                 value={value}
-                className='h-8 min-w-0 gap-1.5 rounded-md px-3 text-xs sm:text-sm'
+                className='data-active:text-primary h-9 min-w-0 gap-1.5 rounded-lg px-3 text-xs sm:text-sm'
               >
                 <Icon className='size-3.5' />
                 <span className='truncate'>{t(TAB_META[value].labelKey)}</span>
@@ -1667,7 +1689,7 @@ export function ModelDetails() {
   if (isLoading) {
     return (
       <PublicLayout>
-        <div className='mx-auto max-w-5xl px-4 sm:px-6'>
+        <div className='mx-auto max-w-5xl pt-6 sm:px-6 sm:pt-10'>
           <Skeleton className='mb-4 h-5 w-16' />
           <div className='space-y-2'>
             <Skeleton className='h-7 w-64' />
@@ -1709,7 +1731,7 @@ export function ModelDetails() {
 
   return (
     <PublicLayout>
-      <div className='mx-auto max-w-5xl px-4 sm:px-6'>
+      <div className='mx-auto max-w-5xl pt-6 sm:px-6 sm:pt-10'>
         <Button
           variant='ghost'
           size='sm'

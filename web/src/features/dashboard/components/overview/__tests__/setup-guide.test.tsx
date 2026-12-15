@@ -76,7 +76,7 @@ beforeEach(() => {
           },
         }
       case '/api/user/models':
-        return { data: { success: true, data: ['gpt-4o-mini'] } }
+        return { data: { success: true, data: ['gpt-image-2'] } }
       case '/api/data/self':
         return { data: { success: true, data: [] } }
       default:
@@ -107,6 +107,17 @@ async function renderOverview() {
 }
 
 describe('overview setup guide', () => {
+  it('shows a media request matching the model platform', async () => {
+    useAuthStore
+      .getState()
+      .auth.setUser({ id: 1, username: 'creator', role: 1 })
+    await renderOverview()
+    expect(
+      await screen.findByText(/curl .*apipod\/v1\/images\/generations/)
+    ).toBeVisible()
+    expect(screen.getByText(/"model":"gpt-image-2","prompt"/)).toBeVisible()
+  })
+
   it('shows usage first and only a header entry when setup is complete', async () => {
     await renderOverview()
 

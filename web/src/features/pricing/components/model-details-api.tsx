@@ -40,6 +40,7 @@ import { Badge } from '@/components/ui/badge'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useStatus } from '@/hooks/use-status'
 
+import { mediaEndpoint, mediaSample, sampleBody } from '../lib/media-samples'
 import {
   buildRateLimits,
   buildSupportedParameters,
@@ -109,7 +110,7 @@ function buildChatSample(lang: Lang, ctx: SampleContext): string {
       `curl ${url} \\`,
       `  -H "Authorization: Bearer $${ctx.apiKeyEnv}" \\`,
       `  -H "Content-Type: application/json" \\`,
-      `  -d '${bodyJson.replace(/\n/g, '\n     ')}'`,
+      `  -d '${bodyJson.replaceAll('\n', '\n     ')}'`,
     ].join('\n')
   }
 
@@ -177,7 +178,7 @@ function buildAnthropicSample(lang: Lang, ctx: SampleContext): string {
       `  -H "x-api-key: $${ctx.apiKeyEnv}" \\`,
       `  -H "anthropic-version: 2023-06-01" \\`,
       `  -H "Content-Type: application/json" \\`,
-      `  -d '${body.replace(/\n/g, '\n     ')}'`,
+      `  -d '${body.replaceAll('\n', '\n     ')}'`,
     ].join('\n')
   }
   if (lang === 'python') {
@@ -249,7 +250,7 @@ function buildGeminiSample(lang: Lang, ctx: SampleContext): string {
     return [
       `curl '${url}' \\`,
       `  -H 'Content-Type: application/json' \\`,
-      `  -d '${body.replace(/\n/g, '\n     ')}'`,
+      `  -d '${body.replaceAll('\n', '\n     ')}'`,
     ].join('\n')
   }
   if (lang === 'python') {
@@ -299,7 +300,7 @@ function buildEmbeddingSample(lang: Lang, ctx: SampleContext): string {
       `curl ${url} \\`,
       `  -H "Authorization: Bearer $${ctx.apiKeyEnv}" \\`,
       `  -H "Content-Type: application/json" \\`,
-      `  -d '${body.replace(/\n/g, '\n     ')}'`,
+      `  -d '${body.replaceAll('\n', '\n     ')}'`,
     ].join('\n')
   }
   if (lang === 'python') {
@@ -365,7 +366,7 @@ function buildImageSample(lang: Lang, ctx: SampleContext): string {
       `curl ${url} \\`,
       `  -H "Authorization: Bearer $${ctx.apiKeyEnv}" \\`,
       `  -H "Content-Type: application/json" \\`,
-      `  -d '${body.replace(/\n/g, '\n     ')}'`,
+      `  -d '${body.replaceAll('\n', '\n     ')}'`,
     ].join('\n')
   }
   if (lang === 'python') {
@@ -430,8 +431,9 @@ function buildSample(
 ): string {
   if (endpointType === 'anthropic') return buildAnthropicSample(lang, ctx)
   if (endpointType === 'gemini') return buildGeminiSample(lang, ctx)
-  if (endpointType === 'embeddings' || endpointType === 'jina-rerank')
+  if (endpointType === 'embeddings' || endpointType === 'jina-rerank') {
     return buildEmbeddingSample(lang, ctx)
+  }
   if (endpointType === 'image-generation') return buildImageSample(lang, ctx)
   return buildChatSample(lang, ctx)
 }
@@ -460,7 +462,14 @@ function CodeSamplesSection(props: {
     return 'https://api.example.com'
   }, [status])
 
+  const media = mediaEndpoint(props.model)
   const endpoints = useMemo(() => {
+    if (media) {
+      return [
+        { type: 'submit', path: `${media}/generations`, method: 'POST' },
+        { type: 'status', path: `${media}/status/`, method: 'GET' },
+      ]
+    }
     const types = props.model.supported_endpoint_types || []
     return types
       .map((type) => {
@@ -472,7 +481,7 @@ function CodeSamplesSection(props: {
         return { type, path, method: info.method || 'POST' }
       })
       .filter((e) => Boolean(e.path))
-  }, [props.model, props.endpointMap])
+  }, [props.model, props.endpointMap, media])
 
   const [endpointType, setEndpointType] = useState<string>(
     endpoints[0]?.type ?? ''
@@ -487,13 +496,26 @@ function CodeSamplesSection(props: {
     return null
   }
 
-  const code = buildSample(lang, activeEndpoint.type, {
-    baseUrl,
-    apiKeyEnv: 'NEW_API_KEY',
-    modelName: props.model.model_name || '',
-    endpointType: activeEndpoint.type,
-    endpointPath: activeEndpoint.path,
-  })
+  const mediaLabels: Record<string, string> = {
+    submit: t('Submit task'),
+    status: t('Check status'),
+  }
+  const body = sampleBody(props.model, baseUrl)
+  const code = media
+    ? mediaSample(
+        lang,
+        baseUrl + activeEndpoint.path,
+        props.model.model_name,
+        activeEndpoint.method === 'GET',
+        body
+      )
+    : buildSample(lang, activeEndpoint.type, {
+        baseUrl,
+        apiKeyEnv: 'NEW_API_KEY',
+        modelName: props.model.model_name || '',
+        endpointType: activeEndpoint.type,
+        endpointPath: activeEndpoint.path,
+      })
 
   return (
     <section>
@@ -501,15 +523,19 @@ function CodeSamplesSection(props: {
 
       <div className='flex flex-wrap items-center gap-2'>
         {endpoints.length > 1 && (
-          <Tabs value={endpointType} onValueChange={setEndpointType}>
-            <TabsList className='bg-muted/40 h-8 p-0.5'>
+          <Tabs
+            value={activeEndpoint.type}
+            onValueChange={setEndpointType}
+            className='max-w-full'
+          >
+            <TabsList className='bg-muted/40 max-w-full flex-wrap p-0.5 group-data-horizontal/tabs:h-auto'>
               {endpoints.map((ep) => (
                 <TabsTrigger
                   key={ep.type}
                   value={ep.type}
-                  className='h-7 px-2.5 text-xs'
+                  className='h-7 px-2 text-xs'
                 >
-                  {ep.type}
+                  {media ? mediaLabels[ep.type] : ep.type}
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -519,11 +545,11 @@ function CodeSamplesSection(props: {
         <Tabs
           value={lang}
           onValueChange={(v) => setLang(v as Lang)}
-          className='ml-auto'
+          className='ml-auto max-w-full'
         >
-          <TabsList className='bg-muted/40 h-8 p-0.5'>
+          <TabsList className='bg-muted/40 max-w-full flex-wrap p-0.5 group-data-horizontal/tabs:h-auto'>
             {(Object.keys(LANG_LABELS) as Lang[]).map((l) => (
-              <TabsTrigger key={l} value={l} className='h-7 px-2.5 text-xs'>
+              <TabsTrigger key={l} value={l} className='h-7 px-2 text-xs'>
                 {LANG_LABELS[l]}
               </TabsTrigger>
             ))}
@@ -537,13 +563,35 @@ function CodeSamplesSection(props: {
         </CodeBlock>
       </div>
 
-      <p className='text-muted-foreground mt-2 text-xs'>
-        {t('Replace')}{' '}
-        <code className='bg-muted rounded px-1 py-0.5 font-mono text-[11px]'>
-          {'<YOUR_API_KEY>'}
-        </code>{' '}
-        {t('with the API key from your token settings.')}
-      </p>
+      {media ? (
+        <div className='text-muted-foreground mt-3 space-y-1 text-sm leading-relaxed'>
+          {!body && activeEndpoint.type === 'submit' && (
+            <p className='text-primary'>
+              {t(
+                'Add the required media URLs and parameters for this model to params.json before submitting. The cURL example requires jq.'
+              )}
+            </p>
+          )}
+          <p>
+            {t(
+              'Set MESHKEY_API_KEY on the server. Submitting a task incurs charges.'
+            )}
+          </p>
+          <p>
+            {t(
+              'Save data.task_id as TASK_ID. Check status at increasing intervals. Read data.result when complete.'
+            )}
+          </p>
+        </div>
+      ) : (
+        <p className='text-muted-foreground mt-2 text-xs'>
+          {t('Replace')}{' '}
+          <code className='bg-muted rounded px-1 py-0.5 font-mono text-[11px]'>
+            {'<YOUR_API_KEY>'}
+          </code>{' '}
+          {t('with the API key from your token settings.')}
+        </p>
+      )}
     </section>
   )
 }
@@ -765,9 +813,13 @@ export function ModelDetailsApi(props: {
   return (
     <div className='space-y-6'>
       <CodeSamplesSection model={props.model} endpointMap={props.endpointMap} />
-      <AuthSection />
-      <SupportedParametersSection model={props.model} />
-      <RateLimitsSection model={props.model} />
+      {!mediaEndpoint(props.model) && (
+        <>
+          <AuthSection />
+          <SupportedParametersSection model={props.model} />
+          <RateLimitsSection model={props.model} />
+        </>
+      )}
     </div>
   )
 }

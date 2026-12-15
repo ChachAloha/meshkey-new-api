@@ -20,6 +20,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { applyNodeChanges, type NodeChange } from '@xyflow/react'
 import {
+  CircleAlert,
   Coins,
   History,
   Layers3,
@@ -45,6 +46,7 @@ import { formatTimestamp } from '@/lib/format'
 import { useAuthStore } from '@/stores/auth-store'
 
 import {
+  CanvasError,
   estimate,
   explainFailure,
   readAccount,
@@ -291,7 +293,12 @@ function Workspace({ owner }: { owner: number }) {
   const [clear, setClear] = useState(false)
   const [pending, setPending] = useState<Pending>()
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
+  const [error, setError] = useState<string | CanvasError>('')
+  const errorText =
+    error instanceof CanvasError ? explainFailure(t, error) : error
+  const checkTasks =
+    error instanceof CanvasError &&
+    ['submit_unknown', 'in_progress', 'submit_failed'].includes(error.message)
   const lock = useRef(false)
   const models = useMemo(
     () => canvasModels(allowed.data ?? [], draft.kind),
@@ -481,7 +488,7 @@ function Workspace({ owner }: { owner: number }) {
       const quote = await estimate(payload)
       setPending({ payload, quote, model, draft })
     } catch (e) {
-      setError(explainFailure(t, e))
+      setError(e instanceof CanvasError ? e : new CanvasError('quote_failed'))
     } finally {
       setBusy(false)
       lock.current = false
@@ -516,7 +523,7 @@ function Workspace({ owner }: { owner: number }) {
       void client.invalidateQueries({ queryKey: ['canvas', owner, 'account'] })
       void client.invalidateQueries({ queryKey: ['canvas', owner, 'recent'] })
     } catch (e) {
-      setError(explainFailure(t, e))
+      setError(e instanceof CanvasError ? e : new CanvasError('submit_unknown'))
     } finally {
       setPending(undefined)
       setBusy(false)
@@ -591,10 +598,17 @@ function Workspace({ owner }: { owner: number }) {
         )}
       </div>
       <div className='mc-dock'>
+        {busy && !pending && (
+          <div role='status' className='mc-pricing'>
+            <LoaderCircle className='animate-spin' size={16} />
+            {t('Checking the price. No credits have been reserved.')}
+          </div>
+        )}
         {(error || unavailable || (!model && !loading)) && (
           <div role='alert' className='mc-error'>
+            <CircleAlert size={17} aria-hidden />
             <span>
-              {error ||
+              {errorText ||
                 (unavailable
                   ? t('Could not load your models.')
                   : t('This model is unavailable for your account.'))}
@@ -610,7 +624,7 @@ function Workspace({ owner }: { owner: number }) {
                 {t('Retry')}
               </Button>
             )}
-            {!unavailable && error && (
+            {!unavailable && checkTasks && (
               <Link to='/usage-logs/$section' params={{ section: 'task' }}>
                 {t('Task logs')}
               </Link>

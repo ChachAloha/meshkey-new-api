@@ -7942,6 +7942,8 @@
     "Check the MeshKey Canvas key and your key limit on the API Keys page.": "請在「API 金鑰」頁面檢查 MeshKey Canvas 金鑰與金鑰數量上限。",
     "Submission is not confirmed. Check your task log before trying again.": "尚未確認任務是否送出成功，請先查看任務紀錄，避免重複送出。",
     "The generation request was rejected. Check your settings and task log.": "生成請求遭拒，請檢查參數並查看任務紀錄。",
+    "Checking the price. No credits have been reserved.": "正在確認生成費用，尚未預扣點數…",
+    "The platform has insufficient generation credits. No task was created. Please contact the site administrator.": "平台的生成額度不足，未建立任務。請聯絡網站管理員。",
     "The canvas service is temporarily unavailable.": "畫布暫時無法使用，請稍後再試。",
     "No preview available": "暫無預覽",
     "Use as reference": "用作參考",

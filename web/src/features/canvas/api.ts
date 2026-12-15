@@ -53,6 +53,10 @@ export function explainFailure(t: TFunction, error: unknown) {
       return t('This model is unavailable for your account.')
     case 'insufficient_balance':
       return t('Insufficient balance')
+    case 'provider_quota':
+      return t(
+        'The platform has insufficient generation credits. No task was created. Please contact the site administrator.'
+      )
     case 'unauthorized':
       return t('Please sign in again.')
     case 'storage_full':
@@ -134,7 +138,11 @@ export async function readAccount(owner: number) {
 }
 
 export async function readModels(group: string) {
-  const { data } = await api.get('/api/user/models', { params: { group } })
+  const { data } = await api.get('/api/user/models', {
+    params: { group },
+    timeout: 15000,
+    skipErrorHandler: true,
+  })
   if (!data?.success || !Array.isArray(data.data)) {
     throw new CanvasError('model_unavailable')
   }

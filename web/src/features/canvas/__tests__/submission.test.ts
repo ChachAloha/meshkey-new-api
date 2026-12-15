@@ -80,6 +80,20 @@ test('keeps insufficient balance and quote expiration errors actionable', async 
   await expect(submit(payload, 'two')).rejects.toThrow('quote_expired')
 })
 
+test('separates provider quota from wallet failures before and after confirmation', async () => {
+  const unavailable = {
+    isAxiosError: true,
+    response: { status: 409, data: { code: 'provider_quota' } },
+  }
+  post.mockRejectedValueOnce(unavailable).mockRejectedValueOnce(unavailable)
+  await expect(estimate(payload)).rejects.toThrow('provider_quota')
+  expect(post).toHaveBeenCalledTimes(1)
+  await expect(submit(payload, 'previous-quote')).rejects.toThrow(
+    'provider_quota'
+  )
+  expect(post).toHaveBeenCalledTimes(2)
+})
+
 test('loads only the signed-in account and its own requested media jobs', async () => {
   getSelf.mockResolvedValueOnce({
     success: true,

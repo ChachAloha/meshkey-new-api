@@ -7942,6 +7942,8 @@
     "Check the MeshKey Canvas key and your key limit on the API Keys page.": "На странице API-ключей проверьте ключ MeshKey Canvas и ограничение на количество ключей.",
     "Submission is not confirmed. Check your task log before trying again.": "Отправка не подтверждена. Проверьте журнал задач перед повторной отправкой, чтобы избежать дублирования.",
     "The generation request was rejected. Check your settings and task log.": "Запрос на генерацию отклонён. Проверьте настройки и журнал задач.",
+    "Checking the price. No credits have been reserved.": "Проверяем стоимость. Средства ещё не зарезервированы.",
+    "The platform has insufficient generation credits. No task was created. Please contact the site administrator.": "На платформе недостаточно средств для генерации. Задача не создана. Обратитесь к администратору сайта.",
     "The canvas service is temporarily unavailable.": "Холст временно недоступен. Повторите попытку позже.",
     "No preview available": "Нет предпросмотра",
     "Use as reference": "Как образец",

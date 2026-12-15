@@ -49,6 +49,7 @@ For commercial licensing, please contact support@quantumnous.com
 .mc-counter,
 .mc-settings label,
 .mc-setting-fields,
+.mc-pricing,
 .mc-error {
   display: flex;
   align-items: center;
@@ -425,6 +426,7 @@ For commercial licensing, please contact support@quantumnous.com
 .mc-generate:hover {
   filter: brightness(1.09);
 }
+.mc-pricing,
 .mc-error {
   font-size: 13px;
   gap: 8px;
@@ -433,6 +435,14 @@ For commercial licensing, please contact support@quantumnous.com
   padding: 9px 14px;
   border-radius: 14px;
   margin: 0 auto 8px;
+}
+.mc-error {
+  border-color: color-mix(in srgb, var(--primary) 48%, transparent);
+}
+.mc-error > svg,
+.mc-pricing > svg {
+  flex-shrink: 0;
+  color: var(--primary);
 }
 .mc-error span {
   flex: 1;

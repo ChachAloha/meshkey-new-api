@@ -7942,6 +7942,8 @@
     "Check the MeshKey Canvas key and your key limit on the API Keys page.": "Vérifiez la clé MeshKey Canvas et le nombre maximal de clés sur la page des clés API.",
     "Submission is not confirmed. Check your task log before trying again.": "Envoi non confirmé. Consultez le journal des tâches avant de réessayer pour éviter un doublon.",
     "The generation request was rejected. Check your settings and task log.": "La demande de génération a été refusée. Vérifiez vos paramètres et le journal des tâches.",
+    "Checking the price. No credits have been reserved.": "Vérification du tarif en cours. Aucun crédit réservé.",
+    "The platform has insufficient generation credits. No task was created. Please contact the site administrator.": "Le quota de génération de la plateforme est insuffisant. Aucune tâche créée. Contactez l’administrateur du site.",
     "The canvas service is temporarily unavailable.": "Le canevas est temporairement indisponible. Réessayez plus tard.",
     "No preview available": "Aperçu indisponible",
     "Use as reference": "Réutiliser",

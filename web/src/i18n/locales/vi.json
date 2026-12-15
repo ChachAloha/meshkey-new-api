@@ -7942,6 +7942,8 @@
     "Check the MeshKey Canvas key and your key limit on the API Keys page.": "Kiểm tra khóa MeshKey Canvas và giới hạn số lượng khóa trên trang Khóa API.",
     "Submission is not confirmed. Check your task log before trying again.": "Chưa xác nhận được tác vụ đã gửi. Hãy xem nhật ký tác vụ trước khi thử lại để tránh gửi trùng.",
     "The generation request was rejected. Check your settings and task log.": "Yêu cầu tạo nội dung bị từ chối. Hãy kiểm tra cài đặt và nhật ký tác vụ.",
+    "Checking the price. No credits have been reserved.": "Đang kiểm tra chi phí. Chưa tạm giữ tín dụng.",
+    "The platform has insufficient generation credits. No task was created. Please contact the site administrator.": "Nền tảng không đủ tín dụng để tạo nội dung. Tác vụ chưa được tạo. Vui lòng liên hệ quản trị viên trang web.",
     "The canvas service is temporarily unavailable.": "Bảng vẽ tạm thời không khả dụng. Vui lòng thử lại sau.",
     "No preview available": "Không có bản xem trước",
     "Use as reference": "Dùng làm mẫu",

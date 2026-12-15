@@ -7942,6 +7942,8 @@
     "Check the MeshKey Canvas key and your key limit on the API Keys page.": "「API キー」ページで MeshKey Canvas キーとキー数の上限を確認してください。",
     "Submission is not confirmed. Check your task log before trying again.": "送信を確認できません。重複を避けるため、再送信の前にタスクログを確認してください。",
     "The generation request was rejected. Check your settings and task log.": "生成リクエストが拒否されました。設定とタスクログを確認してください。",
+    "Checking the price. No credits have been reserved.": "料金を確認しています。クレジットはまだ確保されていません。",
+    "The platform has insufficient generation credits. No task was created. Please contact the site administrator.": "プラットフォームの生成用クレジットが不足しています。タスクは作成されませんでした。サイト管理者にご連絡ください。",
     "The canvas service is temporarily unavailable.": "現在キャンバスを利用できません。しばらくしてから再試行してください。",
     "No preview available": "プレビューできません",
     "Use as reference": "参照に使う",

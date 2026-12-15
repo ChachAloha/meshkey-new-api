@@ -563,6 +563,7 @@ export function Editor(props: {
         )}
         <Button
           className='mc-generate'
+          aria-busy={props.busy || props.loading}
           disabled={!model || props.busy}
           onClick={props.generate}
         >
@@ -571,7 +572,7 @@ export function Editor(props: {
           ) : (
             <Sparkles />
           )}
-          {t('Generate')}
+          {props.busy ? t('Processing') : t('Generate')}
         </Button>
       </div>
     </section>

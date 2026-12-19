@@ -1,6 +1,7 @@
 package controller
 
 import (
+	"net/http"
 	"strconv"
 	"strings"
 
@@ -51,8 +52,11 @@ func GetSubscriptionPlans(c *gin.Context) {
 
 func GetSubscriptionSelf(c *gin.Context) {
 	userId := c.GetInt("id")
-	settingMap, _ := model.GetUserSetting(userId, false)
-	pref := common.NormalizeBillingPreference(settingMap.BillingPreference)
+	pref := "subscription_only"
+	if !common.SubscriptionOnly {
+		settingMap, _ := model.GetUserSetting(userId, false)
+		pref = common.NormalizeBillingPreference(settingMap.BillingPreference)
+	}
 
 	// Get all subscriptions (including expired)
 	allSubscriptions, err := model.GetAllUserSubscriptions(userId)
@@ -68,6 +72,7 @@ func GetSubscriptionSelf(c *gin.Context) {
 
 	common.ApiSuccess(c, gin.H{
 		"billing_preference": pref,
+		"subscription_only":  common.SubscriptionOnly,
 		"subscriptions":      activeSubscriptions, // all active subscriptions
 		"all_subscriptions":  allSubscriptions,    // all subscriptions including expired
 	})
@@ -81,6 +86,15 @@ func UpdateSubscriptionPreference(c *gin.Context) {
 		return
 	}
 	pref := common.NormalizeBillingPreference(req.BillingPreference)
+	if common.SubscriptionOnly {
+		if pref != "subscription_only" {
+			common.ApiErrorStatus(c, http.StatusForbidden, common.NewMessage("Subscription Only"), gin.H{"code": "subscription_only"})
+			return
+		}
+		// An idempotent save must preserve the original choice for when the policy is lifted.
+		common.ApiSuccess(c, gin.H{"billing_preference": pref, "subscription_only": true})
+		return
+	}
 
 	user, err := model.GetUserById(userId, true)
 	if err != nil {

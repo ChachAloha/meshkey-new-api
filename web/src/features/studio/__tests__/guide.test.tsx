@@ -36,7 +36,7 @@ test('the guide keeps code folded until expanded and copies the full authenticat
   expect(show).toHaveAttribute('aria-expanded', 'false')
   await user.click(screen.getByRole('button', { name: 'Copy code' }))
   const curl = await navigator.clipboard.readText()
-  expect(curl).toContain('/apipod/v1/images/generations')
+  expect(curl).toContain('/meshkey/v1/images/generations')
   expect(curl).toContain('Bearer $MESHKEY_API_KEY')
   expect(curl).toContain('"model": "gpt-image-2"')
   show.focus()
@@ -67,7 +67,7 @@ test('gallery video selection expands its prompt and switches to the matching st
   )
   await user.click(screen.getByRole('button', { name: 'Check status' }))
   expect(screen.getByText(/curl --fail-with-body/)).toHaveTextContent(
-    '/apipod/v1/videos/status/$TASK_ID'
+    '/meshkey/v1/videos/status/$TASK_ID'
   )
   expect(screen.getByText(/curl --fail-with-body/)).not.toHaveTextContent(
     'prompt'
@@ -82,6 +82,7 @@ test('upscaling uses the supplied absolute input address without a text prompt',
   })
   await user.click(screen.getByRole('button', { name: 'Copy code' }))
   const curl = await navigator.clipboard.readText()
+  expect(curl).toContain('/meshkey/v1/images/generations')
   expect(curl).toContain(
     new URL('/mk/v1/glass.webp', window.location.origin).href
   )

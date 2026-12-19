@@ -21,8 +21,10 @@ import { afterEach, expect, test, vi } from 'vitest'
 import {
   imageData,
   loadBoard,
+  loadLocalDraft,
   mediaNode,
   saveBoard,
+  saveLocalDraft,
   type CardInfo,
 } from '../project'
 
@@ -34,6 +36,74 @@ const item: CardInfo = {
 }
 
 afterEach(() => localStorage.clear())
+
+const draft = {
+  kind: 'video' as const,
+  model: 'gemini-omni-flash-1.1-t2v',
+  prompt: 'A sunrise',
+  ratio: '9:16',
+  resolution: '1080p',
+  duration: 4,
+}
+
+test('keeps one explicit local draft per account without reference media, task IDs or advanced settings', () => {
+  const input = {
+    ...draft,
+    image: 'data:image/png;base64,AAAA',
+    video: 'https://example.test/reference?signature=private',
+    parent: 'ref-123',
+    advanced: '{"file_url":"https://example.test/secret"}',
+  }
+  saveLocalDraft(8, input)
+  const raw = localStorage.getItem(localStorage.key(0) ?? 'missing')
+  expect(JSON.parse(raw ?? 'null')).toEqual(draft)
+  expect(loadLocalDraft(9)).toBeNull()
+  saveLocalDraft(9, { kind: 'image', prompt: 'Flowers' })
+  saveLocalDraft(8, { ...draft, prompt: 'A sunset' })
+  expect(loadLocalDraft(8)).toEqual({ ...draft, prompt: 'A sunset' })
+  saveLocalDraft(8, null)
+  expect(loadLocalDraft(8)).toBeNull()
+  expect(loadLocalDraft(9)).toEqual({ kind: 'image', prompt: 'Flowers' })
+})
+
+test.each([
+  '  ',
+  'Sky https://example.test/media?signature=private',
+  'data:image/png;base64,AAAA',
+  'photo blob:https://example.test/media',
+  'x'.repeat(50001),
+])(
+  'rejects unusable prompts without overwriting the saved draft (case %#)',
+  (prompt) => {
+    saveLocalDraft(8, draft)
+    expect(saveLocalDraft(8, { ...draft, prompt })).toBe(false)
+    expect(loadLocalDraft(8)).toEqual(draft)
+  }
+)
+
+test.each([
+  'broken',
+  JSON.stringify({ ...draft, duration: 1000 }),
+  JSON.stringify({ ...draft, ratio: 'https://example.test' }),
+  JSON.stringify({ ...draft, resolution: 'unknown' }),
+  JSON.stringify({ ...draft, model: 'https://example.test' }),
+])(
+  'marks damaged drafts and invalid model settings as unusable (case %#)',
+  (raw) => {
+    saveLocalDraft(8, draft)
+    localStorage.setItem(localStorage.key(0) ?? 'missing', raw)
+    expect(loadLocalDraft(8)).toBe('damaged')
+  }
+)
+
+test('keeps the original draft when device storage fails during a write', () => {
+  saveLocalDraft(8, draft)
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    throw new Error('full')
+  })
+  expect(saveLocalDraft(8, { ...draft, prompt: 'Rain' })).toBe(false)
+  expect(loadLocalDraft(8)).toEqual(draft)
+})
 
 test('restores dragged positions per account without persisting reference data or prompt text', () => {
   const reference = mediaNode({

@@ -1,0 +1,168 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+
+.mk-series {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  min-width: 0;
+  min-height: 13rem;
+  padding: 0.85rem 1rem 1rem;
+  border-radius: 1rem;
+  color: white;
+  background: #17171b;
+  box-shadow: inset 0 0 0 1px #ffffff1c;
+}
+.mk-series > img,
+.mk-series::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 0.45s ease;
+}
+.mk-series::before {
+  content: '';
+  z-index: -1;
+  background:
+    linear-gradient(
+      180deg,
+      #09090e4a,
+      #09090e08 22%,
+      #09090ea6 57%,
+      #060609f5 100%
+    ),
+    linear-gradient(45deg, #0303057a, transparent 75%);
+  box-shadow: inset 0 0 0 1px #ffffff1c;
+  border-radius: inherit;
+}
+.mk-series-meta,
+.mk-series-meta span,
+.mk-series-rate,
+.mk-series-modes,
+.mk-series h3 button {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.mk-series-meta {
+  justify-content: space-between;
+  font-size: 0.73rem;
+  font-weight: 550;
+}
+.mk-series-meta span {
+  padding: 0.25rem 0.55rem;
+  border-radius: 99px;
+  background: #08080cb3;
+  backdrop-filter: blur(10px);
+}
+.mk-series-meta i {
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+}
+.mk-series h3 button {
+  text-align: left;
+  width: 100%;
+  justify-content: space-between;
+  font-size: 1.065rem;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  text-shadow: 0 1px 5px #0007;
+  overflow-wrap: anywhere;
+}
+.mk-series h3 button::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  border-radius: 1rem;
+}
+.mk-series button {
+  cursor: pointer;
+}
+.mk-series h3 button:focus-visible {
+  outline: none;
+}
+.mk-series h3 button:focus-visible::after,
+.mk-series-modes button:focus-visible {
+  outline: 2px solid #ffac72;
+  outline-offset: -2px;
+}
+.mk-series svg {
+  flex-shrink: 0;
+}
+.mk-series-rate {
+  color: #ffd29a;
+  font-weight: 600;
+  font-size: 0.8rem;
+  line-height: 1.42;
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.35rem;
+}
+.mk-series-modes {
+  flex-wrap: wrap;
+  margin-top: 0.55rem;
+  gap: 0.3rem;
+}
+.mk-series-modes button {
+  position: relative;
+  padding: 0.2rem 0.45rem;
+  font-weight: 500;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: #f8f8fa;
+  background: #ffffff24;
+  border-radius: 0.36rem;
+}
+@media (hover: hover) {
+  .mk-series:hover {
+    outline: 1px solid var(--primary);
+  }
+  .mk-series-modes button:hover {
+    background: #ffffff44;
+  }
+  .mk-series:hover h3 svg {
+    color: #ffb683;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mk-series:hover > img {
+    transform: scale(1.05);
+  }
+}
+@media (min-width: 1536px) {
+  .mk-series {
+    min-height: 14rem;
+  }
+}
+@media (max-width: 639px) {
+  .mk-series {
+    min-height: clamp(13rem, 59vw, 16rem);
+  }
+  .mk-series-modes button {
+    padding-block: 0.36rem;
+  }
+}

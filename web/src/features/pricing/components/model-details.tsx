@@ -48,6 +48,7 @@ import {
 } from '@/components/ui/sheet'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { mediaInfo, mediaRate } from '@/features/canvas/media'
 import { getPerfMetrics } from '@/features/performance-metrics/api'
 import {
   formatLatency,
@@ -64,7 +65,7 @@ import { useSystemConfigStore } from '@/stores/system-config-store'
 
 import { DEFAULT_TOKEN_UNIT } from '../constants'
 import { useBillingTime } from '../hooks/use-billing-time'
-import { usePricingData } from '../hooks/use-pricing-data'
+import { usePublicPricingData } from '../hooks/use-pricing-data'
 import type { ParsedTaskTier, ParsedTier } from '../lib/billing-expr'
 import { formatBillingCondition } from '../lib/billing-expression/condition-display'
 import { getTierCachePricingMode } from '../lib/cache-pricing'
@@ -81,7 +82,11 @@ import {
 } from '../lib/dynamic-price'
 import { parseTags } from '../lib/filters'
 import { canvasDraftForModel, mediaEndpoint } from '../lib/media-samples'
-import { getAvailableGroups, isTokenBasedModel } from '../lib/model-helpers'
+import {
+  getAvailableGroups,
+  getConfiguredGroupRatio,
+  isTokenBasedModel,
+} from '../lib/model-helpers'
 import {
   withBasePricing,
   withOrdinaryPricing,
@@ -521,11 +526,14 @@ function ModelBackendSignalsSection(props: { model: PricingModel }) {
   )
 }
 
-function ModelBackendProviderSection(props: { model: PricingModel }) {
+type ModelOverviewProps = {
+  model: PricingModel
+  inSquare?: boolean
+}
+
+function ModelBackendProviderSection(props: ModelOverviewProps) {
   const { t } = useTranslation()
   const model = props.model
-  const groups = normalizeCatalogItems(model.enable_groups)
-  const endpoints = normalizeCatalogItems(model.supported_endpoint_types)
   const tags = parseTags(model.tags)
   const cells: React.ReactNode[] = []
 
@@ -537,26 +545,30 @@ function ModelBackendProviderSection(props: { model: PricingModel }) {
     )
   }
 
-  cells.push(
-    <CatalogInfoCell key='type' label={t('Type')}>
-      <ModelBillingModeBadge model={model} />
-    </CatalogInfoCell>
-  )
-
-  if (groups.length > 0) {
+  if (!props.inSquare) {
+    const groups = normalizeCatalogItems(model.enable_groups)
+    const endpoints = normalizeCatalogItems(model.supported_endpoint_types)
     cells.push(
-      <CatalogInfoCell key='groups' label={t('Groups')}>
-        <CatalogPillList items={groups} />
+      <CatalogInfoCell key='type' label={t('Type')}>
+        <ModelBillingModeBadge model={model} />
       </CatalogInfoCell>
     )
-  }
 
-  if (endpoints.length > 0) {
-    cells.push(
-      <CatalogInfoCell key='endpoints' label={t('Endpoints')}>
-        <CatalogPillList items={endpoints} />
-      </CatalogInfoCell>
-    )
+    if (groups.length > 0) {
+      cells.push(
+        <CatalogInfoCell key='groups' label={t('Groups')}>
+          <CatalogPillList items={groups} />
+        </CatalogInfoCell>
+      )
+    }
+
+    if (endpoints.length > 0) {
+      cells.push(
+        <CatalogInfoCell key='endpoints' label={t('Endpoints')}>
+          <CatalogPillList items={endpoints} />
+        </CatalogInfoCell>
+      )
+    }
   }
 
   if (tags.length > 0) {
@@ -587,12 +599,12 @@ function ModelBackendProviderSection(props: { model: PricingModel }) {
   )
 }
 
-function ModelBackendDetailsSection(props: { model: PricingModel }) {
+function ModelBackendDetailsSection(props: ModelOverviewProps) {
   return (
     <>
       <ModelBackendQuickStats model={props.model} />
       <ModelBackendSignalsSection model={props.model} />
-      <ModelBackendProviderSection model={props.model} />
+      <ModelBackendProviderSection {...props} />
     </>
   )
 }
@@ -601,7 +613,7 @@ function ModelBackendDetailsSection(props: { model: PricingModel }) {
 // Model header (always visible above the detail sections)
 // ----------------------------------------------------------------------------
 
-function ModelHeader(props: { model: PricingModel }) {
+function ModelHeader(props: ModelOverviewProps) {
   const { t } = useTranslation()
   const model = props.model
   const modelIconKey = model.icon || model.vendor_icon
@@ -622,7 +634,7 @@ function ModelHeader(props: { model: PricingModel }) {
       {media && (
         <>
           <img
-            src={`/mk/v1/${artwork}.webp`}
+            src={mediaInfo(model.model_name)?.cover ?? `/mk/v1/${artwork}.webp`}
             alt=''
             className='absolute inset-0 -z-20 size-full object-cover object-[78%_52%] opacity-70'
           />
@@ -650,15 +662,26 @@ function ModelHeader(props: { model: PricingModel }) {
         {model.vendor_name && (
           <span className='text-muted-foreground'>{model.vendor_name}</span>
         )}
-        <span className='text-muted-foreground/30'>·</span>
-        <ModelBillingModeBadge model={model} />
+        {!props.inSquare && (
+          <>
+            {model.vendor_name && (
+              <span className='text-muted-foreground/30'>·</span>
+            )}
+            <ModelBillingModeBadge model={model} />
+          </>
+        )}
       </div>
       {description && (
         <p className='text-muted-foreground mt-3 text-sm leading-relaxed [overflow-wrap:anywhere]'>
           {description}
         </p>
       )}
-      {canvasDraft && <CanvasButton className='mt-4' draft={canvasDraft} />}
+      {canvasDraft && (
+        <CanvasButton
+          className='mt-4'
+          draft={{ ...canvasDraft, details: true }}
+        />
+      )}
     </header>
   )
 }
@@ -1518,8 +1541,7 @@ const TAB_META: Record<
   api: { icon: Code2, labelKey: 'API' },
 }
 
-export interface ModelDetailsContentProps {
-  model: PricingModel
+export interface ModelDetailsContentProps extends ModelOverviewProps {
   groupRatio: Record<string, number>
   usableGroup: Record<string, { desc: string; ratio: number }>
   endpointMap: Record<string, { path?: string; method?: string }>
@@ -1532,6 +1554,8 @@ export interface ModelDetailsContentProps {
 
 export function ModelDetailsContent(props: ModelDetailsContentProps) {
   const { t } = useTranslation()
+  useSystemConfigStore((state) => state.config.currency)
+  const reference = mediaRate(props.model.model_name)
   const showRechargePrice = props.showRechargePrice ?? false
   // The group pricing tabs list a model-level base price beside the plugin
   // prices.
@@ -1552,7 +1576,7 @@ export function ModelDetailsContent(props: ModelDetailsContentProps) {
 
   return (
     <div className='@container/details space-y-4'>
-      <ModelHeader model={props.model} />
+      <ModelHeader model={props.model} inSquare={props.inSquare} />
 
       <Tabs defaultValue='overview' className='gap-4'>
         <TabsList className='bg-muted/60 grid w-full grid-cols-3 gap-1 rounded-xl p-1 group-data-horizontal/tabs:h-auto'>
@@ -1576,40 +1600,76 @@ export function ModelDetailsContent(props: ModelDetailsContentProps) {
 
           <section className='bg-card/60 space-y-5 rounded-xl border p-4 shadow-sm'>
             <SectionTitle>{t('Pricing')}</SectionTitle>
-            {showBasePrices && (
-              <PriceSection
-                model={baseModel}
-                priceRate={props.priceRate}
-                usdExchangeRate={props.usdExchangeRate}
-                tokenUnit={props.tokenUnit}
-                showRechargePrice={showRechargePrice}
-              />
+            {reference ? (
+              <div className='space-y-3'>
+                <div className='flex flex-wrap justify-between gap-2'>
+                  <span>{t('Base Price')}</span>
+                  <strong className='text-primary'>{reference}</strong>
+                </div>
+                {!props.inSquare &&
+                  getAvailableGroups(props.model, props.usableGroup).map(
+                    (group) => (
+                      <div
+                        key={group}
+                        className='flex flex-wrap items-center justify-between gap-2 text-sm'
+                      >
+                        <GroupBadge group={group} size='sm' />
+                        <span>
+                          {mediaRate(
+                            props.model.model_name,
+                            getConfiguredGroupRatio(props.groupRatio, group)
+                          )}
+                        </span>
+                      </div>
+                    )
+                  )}
+                <p className='text-muted-foreground text-xs'>
+                  {t('The final estimate appears before submission.')}
+                </p>
+              </div>
+            ) : (
+              <>
+                {showBasePrices && (
+                  <PriceSection
+                    model={baseModel}
+                    priceRate={props.priceRate}
+                    usdExchangeRate={props.usdExchangeRate}
+                    tokenUnit={props.tokenUnit}
+                    showRechargePrice={showRechargePrice}
+                  />
+                )}
+                {isDynamic && !simpleTaskPricing && (
+                  <DynamicPricingBreakdown
+                    modelName={baseModel.model_name}
+                    billingExpr={baseModel.billing_expr}
+                    usageSchema={baseModel.billing_usage_schema}
+                    taskPriceOptions={{
+                      showRechargePrice,
+                      priceRate: props.priceRate,
+                      usdExchangeRate: props.usdExchangeRate,
+                    }}
+                  />
+                )}
+                {!props.inSquare && (
+                  <GroupPricingSection
+                    model={props.model}
+                    groupRatio={props.groupRatio}
+                    usableGroup={props.usableGroup}
+                    autoGroups={props.autoGroups}
+                    priceRate={props.priceRate}
+                    usdExchangeRate={props.usdExchangeRate}
+                    tokenUnit={props.tokenUnit}
+                    showRechargePrice={showRechargePrice}
+                  />
+                )}
+              </>
             )}
-            {isDynamic && !simpleTaskPricing && (
-              <DynamicPricingBreakdown
-                modelName={baseModel.model_name}
-                billingExpr={baseModel.billing_expr}
-                usageSchema={baseModel.billing_usage_schema}
-                taskPriceOptions={{
-                  showRechargePrice,
-                  priceRate: props.priceRate,
-                  usdExchangeRate: props.usdExchangeRate,
-                }}
-              />
-            )}
-            <GroupPricingSection
-              model={props.model}
-              groupRatio={props.groupRatio}
-              usableGroup={props.usableGroup}
-              autoGroups={props.autoGroups}
-              priceRate={props.priceRate}
-              usdExchangeRate={props.usdExchangeRate}
-              tokenUnit={props.tokenUnit}
-              showRechargePrice={showRechargePrice}
-            />
           </section>
 
-          <ModelBackendDetailsSection model={props.model} />
+          <ModelBackendDetailsSection
+            model={props.model}
+            inSquare={props.inSquare}
+          />
         </TabsContent>
 
         <TabsContent value='performance' className='outline-none'>
@@ -1653,7 +1713,7 @@ export function ModelDetailsDrawer(props: ModelDetailsDrawerProps) {
           <SheetDescription>{t('Model details')}</SheetDescription>
         </SheetHeader>
         <div className='flex-1 overflow-y-auto px-4 pt-11 pb-5 sm:px-6 sm:pt-12 sm:pb-6'>
-          <ModelDetailsContent {...contentProps} />
+          <ModelDetailsContent {...contentProps} inSquare />
         </div>
       </SheetContent>
     </Sheet>
@@ -1675,7 +1735,7 @@ export function ModelDetails() {
     isLoading,
     priceRate,
     usdExchangeRate,
-  } = usePricingData()
+  } = usePublicPricingData()
 
   const tokenUnit: TokenUnit =
     search.tokenUnit === 'K' ? 'K' : DEFAULT_TOKEN_UNIT

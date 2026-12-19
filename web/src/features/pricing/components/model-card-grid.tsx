@@ -22,17 +22,43 @@ import { memo, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
+import { mediaInfo, type MediaInfo } from '@/features/canvas/media'
 import { getPerfMetricsSummary } from '@/features/performance-metrics/api'
 import { requireServerSuccess } from '@/lib/server-error-message'
 
 import { DEFAULT_PRICING_PAGE_SIZE, DEFAULT_TOKEN_UNIT } from '../constants'
+import { getDisplayGroupRatio } from '../lib/model-helpers'
 import type { PricingModel, TokenUnit } from '../types'
+import { MediaCard } from './media-card'
 import { ModelCard } from './model-card'
 import type { ModelPerfBadgeData } from './model-perf-badge'
 
+type Series = {
+  info?: MediaInfo
+  models: PricingModel[]
+  ratio: number
+}
+
+// Group the filtered catalog, never the full manifest. Group prices must
+// share a multiplier, and a hidden variant must not affect the displayed rate.
+function modelSeries(models: PricingModel[], group?: string) {
+  const series = new Map<string, Series>()
+  for (const model of models) {
+    const info = mediaInfo(model.model_name)
+    const ratio = getDisplayGroupRatio(model, group)
+    const key = info ? JSON.stringify([info.family, ratio]) : model.model_name
+    const existing = series.get(key)
+    if (existing) existing.models.push(model)
+    else series.set(key, { info, models: [model], ratio })
+  }
+  return [...series.values()]
+}
+
 export interface ModelCardGridProps {
   models: PricingModel[]
-  onModelClick: (modelName: string) => void
+  onModelClick: (modelName: string, operation?: string) => void
+  search?: string
+  canvasVisible?: boolean
   priceRate?: number
   usdExchangeRate?: number
   tokenUnit?: TokenUnit
@@ -47,14 +73,20 @@ export const ModelCardGrid = memo(function ModelCardGrid(
   const [page, setPage] = useState(1)
   const pageSize = DEFAULT_PRICING_PAGE_SIZE
   const tokenUnit = props.tokenUnit ?? DEFAULT_TOKEN_UNIT
-  const totalPages = Math.max(1, Math.ceil(props.models.length / pageSize))
+  const series = useMemo(
+    () => modelSeries(props.models, props.selectedGroup),
+    [props.models, props.selectedGroup]
+  )
+  const totalPages = Math.max(1, Math.ceil(series.length / pageSize))
   const currentPage = Math.min(page, totalPages)
 
   const pagedModels = useMemo(() => {
     const start = (currentPage - 1) * pageSize
-    return props.models.slice(start, start + pageSize)
-  }, [currentPage, pageSize, props.models])
-  const recentModels = pagedModels.map((model) => model.model_name || '')
+    return series.slice(start, start + pageSize)
+  }, [currentPage, pageSize, series])
+  const recentModels = pagedModels.flatMap(({ info, models }) =>
+    info ? [] : [models[0].model_name]
+  )
   const perfQuery = useQuery({
     queryKey: ['perf-metrics-summary', 24, recentModels],
     queryFn: async () =>
@@ -93,20 +125,43 @@ export const ModelCardGrid = memo(function ModelCardGrid(
 
   return (
     <div className='flex flex-col gap-4 sm:gap-5'>
-      <div className='grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-3'>
-        {pagedModels.map((model) => (
-          <ModelCard
-            key={model.id ?? model.model_name}
-            model={model}
-            tokenUnit={tokenUnit}
-            priceRate={props.priceRate}
-            usdExchangeRate={props.usdExchangeRate}
-            showRechargePrice={props.showRechargePrice}
-            selectedGroup={props.selectedGroup}
-            perf={perfMap.get(model.model_name || '')}
-            onClick={props.onModelClick}
-          />
-        ))}
+      {/* Reserve the full height of every row above pagination on mobile WebKit. */}
+      <div
+        className={
+          recentModels.length === 0
+            ? 'grid shrink-0 basis-[max-content] auto-rows-max grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+            : 'grid shrink-0 basis-[max-content] auto-rows-max grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-3'
+        }
+      >
+        {pagedModels.map(({ info, models, ratio }) => {
+          const model = models[0]
+          if (info) {
+            return (
+              <MediaCard
+                key={model.model_name}
+                info={info}
+                models={models}
+                ratio={ratio}
+                search={props.search}
+                canvasVisible={props.canvasVisible}
+                onClick={props.onModelClick}
+              />
+            )
+          }
+          return (
+            <ModelCard
+              key={model.id ?? model.model_name}
+              model={model}
+              tokenUnit={tokenUnit}
+              priceRate={props.priceRate}
+              usdExchangeRate={props.usdExchangeRate}
+              showRechargePrice={props.showRechargePrice}
+              selectedGroup={props.selectedGroup}
+              perf={perfMap.get(model.model_name || '')}
+              onClick={props.onModelClick}
+            />
+          )
+        })}
       </div>
 
       {totalPages > 1 && (

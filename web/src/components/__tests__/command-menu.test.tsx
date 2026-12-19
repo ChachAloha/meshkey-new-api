@@ -113,7 +113,7 @@ test('regular users only find their own console pages in search', async () => {
       'Canvas',
       'API Keys',
       'Usage Logs',
-      'Wallet',
+      'My credits',
       'Profile',
     ])
   )
@@ -150,6 +150,6 @@ test('pages hidden in the sidebar settings stay out of search', async () => {
   )
 
   expect(entries).not.toContain('Canvas')
-  expect(entries).not.toContain('Wallet')
+  expect(entries).not.toContain('My credits')
   expect(entries).toContain('Profile')
 })

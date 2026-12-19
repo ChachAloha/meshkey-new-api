@@ -107,7 +107,7 @@ export function useSidebarData(badges: SidebarBadges = {}): SidebarData {
         title: t('Personal'),
         items: [
           {
-            title: t('Wallet'),
+            title: t('My credits'),
             url: '/wallet',
             icon: Wallet,
           },

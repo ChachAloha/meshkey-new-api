@@ -77,6 +77,7 @@ func LogTaskConsumption(c *gin.Context, info *relaycommon.RelayInfo, task *model
 		setTaskImageCount(other, info.PriceData.OtherRatios()["image_count"])
 	}
 	appendTaskLogInfo(task, other)
+	appendBillingInfo(info, other)
 	attachQuotaSaturation(c, info, other)
 	if len(info.RequestPluginSteps) > 0 {
 		other.SetAdmin("request_plugins", info.RequestPluginSteps)
@@ -111,14 +112,11 @@ func resolveTokenKey(ctx context.Context, tokenId int, taskID string) string {
 	return token.Key
 }
 
-// taskIsSubscription 判断任务是否通过订阅计费。
-func taskIsSubscription(task *model.Task) bool {
-	return task.PrivateData.BillingSource == BillingSourceSubscription && task.PrivateData.SubscriptionId > 0
-}
-
 // taskAdjustFunding 调整任务的资金来源（钱包或订阅），delta > 0 表示扣费，delta < 0 表示退还。
 func taskAdjustFunding(task *model.Task, delta int) error {
-	if taskIsSubscription(task) {
+	// Always settle against the original reservation, including tasks submitted
+	// before the policy changed. A missing subscription ID must fail closed.
+	if task.PrivateData.BillingSource == BillingSourceSubscription {
 		return model.PostConsumeUserSubscriptionDelta(task.PrivateData.SubscriptionId, int64(delta))
 	}
 	if delta > 0 {
@@ -184,6 +182,13 @@ func taskBillingOther(task *model.Task) *model.LogOther {
 		other.SetPublic("upstream_model_name", props.UpstreamModelName)
 	}
 	appendTaskLogInfo(task, other)
+	if source := task.PrivateData.BillingSource; source != "" {
+		other.SetPublic("billing_source", source)
+		if source == BillingSourceSubscription {
+			other.SetPublic("subscription_id", task.PrivateData.SubscriptionId)
+			other.SetPublic("wallet_quota_deducted", 0)
+		}
+	}
 	return other
 }
 

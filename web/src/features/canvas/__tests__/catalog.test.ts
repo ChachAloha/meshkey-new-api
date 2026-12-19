@@ -52,7 +52,7 @@ test('assigns every catalog id to exactly one media endpoint and has valid defau
   expect(video[0].id).toBe('veo3-1-fast')
   expect(upscale[0].id).toBe('nano-banana-3')
   for (const m of [...images, ...video, ...upscale]) {
-    expect(m.docs).toMatch(/^https:\/\/www\.apipod\.ai\/(docs\/zh-CN|models)\//)
+    expect(m.docs).toBe(`/pricing/${m.id}`)
     expect(m.durations.every((v) => Number.isInteger(v) && v > 0)).toBe(true)
     expect(
       m.ratios.every((v) => /^(?:[1-9]\d*:[1-9]\d*|auto|adaptive)$/.test(v))

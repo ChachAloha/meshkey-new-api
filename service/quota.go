@@ -453,6 +453,9 @@ func postConsumeQuotaWithResult(relayInfo *relaycommon.RelayInfo, quota int, pre
 		}
 	} else {
 		// Wallet
+		if common.SubscriptionOnly && quota > 0 {
+			return result, errors.New("subscription funding required")
+		}
 		if quota > 0 {
 			err = model.DecreaseUserQuota(relayInfo.UserId, quota, false)
 		} else {

@@ -30,7 +30,10 @@ import {
 
 import { DynamicPricingBreakdown } from '../components/dynamic-pricing-breakdown'
 import { ModelCard } from '../components/model-card'
-import { ModelDetailsContent } from '../components/model-details'
+import {
+  ModelDetailsContent,
+  ModelDetailsDrawer,
+} from '../components/model-details'
 import { ModelPriceCell } from '../components/model-price-cell'
 import { getTaskPricingDisplayTiers } from '../lib/task-matrix-display'
 import {
@@ -99,6 +102,43 @@ const model: PricingModel = {
   },
 }
 const clients: QueryClient[] = []
+
+it('keeps the base price, vendor and tags in the square drawer without group or type metadata', async () => {
+  vi.spyOn(api, 'get').mockResolvedValue({ data: { data: { groups: [] } } })
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  })
+  clients.push(client)
+  render(
+    <QueryClientProvider client={client}>
+      <ModelDetailsDrawer
+        open
+        onOpenChange={vi.fn()}
+        model={{
+          ...model,
+          vendor_name: 'Vendor A',
+          tags: 'Music',
+          enable_groups: ['premium'],
+          supported_endpoint_types: ['internal-route'],
+        }}
+        groupRatio={{ premium: 2 }}
+        usableGroup={{ premium: { desc: '', ratio: 2 } }}
+        autoGroups={[]}
+        endpointMap={{}}
+        priceRate={1}
+        usdExchangeRate={1}
+        tokenUnit='M'
+      />
+    </QueryClientProvider>
+  )
+  const dialog = await screen.findByRole('dialog', { name: model.model_name })
+  expect(dialog).toHaveTextContent('Vendor A')
+  expect(dialog).toHaveTextContent('Music')
+  expect(dialog).toHaveTextContent('0.22')
+  expect(dialog).not.toHaveTextContent(
+    /premium|internal-route|Groups|Endpoints|Task billing|Pricing by Group/
+  )
+})
 
 it('shows nested task conditions and prices in detail and group tables without ambiguous log matches', () => {
   vi.spyOn(api, 'get').mockResolvedValue({ data: { data: { groups: [] } } })
@@ -798,7 +838,7 @@ it('summarises the model-level token price in list and card views when ordinary 
   expect(card.getByText('Output').parentElement).toHaveTextContent(
     /\$12\s*\/\s*1M/
   )
-  expect(card.getByText('Token-based')).toBeVisible()
+  expect(card.queryByText('Token-based')).not.toBeInTheDocument()
   expect(screen.queryByText(/Not configured/)).not.toBeInTheDocument()
   expect(screen.queryByText(/providers/)).not.toBeInTheDocument()
   expect(screen.queryByText(/price not configured/)).not.toBeInTheDocument()

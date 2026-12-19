@@ -118,8 +118,8 @@ export function SidebarModulesCard() {
       modules: [
         {
           key: 'topup',
-          title: t('Wallet Management'),
-          description: t('Balance and top-up management'),
+          title: t('My credits'),
+          description: t('Available subscription credits'),
         },
         {
           key: 'personal',

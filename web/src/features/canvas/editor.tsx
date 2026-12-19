@@ -19,6 +19,8 @@ For commercial licensing, please contact support@quantumnous.com
 import {
   Check,
   ChevronDown,
+  ChevronUp,
+  Coins,
   CodeXml,
   ExternalLink,
   FileImage,
@@ -34,10 +36,11 @@ import {
   Sparkles,
   X,
 } from 'lucide-react'
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useRef, useState, type KeyboardEvent, type Ref } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
+import { CopyButton } from '@/components/copy-button'
 import { Dialog } from '@/components/dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -45,6 +48,7 @@ import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Textarea } from '@/components/ui/textarea'
 
 import type { CanvasKind, CanvasModel } from './catalog'
+import { mediaInfo, mediaRate } from './media'
 import type { CanvasInput } from './payload'
 import { kinds } from './project'
 
@@ -66,21 +70,25 @@ function defaults(model: CanvasModel) {
 function ModelPicker({
   models,
   model,
+  groupRatio,
   onPick,
 }: {
   models: CanvasModel[]
   model: CanvasModel
+  groupRatio?: number
   onPick: (model: CanvasModel) => void
 }) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const [search, setSearch] = useState('')
-  const filtered = models.filter((m) =>
-    [m.name, m.id, m.provider]
-      .join(' ')
-      .toLowerCase()
-      .includes(search.trim().toLowerCase())
-  )
+  const filtered = open
+    ? models.filter((m) =>
+        [m.name, m.id, m.provider]
+          .join(' ')
+          .toLowerCase()
+          .includes(search.trim().toLowerCase())
+      )
+    : []
   const Icon = icons[model.kind]
   return (
     <Dialog
@@ -126,11 +134,20 @@ function ModelPicker({
               setOpen(false)
             }}
           >
-            <span className='mc-model-glyph'>{m.provider.slice(0, 1)}</span>
+            <img
+              className='mc-model-glyph'
+              alt=''
+              loading='lazy'
+              src={mediaInfo(m.id)?.cover}
+            />
             <span>
               <strong>{m.name}</strong>
               <small>
                 {m.provider} · {m.id}
+              </small>
+              <small className='mc-model-rate'>
+                {groupRatio === undefined && `${t('Base Price')} · `}
+                {mediaRate(m.id, groupRatio)}
               </small>
             </span>
             {m.id === model.id && <Check />}
@@ -431,6 +448,11 @@ export function Editor(props: {
   draft: Draft
   models: CanvasModel[]
   model?: CanvasModel
+  groupRatio?: number
+  detailsButton: Ref<HTMLButtonElement>
+  promptInput: Ref<HTMLTextAreaElement>
+  showDetails: boolean
+  toggleDetails: () => void
   busy: boolean
   loading: boolean
   update: (patch: Partial<Draft>) => void
@@ -528,6 +550,7 @@ export function Editor(props: {
           <p>{t('This model uses reference media only.')}</p>
         ) : (
           <Textarea
+            ref={props.promptInput}
             value={draft.prompt}
             onChange={(e) => update({ prompt: e.target.value })}
             aria-label={t('Creative prompt')}
@@ -537,13 +560,42 @@ export function Editor(props: {
             rows={2}
           />
         )}
+        {model?.promptSupported !== false && draft.prompt.trim() && (
+          <CopyButton value={draft.prompt} tooltip={t('Copy prompt')} />
+        )}
       </div>
+      {model && (
+        <div className='mc-quote-bar'>
+          <span aria-live='polite'>
+            <Coins aria-hidden />
+            {props.groupRatio === undefined && `${t('Base Price')} · `}
+            {mediaRate(
+              model.id,
+              props.groupRatio,
+              draft.duration ?? model.durations[0],
+              draft.resolution ?? model.resolutions[0]
+            )}
+          </span>
+          <Button
+            ref={props.detailsButton}
+            variant='ghost'
+            size='sm'
+            aria-expanded={props.showDetails}
+            aria-controls={props.showDetails ? 'mc-model-details' : undefined}
+            onClick={props.toggleDetails}
+          >
+            {t('Model details')}
+            {props.showDetails ? <ChevronDown /> : <ChevronUp />}
+          </Button>
+        </div>
+      )}
       <div className='mc-submit-row'>
         {model ? (
           <>
             <ModelPicker
               model={model}
               models={models}
+              groupRatio={props.groupRatio}
               onPick={(m) => props.change(draft.kind, m)}
             />
             <div className='mc-inline-settings'>

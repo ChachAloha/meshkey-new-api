@@ -27,6 +27,7 @@ const pendingDraft = z.object({
   draft: z.object({
     kind: z.enum(['image', 'video', 'upscale']).optional(),
     model: z.string().optional(),
+    details: z.boolean().optional(),
     prompt: z.string().optional(),
     image: z
       .string()

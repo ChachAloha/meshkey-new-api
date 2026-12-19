@@ -19,6 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { mediaRate } from '@/features/canvas/media'
 import { getCurrencyLabel } from '@/lib/currency'
 import { useSystemConfigStore } from '@/stores/system-config-store'
 
@@ -85,6 +86,17 @@ export function ModelPriceCell(props: {
       currency,
     ]
   )
+  const reference = mediaRate(
+    model.model_name,
+    getDynamicDisplayGroupRatio(model, options.selectedGroup)
+  )
+  if (reference) {
+    return (
+      <span className='text-sm font-medium whitespace-normal tabular-nums'>
+        {reference}
+      </span>
+    )
+  }
   let metrics: Array<{ label: string; value: string }>
   const providerCaption = dynamic?.providerCount
     ? t('{{count}} providers', { count: dynamic.providerCount })

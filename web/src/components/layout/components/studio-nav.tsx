@@ -209,8 +209,11 @@ export function StudioFooterLinks() {
       <Link to='/usage-logs/$section' params={{ section: 'task' }}>
         {t('Task logs')}
       </Link>
-      <a href='/studio-source.tar.gz' download>
-        {t('Frontend source')}
+      <a
+        href={`/studio-source.tar.gz?v=${import.meta.env.STUDIO_BUILD}`}
+        download
+      >
+        {t('Source code')}
       </a>
     </nav>
   )

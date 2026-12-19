@@ -18,6 +18,7 @@ import {
   CollapsibleTrigger,
 } from '@/components/ui/collapsible'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { MEDIA_ENDPOINTS } from '@/features/pricing/constants'
 
 import './guide.css'
 
@@ -40,7 +41,7 @@ function buildSample(
   status: boolean
 ): { path: string; curl: string } {
   const resource = example.kind === 'video' ? 'videos' : 'images'
-  const path = `/apipod/v1/${resource}${status ? '/status/$TASK_ID' : '/generations'}`
+  const path = `${MEDIA_ENDPOINTS[resource].path}${status ? '/status/$TASK_ID' : '/generations'}`
   const args = [
     `curl --fail-with-body "${window.location.origin}${path}"`,
     '  -H "Authorization: Bearer $MESHKEY_API_KEY"',

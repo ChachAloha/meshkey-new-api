@@ -49,6 +49,7 @@ func InitEnv() {
 
 	DefaultLanguage = os.Getenv("DEFAULT_LANGUAGE")
 	SetLogLanguage(DefaultLanguage)
+	SubscriptionOnly = GetEnvOrDefaultBool("SUBSCRIPTION_ONLY", false)
 
 	if os.Getenv("SESSION_SECRET") != "" {
 		ss := os.Getenv("SESSION_SECRET")

@@ -11,15 +11,18 @@ import (
 	"testing"
 
 	"github.com/QuantumNous/new-api/common"
+	"github.com/QuantumNous/new-api/i18n"
 	"github.com/QuantumNous/new-api/model"
 	"github.com/QuantumNous/new-api/pkg/billingexpr"
 	"github.com/QuantumNous/new-api/pkg/jsplugin"
+	"github.com/QuantumNous/new-api/relay"
 	relaycommon "github.com/QuantumNous/new-api/relay/common"
 	"github.com/QuantumNous/new-api/relay/helper"
 	"github.com/QuantumNous/new-api/relaykit/types"
 	"github.com/QuantumNous/new-api/service"
 	"github.com/QuantumNous/new-api/setting/config"
 	"github.com/QuantumNous/new-api/setting/operation_setting"
+	"github.com/QuantumNous/new-api/setting/ratio_setting"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -322,4 +325,124 @@ func TestPreConsumeMultiplierRejectsInvalidRuntimeAndOverflow(t *testing.T) {
 		require.Error(t, err)
 		assert.Nil(t, info.Billing)
 	}
+}
+
+func TestSubscriptionOnlyBilling(t *testing.T) {
+	require.NoError(t, i18n.Init())
+	db := modelManagementDB(t, "sqlite", "")
+	conn, err := db.DB()
+	require.NoError(t, err)
+	// Creating a subscription and refunding a reservation must each use one connection.
+	conn.SetMaxOpenConns(1)
+	require.NoError(t, db.AutoMigrate(&model.Token{}, &model.SubscriptionPlan{}, &model.UserSubscription{}, &model.SubscriptionPreConsumeRecord{}))
+	previousPolicy, previousBatch := common.SubscriptionOnly, common.BatchUpdateEnabled
+	common.SubscriptionOnly, common.BatchUpdateEnabled = true, false
+	t.Cleanup(func() {
+		common.SubscriptionOnly, common.BatchUpdateEnabled = previousPolicy, previousBatch
+		require.NoError(t, model.PurgeSubscriptionPlanCache())
+	})
+	require.NoError(t, model.PurgeSubscriptionPlanCache())
+	const balance = 10_000_000
+	user := model.User{Username: "subscription-user", Quota: balance, Setting: `{"billing_preference":"wallet_only"}`}
+	require.NoError(t, db.Create(&user).Error)
+	token := model.Token{UserId: user.Id, Key: "subscription-test-token", RemainQuota: balance}
+	require.NoError(t, db.Create(&token).Error)
+
+	preference := func(value string) *httptest.ResponseRecorder {
+		recorder := httptest.NewRecorder()
+		ctx, _ := gin.CreateTestContext(recorder)
+		ctx.Set("id", user.Id)
+		if value == "" {
+			ctx.Request = httptest.NewRequest(http.MethodGet, "/api/subscription/self", nil)
+			GetSubscriptionSelf(ctx)
+		} else {
+			data, err := common.Marshal(BillingPreferenceRequest{BillingPreference: value})
+			require.NoError(t, err)
+			ctx.Request = httptest.NewRequest(http.MethodPut, "/api/subscription/self/preference", strings.NewReader(string(data)))
+			UpdateSubscriptionPreference(ctx)
+		}
+		return recorder
+	}
+	self := preference("").Body.String()
+	assert.Contains(t, self, `"subscription_only":true`)
+	assert.Contains(t, self, `"billing_preference":"subscription_only"`)
+	for _, pref := range []string{"wallet_only", "wallet_first", "subscription_first"} {
+		assert.Equal(t, http.StatusForbidden, preference(pref).Code)
+	}
+	assert.Contains(t, preference("subscription_only").Body.String(), `"success":true`)
+
+	ctx, _ := gin.CreateTestContext(httptest.NewRecorder())
+	ctx.Request = httptest.NewRequest(http.MethodPost, "/v1/images/generations", nil)
+	ctx.Set("token_quota", balance)
+	request := func(id string) *relaycommon.RelayInfo {
+		info := &relaycommon.RelayInfo{UserId: user.Id, TokenId: token.Id, TokenKey: token.Key, RequestId: id, OriginModelName: "media"}
+		info.UserSetting.BillingPreference = "wallet_only"
+		return info
+	}
+	previousFree := operation_setting.GetQuotaSetting().EnableFreeModelPreConsume
+	operation_setting.GetQuotaSetting().EnableFreeModelPreConsume = false
+	t.Cleanup(func() { operation_setting.GetQuotaSetting().EnableFreeModelPreConsume = previousFree })
+	require.NoError(t, ratio_setting.UpdateModelPriceByJSONString(`{"media":0}`))
+	missing := request("no-subscription")
+	errAPI := relay.PrepareRequestBilling(ctx, missing)
+	require.NotNil(t, errAPI)
+	assert.Equal(t, http.StatusForbidden, errAPI.StatusCode)
+	assert.True(t, missing.PriceData.FreeModel)
+	require.Error(t, service.PostConsumeQuota(missing, 1, 0, false))
+
+	plan := model.SubscriptionPlan{Title: "Media", DurationUnit: "month", DurationValue: 1, TotalAmount: 100, AllowWalletOverflow: common.GetPointer(true)}
+	require.NoError(t, db.Create(&plan).Error)
+	_, err = model.AdminBindSubscription(user.Id, plan.Id, "")
+	require.NoError(t, err)
+	info := request("image")
+	require.Nil(t, service.PreConsumeBilling(ctx, 80, info))
+	assert.Equal(t, service.BillingSourceSubscription, info.BillingSource)
+	assert.Equal(t, "subscription_only", info.UserSetting.BillingPreference)
+	require.NoError(t, info.Billing.Settle(60))
+	errAPI = service.PreConsumeBilling(ctx, 41, request("overflow"))
+	require.NotNil(t, errAPI)
+	assert.Equal(t, http.StatusForbidden, errAPI.StatusCode)
+
+	_, err = model.PreConsumeUserSubscription("failed-submit", user.Id, "media", 0, 20)
+	require.NoError(t, err)
+	for range 2 {
+		require.NoError(t, model.RefundSubscriptionPreConsume("failed-submit"))
+	}
+	var sub model.UserSubscription
+	require.NoError(t, db.First(&sub, info.SubscriptionId).Error)
+	assert.EqualValues(t, 60, sub.AmountUsed)
+	require.NoError(t, db.Model(&sub).Update("end_time", common.GetTimestamp()-1).Error)
+	errAPI = service.PreConsumeBilling(ctx, 1, request("expired"))
+	require.NotNil(t, errAPI)
+	assert.Equal(t, http.StatusForbidden, errAPI.StatusCode)
+	require.NoError(t, db.First(&token, token.Id).Error)
+	assert.Equal(t, balance-60, token.RemainQuota)
+	require.NoError(t, db.First(&user, user.Id).Error)
+	assert.Equal(t, balance, user.Quota)
+
+	common.SubscriptionOnly = false
+	self = preference("").Body.String()
+	assert.Contains(t, self, `"subscription_only":false`)
+	assert.Contains(t, self, `"billing_preference":"wallet_only"`)
+}
+
+func TestSubscriptionOnlyRejectsWalletTransports(t *testing.T) {
+	require.NoError(t, i18n.Init())
+	previous := common.SubscriptionOnly
+	common.SubscriptionOnly = true
+	t.Cleanup(func() { common.SubscriptionOnly = previous })
+
+	realtime := httptest.NewRecorder()
+	ctx, _ := gin.CreateTestContext(realtime)
+	ctx.Request = httptest.NewRequest(http.MethodGet, "/v1/realtime", nil)
+	Relay(ctx, types.RelayFormatOpenAIRealtime)
+	assert.Equal(t, http.StatusForbidden, realtime.Code)
+	assert.Contains(t, realtime.Body.String(), "subscription_only")
+
+	mj := httptest.NewRecorder()
+	ctx, _ = gin.CreateTestContext(mj)
+	ctx.Request = httptest.NewRequest(http.MethodPost, "/mj/submit/imagine", nil)
+	RelayMidjourney(ctx)
+	assert.Equal(t, http.StatusForbidden, mj.Code)
+	assert.Contains(t, mj.Body.String(), "subscription_only")
 }

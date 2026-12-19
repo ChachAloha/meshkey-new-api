@@ -71,19 +71,21 @@ For commercial licensing, please contact support@quantumnous.com
   width: 21px;
 }
 .mc-top-tools {
+  min-width: 0;
   margin-left: auto;
   gap: 14px;
 }
-.mc-top-tools .mc-history {
+.mc-top-tools .mc-top-action {
   font-size: 13px;
   background: var(--background);
   color: var(--muted-foreground);
   gap: 7px;
 }
-.mc-top-tools .mc-history:hover {
+.mc-top-tools .mc-top-action:hover {
   color: var(--foreground);
 }
 .mc-funds {
+  min-width: 0;
   gap: 7px;
   background: var(--card);
   font-size: 12px;
@@ -91,19 +93,19 @@ For commercial licensing, please contact support@quantumnous.com
   border-radius: 12px;
   padding: 5px 7px 5px 12px;
   min-height: 36px;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .mc-funds b {
+  flex-shrink: 0;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   max-width: 150px;
-  text-overflow: ellipsis;
-  overflow: hidden;
 }
 .mc-funds span {
   color: var(--muted-foreground);
 }
 .mc-funds svg {
+  flex-shrink: 0;
   width: 16px;
   height: 16px;
   color: var(--primary);
@@ -128,6 +130,185 @@ For commercial licensing, please contact support@quantumnous.com
   place-items: center;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
+}
+.mc-stage > [inert] {
+  visibility: hidden;
+}
+.mc-details {
+  display: flex;
+  flex-direction: column;
+  width: min(840px, calc(100% - 52px));
+  max-height: 100%;
+  min-height: 0;
+  border-radius: 22px;
+  background: var(--mc-panel);
+  border: 1px solid var(--mc-stroke);
+  box-shadow: 0 8px 28px #0001;
+  overflow: hidden;
+}
+.mc-details-heading {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 12px;
+  padding: 15px 16px 12px;
+  border-bottom: 1px solid var(--mc-stroke);
+}
+.mc-details-heading > img {
+  width: 60px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.mc-details-heading h2 {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.mc-details-heading code,
+.mc-provider {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+.mc-details-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 14px 16px 16px;
+}
+.mc-variants,
+.mc-specs,
+.mc-details-usage {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.mc-variants {
+  margin-bottom: 12px;
+  gap: 6px;
+}
+.mc-variants button {
+  height: auto;
+  min-height: 30px;
+  max-width: 100%;
+  border-radius: 10px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.mc-variants button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 60%, transparent);
+}
+.mc-specs,
+.mc-details-usage {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+.mc-specs strong {
+  font-weight: 550;
+  color: var(--foreground);
+}
+.mc-details-usage {
+  margin-top: 8px;
+}
+.mc-details-usage b,
+.mc-quote-bar > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.mc-details-usage svg,
+.mc-quote-bar > span svg {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+}
+.mc-details-body h3 {
+  margin: 16px 0 8px;
+  font-size: 15px;
+  font-weight: 640;
+}
+.mc-prompts {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.mc-prompts .mc-prompt-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  height: auto;
+  min-width: 0;
+  text-align: start;
+  padding: 0;
+  border-radius: 13px;
+  overflow: hidden;
+  white-space: normal;
+  background: var(--card);
+  border-color: var(--mc-stroke);
+}
+.mc-prompts .mc-prompt-card:is(:hover, :focus-visible) {
+  border-color: var(--primary);
+}
+.mc-prompt-cover {
+  position: relative;
+  height: clamp(88px, 16cqh, 164px);
+}
+.mc-prompt-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mc-prompt-cover > span {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #fffe;
+  color: #19191c;
+  font-size: 11px;
+}
+.mc-prompt-body {
+  padding: 10px 12px 13px;
+}
+.mc-prompt-body strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 620;
+  overflow-wrap: anywhere;
+}
+.mc-prompt-body strong svg {
+  color: var(--primary);
+}
+.mc-prompt-body > span {
+  display: -webkit-box;
+  margin-top: 5px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 .mc-inspire {
   width: 100%;
@@ -372,6 +553,26 @@ For commercial licensing, please contact support@quantumnous.com
 .mc-inline-settings,
 .mc-setting-fields {
   gap: 7px;
+}
+.mc-quote-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 0 8px 3px;
+}
+.mc-quote-bar > span {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.mc-quote-bar button {
+  max-width: 46%;
+  min-height: 28px;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  color: var(--muted-foreground);
 }
 .mc-submit-row .mc-choice,
 .mc-inline-settings select {
@@ -635,13 +836,18 @@ For commercial licensing, please contact support@quantumnous.com
   color: var(--primary);
 }
 .mc-model-glyph {
-  display: grid;
-  place-items: center;
-  height: 32px;
-  width: 32px;
+  flex: none;
+  height: 42px;
+  width: 54px;
+  object-fit: cover;
   border-radius: 10px;
   background: var(--muted);
-  color: var(--foreground);
+}
+.mc-options .mc-model-rate {
+  color: var(--primary);
+  font-weight: 550;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .mc-settings,
 .mc-records,
@@ -705,8 +911,22 @@ For commercial licensing, please contact support@quantumnous.com
   font-size: 18px;
 }
 @container canvas (max-width:800px) {
+  .mc-details {
+    width: calc(100% - 28px);
+  }
   .mc-topbar {
     padding: 14px 14px 6px;
+  }
+  .mc-top-tools {
+    gap: 3px;
+  }
+  .mc-top-tools .mc-top-action {
+    height: 30px;
+    width: 30px;
+    padding: 0;
+  }
+  .mc-top-tools .mc-top-action span {
+    display: none;
   }
   .mc-dock {
     width: calc(100% - 28px);
@@ -725,6 +945,49 @@ For commercial licensing, please contact support@quantumnous.com
   }
 }
 @container canvas (max-width:610px) {
+  .mc-provider {
+    display: none;
+  }
+  .mc-details {
+    width: calc(100% - 20px);
+    border-radius: 18px;
+  }
+  .mc-details-heading {
+    gap: 7px;
+    padding: 10px 9px 9px 12px;
+  }
+  .mc-details-heading > img {
+    width: 40px;
+    height: 40px;
+  }
+  .mc-details-heading h2 {
+    font-size: 14px;
+  }
+  .mc-details-heading code {
+    font-size: 11px;
+  }
+  .mc-details-body {
+    padding: 11px 12px;
+  }
+  .mc-variants button {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .mc-prompts {
+    grid-auto-columns: min(84%, 285px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    padding: 3px;
+    margin: -3px;
+  }
+  .mc-prompt-card {
+    scroll-snap-align: start;
+  }
+  .mc-quote-bar button {
+    padding-inline: 6px;
+  }
   .mc-topbar {
     gap: 1px;
   }
@@ -736,28 +999,23 @@ For commercial licensing, please contact support@quantumnous.com
   .mc-topbar h1 > svg {
     width: 18px;
   }
-  .mc-top-tools {
-    gap: 3px;
-  }
-  .mc-top-tools .mc-history {
-    height: 30px;
-    width: 30px;
-    padding: 0;
-  }
-  .mc-top-tools .mc-history span,
-  .mc-funds span {
+  .mc-funds svg:first-child {
     display: none;
   }
   .mc-funds {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     font-size: 12px;
+    line-height: 1.2;
     min-height: 32px;
     padding: 4px 6px 4px 9px;
-    gap: 4px;
+    gap: 1px 4px;
   }
-  .mc-funds b {
-    max-width: 94px;
+  .mc-funds span {
+    font-size: 10px;
   }
   .mc-funds svg:last-child {
+    grid-area: 1 / 2 / 3 / 3;
     width: 19px;
     height: 19px;
   }
@@ -854,6 +1112,9 @@ For commercial licensing, please contact support@quantumnous.com
   }
 }
 @container canvas (max-width:380px) {
+  .mc-details-heading > img {
+    display: none;
+  }
   .mc-modes button {
     padding: 0 6px;
   }
@@ -901,6 +1162,18 @@ For commercial licensing, please contact support@quantumnous.com
   }
 }
 @container canvas (max-height:425px) {
+  .mc-details {
+    overflow-y: auto;
+  }
+  .mc-details-body {
+    overflow: visible;
+  }
+  .mc-details-heading {
+    padding-block: 6px;
+  }
+  .mc-quote-bar {
+    padding-bottom: 2px;
+  }
   .mc-inspire h2,
   .mc-inspire p,
   .mc-topbar h1 svg {

@@ -18,11 +18,14 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { useStatus } from '@/hooks/use-status'
 import { requireServerSuccess } from '@/lib/server-error-message'
+import { useSystemConfigStore } from '@/stores/system-config-store'
 
 import { getPricing } from '../api'
+import type { PricingModel } from '../types'
 
 export function usePricingData(enabled = true) {
   const { status } = useStatus()
@@ -78,4 +81,48 @@ export function usePricingData(enabled = true) {
     priceRate,
     usdExchangeRate,
   }
+}
+
+// The media catalog supplies literal USD labels. Keep the billing facts and
+// expressions in their original units and let the price formatter convert once.
+function withUsageLabels<
+  T extends Pick<
+    PricingModel,
+    'billing_usage_schema' | 'billing_usage_examples'
+  >,
+>(model: T, description: string, exampleLabel: string): T {
+  const field = model.billing_usage_schema?.cost_usd
+  if (field?.unit !== 'credit') return model
+  return {
+    ...model,
+    billing_usage_schema: {
+      ...model.billing_usage_schema,
+      cost_usd: { ...field, description },
+    },
+    billing_usage_examples: model.billing_usage_examples?.map((example) =>
+      example.label === '1 USD' && example.facts.cost_usd === 1
+        ? { ...example, label: exampleLabel }
+        : example
+    ),
+  }
+}
+
+export function usePublicPricingData() {
+  const pricing = usePricingData()
+  const { t } = useTranslation()
+  const custom = useSystemConfigStore(
+    (state) => state.config.currency.quotaDisplayType === 'CUSTOM'
+  )
+  const models = useMemo(() => {
+    if (!custom) return pricing.models
+    const description = t('Usage-based billing')
+    const exampleLabel = `1 ${t('credit')}`
+    return pricing.models.map((model) => ({
+      ...withUsageLabels(model, description, exampleLabel),
+      billing_plugin_variants: model.billing_plugin_variants?.map((variant) =>
+        withUsageLabels(variant, description, exampleLabel)
+      ),
+    }))
+  }, [custom, pricing.models, t])
+  return { ...pricing, models }
 }

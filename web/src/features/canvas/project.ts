@@ -21,7 +21,7 @@ import { z } from 'zod'
 
 import type { TaskLog } from '@/features/usage-logs/types'
 
-import type { CanvasKind } from './catalog'
+import { canvasModels, type CanvasKind } from './catalog'
 import type { CanvasInput } from './payload'
 
 const taskInfo = z.object({
@@ -63,6 +63,78 @@ export function saveBoard(owner: number, nodes: CardNode[]) {
     localStorage.setItem(storageKey(owner), JSON.stringify(items))
   } catch {
     /* Device storage may be disabled. */
+  }
+}
+
+// Keep opt-in drafts separate from both board layout and Studio handoffs.
+const draftKey = (owner: number) => `meshkey:canvas:draft:1:${owner}`
+export const promptLink = /(?:\/\/|https?:|www\.|blob:|data:|file:|mailto:)\S/i
+const localDraft = z
+  .object({
+    kind: taskInfo.shape.kind,
+    model: z
+      .string()
+      .max(180)
+      .regex(/^[\w.-]+$/)
+      .optional(),
+    prompt: z
+      .string()
+      .max(50000)
+      .refine((text) => text.trim() !== '' && !promptLink.test(text)),
+    ratio: z.string().optional(),
+    resolution: z.string().optional(),
+    duration: z.number().optional(),
+  })
+  .refine((draft) => {
+    // Validate options against the catalog. Workspace separately enforces
+    // current account access and never substitutes another selected model.
+    const model = draft.model
+      ? canvasModels([draft.model], draft.kind)[0]
+      : undefined
+    return (
+      model?.promptSupported !== false &&
+      (draft.ratio === undefined || model?.ratios.includes(draft.ratio)) &&
+      (draft.resolution === undefined ||
+        model?.resolutions.includes(draft.resolution)) &&
+      (draft.duration === undefined ||
+        model?.durations.includes(draft.duration))
+    )
+  })
+
+export type LocalDraft = z.infer<typeof localDraft>
+
+export function loadLocalDraft(
+  owner: number
+): LocalDraft | null | 'damaged' | 'unavailable' {
+  let raw: string | null
+  try {
+    raw = localStorage.getItem(draftKey(owner))
+  } catch {
+    return 'unavailable'
+  }
+  if (raw === null) return null
+  try {
+    return localDraft.parse(JSON.parse(raw))
+  } catch {
+    return 'damaged'
+  }
+}
+
+export function saveLocalDraft(
+  owner: number,
+  draft: LocalDraft | null
+): boolean {
+  try {
+    const key = draftKey(owner)
+    if (draft === null) {
+      localStorage.removeItem(key)
+    } else {
+      // z.object strips files, references and advanced JSON.
+      localStorage.setItem(key, JSON.stringify(localDraft.parse(draft)))
+    }
+    return true
+  } catch {
+    return false
   }
 }
 

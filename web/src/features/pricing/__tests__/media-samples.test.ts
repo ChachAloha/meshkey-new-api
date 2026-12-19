@@ -34,7 +34,7 @@ const video: PricingModel = {
   model_ratio: 1,
   enable_groups: ['default'],
   tags: '视频,文生视频,图生视频',
-  supported_endpoint_types: ['openai', 'APIPod Videos', 'openai-video'],
+  supported_endpoint_types: ['openai', 'MeshKey Videos', 'openai-video'],
 }
 const base = 'https://meshkey.ai'
 describe('Canvas model handoff', () => {
@@ -46,7 +46,7 @@ describe('Canvas model handoff', () => {
     const image = {
       ...video,
       model_name: 'gpt-image-2',
-      supported_endpoint_types: ['APIPod Images'],
+      supported_endpoint_types: ['MeshKey Images'],
     }
     expect(canvasDraftForModel(image)).toEqual({
       model: 'gpt-image-2',
@@ -68,11 +68,11 @@ describe('Canvas model handoff', () => {
 })
 
 describe('Media API examples', () => {
-  it('selects native task endpoints ahead of legacy aliases', () => {
-    expect(mediaEndpoint(video)).toBe('/apipod/v1/videos')
+  it('selects public MeshKey routes for media models with multiple endpoints', () => {
+    expect(mediaEndpoint(video)).toBe('/meshkey/v1/videos')
     expect(
-      mediaEndpoint({ ...video, supported_endpoint_types: ['APIPod Images'] })
-    ).toBe('/apipod/v1/images')
+      mediaEndpoint({ ...video, supported_endpoint_types: ['MeshKey Images'] })
+    ).toBe('/meshkey/v1/images')
     expect(
       mediaEndpoint({ ...video, supported_endpoint_types: ['openai'] })
     ).toBeUndefined()
@@ -96,6 +96,9 @@ describe('Media API examples', () => {
         false,
         sampleBody(video, base)
       )
+      expect(submit).toContain(
+        'https://meshkey.ai/meshkey/v1/videos/generations'
+      )
       expect(submit).toContain('MESHKEY_API_KEY')
       expect(submit).toContain('prompt')
       expect(submit).not.toContain('messages')
@@ -106,6 +109,7 @@ describe('Media API examples', () => {
         true,
         undefined
       )
+      expect(status).toContain('https://meshkey.ai/meshkey/v1/videos/status/')
       expect(status).toContain('TASK_ID')
       expect(status).not.toContain('params.json')
       expect(status).not.toContain('POST')

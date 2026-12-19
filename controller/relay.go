@@ -82,6 +82,15 @@ func Relay(c *gin.Context, relayFormat types.RelayFormat) {
 	)
 
 	if relayFormat == types.RelayFormatOpenAIRealtime {
+		// The legacy Realtime transport checks and charges wallet quota per response.
+		if common.SubscriptionOnly {
+			c.JSON(http.StatusForbidden, gin.H{"error": gin.H{
+				"message": i18n.T(c, i18n.MsgRelayRequestRejected),
+				"code":    "subscription_only",
+				"type":    "invalid_request_error",
+			}})
+			return
+		}
 		var err error
 		ws, err = upgrader.Upgrade(c.Writer, c.Request, nil)
 		if err != nil {
@@ -397,6 +406,15 @@ func RelayMidjourney(c *gin.Context) {
 	case relayconstant.RelayModeMidjourneyTaskImageSeed:
 		mjErr = relay.RelayMidjourneyTaskImageSeed(c)
 	default:
+		// This legacy submit path only supports wallet settlement and refunds.
+		if common.SubscriptionOnly {
+			c.JSON(http.StatusForbidden, gin.H{
+				"description": i18n.T(c, i18n.MsgRelayRequestRejected),
+				"type":        "subscription_only",
+				"code":        constant.MjRequestError,
+			})
+			return
+		}
 		if reportErr = midjourneyRequestPlugins(c, relayInfo); reportErr != nil {
 			code := constant.MjRequestError
 			if reportErr.StatusCode >= http.StatusInternalServerError {

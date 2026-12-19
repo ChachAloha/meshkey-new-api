@@ -53,6 +53,9 @@ export default defineConfig(({ envMode }) => {
       },
     },
     source: {
+      define: {
+        'import.meta.env.STUDIO_BUILD': JSON.stringify(Date.now().toString(36)),
+      },
       entry: {
         index: './src/main.tsx',
       },

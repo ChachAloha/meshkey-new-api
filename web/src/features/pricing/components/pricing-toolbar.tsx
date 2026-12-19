@@ -56,6 +56,7 @@ import type { PricingModel, PricingVendor, TokenUnit } from '../types'
 import { PricingSidebar } from './pricing-sidebar'
 
 export interface PricingToolbarProps {
+  mediaOnly?: boolean
   filteredCount: number
   totalCount?: number
   sortBy: string
@@ -66,19 +67,11 @@ export interface PricingToolbarProps {
   onRechargePriceChange: (value: boolean) => void
   viewMode: ViewMode
   onViewModeChange: (value: ViewMode) => void
-  quotaTypeFilter: string
-  endpointTypeFilter: string
   vendorFilter: string
-  groupFilter: string
   tagFilter: string
-  onQuotaTypeChange: (value: string) => void
-  onEndpointTypeChange: (value: string) => void
   onVendorChange: (value: string) => void
-  onGroupChange: (value: string) => void
   onTagChange: (value: string) => void
   vendors: PricingVendor[]
-  groups: string[]
-  groupRatios?: Record<string, number>
   tags: string[]
   models: PricingModel[]
   hasActiveFilters: boolean
@@ -90,7 +83,10 @@ export function PricingToolbar(props: PricingToolbarProps) {
   const { t } = useTranslation()
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   const sortLabels = getSortLabels(t)
-  const sortEntries = Object.entries(sortLabels)
+  const sortEntries = Object.entries(sortLabels).filter(
+    ([value]) =>
+      !props.mediaOnly || value === 'name' || MODEL_ORDER_SORTS.has(value)
+  )
   const sortGroups = [
     {
       id: 'order',
@@ -111,7 +107,7 @@ export function PricingToolbar(props: PricingToolbarProps) {
             variant='outline'
             size='sm'
             onClick={() => setMobileFiltersOpen(true)}
-            className='gap-1.5 xl:hidden'
+            className={cn('gap-1.5', !props.mediaOnly && 'xl:hidden')}
           >
             <Filter className='size-4' />
             {t('Filter')}
@@ -137,34 +133,42 @@ export function PricingToolbar(props: PricingToolbarProps) {
         </div>
 
         <div className='flex min-w-0 flex-wrap items-center gap-2'>
-          <ToggleGroup
-            value={[props.showRechargePrice ? 'recharge' : 'standard']}
-            onValueChange={(values) => {
-              if (values.length > 0) {
-                props.onRechargePriceChange(values[0] === 'recharge')
-              }
-            }}
-            variant='outline'
-            size='sm'
-            aria-label={t('Price display mode')}
-          >
-            <ToggleGroupItem value='standard'>{t('Standard')}</ToggleGroupItem>
-            <ToggleGroupItem value='recharge'>{t('Recharge')}</ToggleGroupItem>
-          </ToggleGroup>
-          <ToggleGroup
-            value={[props.tokenUnit]}
-            onValueChange={(values) => {
-              if (values[0] === 'M' || values[0] === 'K') {
-                props.onTokenUnitChange(values[0])
-              }
-            }}
-            variant='outline'
-            size='sm'
-            aria-label={t('Token unit')}
-          >
-            <ToggleGroupItem value='M'>/1M</ToggleGroupItem>
-            <ToggleGroupItem value='K'>/1K</ToggleGroupItem>
-          </ToggleGroup>
+          {!props.mediaOnly && (
+            <>
+              <ToggleGroup
+                value={[props.showRechargePrice ? 'recharge' : 'standard']}
+                onValueChange={(values) => {
+                  if (values.length > 0) {
+                    props.onRechargePriceChange(values[0] === 'recharge')
+                  }
+                }}
+                variant='outline'
+                size='sm'
+                aria-label={t('Price display mode')}
+              >
+                <ToggleGroupItem value='standard'>
+                  {t('Standard')}
+                </ToggleGroupItem>
+                <ToggleGroupItem value='recharge'>
+                  {t('Recharge')}
+                </ToggleGroupItem>
+              </ToggleGroup>
+              <ToggleGroup
+                value={[props.tokenUnit]}
+                onValueChange={(values) => {
+                  if (values[0] === 'M' || values[0] === 'K') {
+                    props.onTokenUnitChange(values[0])
+                  }
+                }}
+                variant='outline'
+                size='sm'
+                aria-label={t('Token unit')}
+              >
+                <ToggleGroupItem value='M'>/1M</ToggleGroupItem>
+                <ToggleGroupItem value='K'>/1K</ToggleGroupItem>
+              </ToggleGroup>
+            </>
+          )}
 
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger
@@ -221,24 +225,16 @@ export function PricingToolbar(props: PricingToolbarProps) {
           <SheetHeader className={sideDrawerHeaderClassName()}>
             <SheetTitle>{t('Filter')}</SheetTitle>
             <SheetDescription>
-              {t('Filter models by provider, group, type, endpoint, and tags.')}
+              {t('Vendor')} · {t('Model Tags')}
             </SheetDescription>
           </SheetHeader>
           <div className={sideDrawerFormClassName('gap-0')}>
             <PricingSidebar
-              quotaTypeFilter={props.quotaTypeFilter}
-              endpointTypeFilter={props.endpointTypeFilter}
               vendorFilter={props.vendorFilter}
-              groupFilter={props.groupFilter}
               tagFilter={props.tagFilter}
-              onQuotaTypeChange={props.onQuotaTypeChange}
-              onEndpointTypeChange={props.onEndpointTypeChange}
               onVendorChange={props.onVendorChange}
-              onGroupChange={props.onGroupChange}
               onTagChange={props.onTagChange}
               vendors={props.vendors}
-              groups={props.groups}
-              groupRatios={props.groupRatios}
               tags={props.tags}
               models={props.models}
               hasActiveFilters={props.hasActiveFilters}

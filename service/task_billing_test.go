@@ -309,14 +309,19 @@ func TestLogTaskConsumptionIncludesTieredSnapshotUsageFacts(t *testing.T) {
 	seedChannel(t, channelID)
 
 	expression := `tier("720P", u("seconds") * 5)`
-	task := makeTask(userID, channelID, 100, 0, BillingSourceWallet, 0)
+	task := makeTask(userID, channelID, 100, 0, BillingSourceSubscription, 12)
 	info := &relaycommon.RelayInfo{
-		UserId:          userID,
-		TokenId:         0,
-		OriginModelName: "wan2.5-i2v-preview",
-		UsingGroup:      "default",
-		ChannelMeta:     &relaycommon.ChannelMeta{ChannelId: channelID},
-		TaskRelayInfo:   &relaycommon.TaskRelayInfo{Action: "GENERATE"},
+		BillingSource:                         BillingSourceSubscription,
+		SubscriptionId:                        12,
+		SubscriptionPreConsumed:               100,
+		SubscriptionAmountTotal:               1000,
+		SubscriptionAmountUsedAfterPreConsume: 200,
+		UserId:                                userID,
+		TokenId:                               0,
+		OriginModelName:                       "wan2.5-i2v-preview",
+		UsingGroup:                            "default",
+		ChannelMeta:                           &relaycommon.ChannelMeta{ChannelId: channelID},
+		TaskRelayInfo:                         &relaycommon.TaskRelayInfo{Action: "GENERATE"},
 		PriceData: types.PriceData{
 			ModelPrice:     0.02,
 			Quota:          100,
@@ -336,6 +341,11 @@ func TestLogTaskConsumptionIncludesTieredSnapshotUsageFacts(t *testing.T) {
 
 	var other map[string]any
 	require.NoError(t, common.UnmarshalJsonStr(log.Other, &other))
+	assert.Equal(t, BillingSourceSubscription, other["billing_source"])
+	assert.EqualValues(t, 12, other["subscription_id"])
+	assert.EqualValues(t, 100, other["subscription_consumed"])
+	assert.EqualValues(t, 800, other["subscription_remain"])
+	assert.EqualValues(t, 0, other["wallet_quota_deducted"])
 	assert.Equal(t, "tiered_expr", other["billing_mode"])
 	assert.Equal(t, base64.StdEncoding.EncodeToString([]byte(expression)), other["expr_b64"])
 	assert.Equal(t, "720P", other["matched_tier"])
@@ -881,6 +891,10 @@ func TestRefundMidjourneyQuotaUsesLegacyChannelFallbackWithoutTokenAdjustment(t 
 
 func TestRefundTaskQuota_Wallet(t *testing.T) {
 	truncate(t)
+	// Changing policy cannot divert a refund for a previously submitted wallet task.
+	previous := common.SubscriptionOnly
+	common.SubscriptionOnly = true
+	t.Cleanup(func() { common.SubscriptionOnly = previous })
 	ctx := context.Background()
 
 	const userID, tokenID, channelID = 1, 1, 1
@@ -952,6 +966,11 @@ func TestRefundTaskQuota_Subscription(t *testing.T) {
 	log := getLastLog(t)
 	require.NotNil(t, log)
 	assert.Equal(t, model.LogTypeRefund, log.Type)
+	var other map[string]any
+	require.NoError(t, common.UnmarshalJsonStr(log.Other, &other))
+	assert.Equal(t, BillingSourceSubscription, other["billing_source"])
+	assert.EqualValues(t, subID, other["subscription_id"])
+	assert.EqualValues(t, 0, other["wallet_quota_deducted"])
 	assert.Zero(t, getTaskQuota(t, task.ID))
 }
 
@@ -1016,6 +1035,8 @@ func TestRefundTaskQuota_FundingFailureKeepsAccountingAndPendingMarker(t *testin
 	require.NoError(t, model.DB.Create(task).Error)
 
 	assert.False(t, RefundTaskQuota(ctx, task, "subscription missing"))
+	task.PrivateData.SubscriptionId = 0
+	assert.False(t, RefundTaskQuota(ctx, task, "subscription ID missing"))
 	assert.Equal(t, 5000, getUserQuota(t, userID))
 	assert.Equal(t, preConsumed, task.Quota)
 	assert.Equal(t, preConsumed, getTaskQuota(t, task.ID))

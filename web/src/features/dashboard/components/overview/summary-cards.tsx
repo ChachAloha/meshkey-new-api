@@ -19,14 +19,16 @@ For commercial licensing, please contact support@quantumnous.com
 import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, Flame, ShieldCheck, TrendingDown } from 'lucide-react'
-import { useMemo } from 'react'
+import { useId, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { StaggerContainer, StaggerItem } from '@/components/page-transition'
 import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
 import { getUserQuotaDates } from '@/features/dashboard/api'
 import { useSummaryCardsConfig } from '@/features/dashboard/hooks/use-dashboard-config'
 import type { QuotaDataItem } from '@/features/dashboard/types'
+import { formatGenerationQuota } from '@/features/subscriptions/credit-amount'
 import { useStatus } from '@/hooks/use-status'
 import { getCurrencyLabel, isCurrencyDisplayEnabled } from '@/lib/currency'
 import { formatNumber, formatQuota } from '@/lib/format'
@@ -137,8 +139,18 @@ const HEALTH_CONFIG: Record<
   },
 }
 
-export function SummaryCards() {
+interface SummaryCardsProps {
+  showWallet: boolean
+  subscriptionCredits?: {
+    isPending: boolean
+    isError: boolean
+    data?: { remaining: number | null; unlimited: boolean }
+  }
+}
+
+export function SummaryCards(props: SummaryCardsProps) {
   const { t } = useTranslation()
+  const creditsLabelId = useId()
   const user = useAuthStore((state) => state.auth.user)
   const { status, loading } = useStatus()
 
@@ -146,6 +158,16 @@ export function SummaryCards() {
   const remainQuota = Number(user?.quota ?? 0)
   const usedQuota = Number(user?.used_quota ?? 0)
   const requestCount = Number(user?.request_count ?? 0)
+  const credits = props.subscriptionCredits
+  const plan = credits?.isError ? undefined : credits?.data
+  let availableCredits = credits?.isPending ? '…' : t('Information unavailable')
+  if (plan?.unlimited) {
+    availableCredits = t('Unlimited')
+  } else if (plan?.remaining === null) {
+    availableCredits = t('No active subscription')
+  } else if (plan) {
+    availableCredits = formatGenerationQuota(plan.remaining)
+  }
 
   const usageTrendQuery = useQuery({
     queryKey: [
@@ -261,9 +283,11 @@ export function SummaryCards() {
               <h3 className='text-sm font-semibold sm:text-base'>
                 {t('Usage at a glance')}
               </h3>
-              <p className='text-muted-foreground text-xs sm:text-sm'>
-                {t('Monitor balance, usage, and request volume')}
-              </p>
+              {!credits && !loading && (
+                <p className='text-muted-foreground text-xs sm:text-sm'>
+                  {t('Monitor balance, usage, and request volume')}
+                </p>
+              )}
             </div>
           </div>
           <StaggerContainer className='grid grid-cols-3 gap-1.5 sm:gap-3'>
@@ -289,68 +313,92 @@ export function SummaryCards() {
         </div>
 
         <div className='flex flex-col justify-between gap-3 border-t bg-[linear-gradient(135deg,color-mix(in_oklch,var(--overview-accent-2)_12%,var(--background))_0%,color-mix(in_oklch,oklch(0.82_0.04_155)_8%,var(--background))_48%,color-mix(in_oklch,var(--overview-accent-1)_7%,var(--background))_100%)] p-3 sm:gap-4 sm:p-5 xl:border-t-0 xl:border-l'>
-          <div className='flex flex-col gap-2 sm:gap-3'>
-            <div className='flex items-center justify-between'>
-              <span className='text-muted-foreground text-xs font-medium'>
-                {t('Credit remaining')}
+          {loading && <Skeleton className='h-28' />}
+          {credits && (
+            <div className='flex flex-col gap-2 sm:gap-3'>
+              <span
+                id={creditsLabelId}
+                className='text-muted-foreground text-xs font-medium'
+              >
+                {t('Most credits left in one plan')}
               </span>
-              <span className='flex items-center gap-1.5'>
-                <span
-                  className={cn('size-1.5 rounded-full', healthCfg.dotClass)}
-                  aria-hidden='true'
-                />
-                <span className='text-muted-foreground text-[11px] font-medium'>
-                  {t(healthCfg.labelKey)}
+              <output
+                aria-labelledby={creditsLabelId}
+                className='text-xl font-semibold tracking-tight wrap-anywhere tabular-nums sm:text-2xl'
+              >
+                {availableCredits}
+              </output>
+              <p className='text-muted-foreground text-sm'>
+                {t('Generation requires available subscription credits.')}
+              </p>
+            </div>
+          )}
+          {!credits && !loading && (
+            <div className='flex flex-col gap-2 sm:gap-3'>
+              <div className='flex items-center justify-between'>
+                <span className='text-muted-foreground text-xs font-medium'>
+                  {t('Credit remaining')}
                 </span>
-              </span>
-            </div>
+                <span className='flex items-center gap-1.5'>
+                  <span
+                    className={cn('size-1.5 rounded-full', healthCfg.dotClass)}
+                    aria-hidden='true'
+                  />
+                  <span className='text-muted-foreground text-[11px] font-medium'>
+                    {t(healthCfg.labelKey)}
+                  </span>
+                </span>
+              </div>
 
-            <div className='font-mono text-xl font-semibold tracking-tight sm:text-2xl'>
-              {formatQuota(remainQuota)}
-            </div>
+              <div className='font-mono text-xl font-semibold tracking-tight sm:text-2xl'>
+                {formatQuota(remainQuota)}
+              </div>
 
-            <div className='grid grid-cols-2 gap-2'>
-              <div className='bg-background/60 rounded-lg px-2.5 py-2'>
-                <div className='text-muted-foreground flex items-center gap-1 text-[11px] leading-none font-medium'>
-                  <Flame className='size-3 shrink-0' aria-hidden='true' />
-                  <span className='truncate'>{t('Last 24h usage')}</span>
+              <div className='grid grid-cols-2 gap-2'>
+                <div className='bg-background/60 rounded-lg px-2.5 py-2'>
+                  <div className='text-muted-foreground flex items-center gap-1 text-[11px] leading-none font-medium'>
+                    <Flame className='size-3 shrink-0' aria-hidden='true' />
+                    <span className='truncate'>{t('Last 24h usage')}</span>
+                  </div>
+                  <div className='text-foreground mt-1.5 truncate text-xs font-semibold tabular-nums'>
+                    {formatQuota(recentUsage)}
+                  </div>
                 </div>
-                <div className='text-foreground mt-1.5 truncate text-xs font-semibold tabular-nums'>
-                  {formatQuota(recentUsage)}
+                <div className='bg-background/60 rounded-lg px-2.5 py-2'>
+                  <div className='text-muted-foreground flex items-center gap-1 text-[11px] leading-none font-medium'>
+                    {runwayDays !== null && runwayDays < 3 ? (
+                      <TrendingDown
+                        className='size-3 shrink-0'
+                        aria-hidden='true'
+                      />
+                    ) : (
+                      <ShieldCheck
+                        className='size-3 shrink-0'
+                        aria-hidden='true'
+                      />
+                    )}
+                    <span className='truncate'>{t('Runway')}</span>
+                  </div>
+                  <div
+                    className={cn(
+                      'mt-1.5 truncate text-xs font-semibold tabular-nums',
+                      healthLevel === 'critical' && 'text-destructive',
+                      healthLevel === 'caution' && 'text-warning'
+                    )}
+                  >
+                    {runwayDisplay}
+                  </div>
                 </div>
               </div>
-              <div className='bg-background/60 rounded-lg px-2.5 py-2'>
-                <div className='text-muted-foreground flex items-center gap-1 text-[11px] leading-none font-medium'>
-                  {runwayDays !== null && runwayDays < 3 ? (
-                    <TrendingDown
-                      className='size-3 shrink-0'
-                      aria-hidden='true'
-                    />
-                  ) : (
-                    <ShieldCheck
-                      className='size-3 shrink-0'
-                      aria-hidden='true'
-                    />
-                  )}
-                  <span className='truncate'>{t('Runway')}</span>
-                </div>
-                <div
-                  className={cn(
-                    'mt-1.5 truncate text-xs font-semibold tabular-nums',
-                    healthLevel === 'critical' && 'text-destructive',
-                    healthLevel === 'caution' && 'text-warning'
-                  )}
-                >
-                  {runwayDisplay}
-                </div>
-              </div>
             </div>
-          </div>
+          )}
 
-          <Button className='justify-between' render={<Link to='/wallet' />}>
-            <span>{t('Wallet')}</span>
-            <ArrowRight data-icon='inline-end' />
-          </Button>
+          {!loading && props.showWallet && (
+            <Button className='justify-between' render={<Link to='/wallet' />}>
+              <span>{credits ? t('View credits') : t('Wallet')}</span>
+              <ArrowRight data-icon='inline-end' />
+            </Button>
+          )}
         </div>
       </div>
     </div>

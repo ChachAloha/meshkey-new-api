@@ -18,14 +18,15 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import type { CanvasDraft } from '@/features/studio/canvas-draft'
 
+import { MEDIA_ENDPOINTS } from '../constants'
 import type { PricingModel } from '../types'
 import { parseTags } from './filters'
 
-// The server advertises the plugin's native API alongside generic compatibility paths.
+// Prefer the public asynchronous API over compatibility paths.
 export function mediaEndpoint(model: PricingModel): string | undefined {
-  const types = model.supported_endpoint_types
-  if (types?.includes('APIPod Images')) return '/apipod/v1/images'
-  if (types?.includes('APIPod Videos')) return '/apipod/v1/videos'
+  return Object.values(MEDIA_ENDPOINTS).find((endpoint) =>
+    model.supported_endpoint_types?.includes(endpoint.type)
+  )?.path
 }
 
 export function canvasDraftForModel(model: PricingModel): CanvasDraft | null {

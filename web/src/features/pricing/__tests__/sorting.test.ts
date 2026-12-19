@@ -207,6 +207,28 @@ describe('model order sorting', () => {
     ])
   })
 
+  test('ignores retired filters in old links while keeping vendor and tag selections', () => {
+    vi.mocked(useSearch).mockReturnValue({
+      group: 'premium',
+      quotaType: 'request',
+      endpointType: 'openai-video',
+      vendor: 'Vendor A',
+      tag: 'Image',
+    })
+    const match = pricingModel('alpha', {
+      vendor_name: 'Vendor A',
+      tags: 'Image',
+    })
+    const catalog = [
+      match,
+      pricingModel('beta', { vendor_name: 'Vendor B', tags: 'Image' }),
+      pricingModel('gamma', { vendor_name: 'Vendor A', tags: 'Video' }),
+    ]
+    const { result } = renderHook(() => useFilters(catalog))
+    expect(result.current.filteredModels).toEqual([match])
+    expect(result.current.activeFilterCount).toBe(2)
+  })
+
   test('keeps name order for old links with sort=name', () => {
     vi.mocked(useSearch).mockReturnValue({ sort: 'name' })
 

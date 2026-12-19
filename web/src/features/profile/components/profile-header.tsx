@@ -92,9 +92,9 @@ export function ProfileHeader({ profile, loading }: ProfileHeaderProps) {
     tone: IconBadgeTone
   }[] = [
     {
-      label: t('Current Balance'),
+      label: t('Wallet balance'),
       value: formatQuota(profile.quota),
-      description: t('Remaining quota'),
+      description: t('Not used for generation'),
       icon: WalletCards,
       tone: 'success',
     },

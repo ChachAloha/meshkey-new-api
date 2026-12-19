@@ -47,8 +47,7 @@ export type CanvasModel = {
 
 // Only protocol data is bundled. IDs and permissions come from the signed-in
 // user's New API group. Prices always come from the server-side quote endpoint.
-// models.json pairs the local APIPod plugin catalog with the providers' public
-// OpenAPI request schemas. Identical profiles share their first model's key.
+// Models with identical request profiles share their first model's key.
 type RequestProfile = {
   endpoint: string
   upscale?: boolean
@@ -108,7 +107,7 @@ export function canvasModels(
       name: row.name,
       kind,
       provider: row.provider,
-      docs: `https://www.apipod.ai/${row.docs}`,
+      docs: `/pricing/${encodeURIComponent(row.id)}`,
       endpoint,
       ratios: direct ? [] : (profile.ratios ?? []),
       resolutions: direct ? ['4K', '2K', '8K'] : (profile.resolutions ?? []),

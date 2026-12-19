@@ -16,6 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { useNavigate } from '@tanstack/react-router'
 import { Image, LayoutGrid, Scan, Video } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -23,6 +24,9 @@ import { useTranslation } from 'react-i18next'
 import { PublicLayout } from '@/components/layout'
 import { PageTransition } from '@/components/page-transition'
 import { Button } from '@/components/ui/button'
+import { mediaInfo } from '@/features/canvas/media'
+import { saveCanvasDraft } from '@/features/studio/canvas-draft'
+import { useIsSidebarModuleVisible } from '@/hooks/use-sidebar-config'
 
 import {
   LoadingSkeleton,
@@ -34,12 +38,14 @@ import {
   ModelCardGrid,
   ModelDetailsDrawer,
 } from './components'
-import { EXCLUDED_GROUPS, FILTER_ALL, VIEW_MODES } from './constants'
+import { FILTER_ALL, VIEW_MODES } from './constants'
 import { useFilters } from './hooks/use-filters'
-import { usePricingData } from './hooks/use-pricing-data'
+import { usePublicPricingData } from './hooks/use-pricing-data'
 
 export function Pricing() {
   const { t } = useTranslation()
+  const navigate = useNavigate()
+  const canvasVisible = useIsSidebarModuleVisible('/playground')
   const [selectedModelName, setSelectedModelName] = useState<string | null>(
     null
   )
@@ -55,15 +61,12 @@ export function Pricing() {
     isLoading,
     priceRate,
     usdExchangeRate,
-  } = usePricingData()
+  } = usePublicPricingData()
 
   const {
     searchInput,
     sortBy,
     vendorFilter,
-    groupFilter,
-    quotaTypeFilter,
-    endpointTypeFilter,
     tagFilter,
     tokenUnit,
     viewMode,
@@ -71,9 +74,6 @@ export function Pricing() {
     setSearchInput,
     setSortBy,
     setVendorFilter,
-    setGroupFilter,
-    setQuotaTypeFilter,
-    setEndpointTypeFilter,
     setTagFilter,
     setTokenUnit,
     setViewMode,
@@ -86,9 +86,24 @@ export function Pricing() {
     clearSearch,
   } = useFilters(models || [], modelOrder)
 
-  const handleModelClick = useCallback((modelName: string) => {
-    setSelectedModelName(modelName)
-  }, [])
+  const mediaOnly =
+    models.length > 0 && models.every((m) => mediaInfo(m.model_name))
+  const handleModelClick = useCallback(
+    (modelName: string, operation?: string) => {
+      const media = mediaInfo(modelName)
+      if (!media || !canvasVisible) {
+        setSelectedModelName(modelName)
+        return
+      }
+      saveCanvasDraft({
+        model: modelName,
+        kind: (operation ?? tagFilter) === '超分辨率' ? 'upscale' : media.kind,
+        details: true,
+      })
+      void navigate({ to: '/playground' })
+    },
+    [canvasVisible, navigate, tagFilter]
+  )
 
   const selectedModel = useMemo(
     () =>
@@ -98,14 +113,6 @@ export function Pricing() {
           ) || null
         : null,
     [models, selectedModelName]
-  )
-
-  const availableGroups = useMemo(
-    () =>
-      Object.keys(usableGroup || {}).filter(
-        (g) => !EXCLUDED_GROUPS.includes(g)
-      ),
-    [usableGroup]
   )
 
   const handleClearAll = useCallback(() => {
@@ -134,21 +141,15 @@ export function Pricing() {
     if (viewMode === VIEW_MODES.CARD) {
       return (
         <ModelCardGrid
-          key={JSON.stringify([
-            tagFilter,
-            vendorFilter,
-            endpointTypeFilter,
-            quotaTypeFilter,
-            groupFilter,
-            sortBy,
-          ])}
+          key={JSON.stringify([searchInput, tagFilter, vendorFilter, sortBy])}
           models={filteredModels}
+          search={searchInput}
+          canvasVisible={canvasVisible}
           onModelClick={handleModelClick}
           priceRate={priceRate}
           usdExchangeRate={usdExchangeRate}
           tokenUnit={tokenUnit}
           showRechargePrice={showRechargePrice}
-          selectedGroup={groupFilter}
         />
       )
     }
@@ -160,7 +161,6 @@ export function Pricing() {
         usdExchangeRate={usdExchangeRate}
         tokenUnit={tokenUnit}
         showRechargePrice={showRechargePrice}
-        selectedGroup={groupFilter}
         onModelClick={handleModelClick}
       />
     )
@@ -201,9 +201,7 @@ export function Pricing() {
               value={searchInput}
               onChange={setSearchInput}
               onClear={clearSearch}
-              placeholder={t(
-                'Search model name, provider, endpoint, or tag...'
-              )}
+              placeholder={t('Search models...')}
               className='my-5 max-w-xl sm:my-6'
             />
             <div
@@ -235,30 +233,31 @@ export function Pricing() {
           {isLoading ? (
             <LoadingSkeleton viewMode={viewMode} />
           ) : (
-            <div className='grid gap-5 xl:grid-cols-[262px_minmax(0,1fr)]'>
-              <PricingSidebar
-                quotaTypeFilter={quotaTypeFilter}
-                endpointTypeFilter={endpointTypeFilter}
-                vendorFilter={vendorFilter}
-                groupFilter={groupFilter}
-                tagFilter={tagFilter}
-                onQuotaTypeChange={setQuotaTypeFilter}
-                onEndpointTypeChange={setEndpointTypeFilter}
-                onVendorChange={setVendorFilter}
-                onGroupChange={setGroupFilter}
-                onTagChange={setTagFilter}
-                vendors={vendors || []}
-                groups={availableGroups}
-                groupRatios={groupRatio}
-                tags={availableTags}
-                models={models || []}
-                hasActiveFilters={hasActiveFilters}
-                onClearFilters={clearFilters}
-                className='hover-scrollbar sticky top-24 hidden max-h-[calc(100dvh-7rem)] self-start overflow-y-auto xl:block'
-              />
+            <div
+              className={
+                mediaOnly
+                  ? 'min-w-0'
+                  : 'grid gap-5 xl:grid-cols-[262px_minmax(0,1fr)]'
+              }
+            >
+              {!mediaOnly && (
+                <PricingSidebar
+                  vendorFilter={vendorFilter}
+                  tagFilter={tagFilter}
+                  onVendorChange={setVendorFilter}
+                  onTagChange={setTagFilter}
+                  vendors={vendors || []}
+                  tags={availableTags}
+                  models={models || []}
+                  hasActiveFilters={hasActiveFilters}
+                  onClearFilters={clearFilters}
+                  className='hover-scrollbar sticky top-24 hidden max-h-[calc(100dvh-7rem)] self-start overflow-y-auto xl:block'
+                />
+              )}
 
               <main className='min-w-0 space-y-4'>
                 <PricingToolbar
+                  mediaOnly={mediaOnly}
                   filteredCount={filteredModels.length}
                   totalCount={models?.length}
                   sortBy={sortBy}
@@ -269,19 +268,11 @@ export function Pricing() {
                   onRechargePriceChange={setShowRechargePrice}
                   viewMode={viewMode}
                   onViewModeChange={setViewMode}
-                  quotaTypeFilter={quotaTypeFilter}
-                  endpointTypeFilter={endpointTypeFilter}
                   vendorFilter={vendorFilter}
-                  groupFilter={groupFilter}
                   tagFilter={tagFilter}
-                  onQuotaTypeChange={setQuotaTypeFilter}
-                  onEndpointTypeChange={setEndpointTypeFilter}
                   onVendorChange={setVendorFilter}
-                  onGroupChange={setGroupFilter}
                   onTagChange={setTagFilter}
                   vendors={vendors || []}
-                  groups={availableGroups}
-                  groupRatios={groupRatio}
                   tags={availableTags}
                   models={models || []}
                   hasActiveFilters={hasActiveFilters}

@@ -87,6 +87,12 @@ export function getQuotaTypeLabels(
   }
 }
 
+/** Public media endpoints shared by the catalog and API examples. */
+export const MEDIA_ENDPOINTS = {
+  images: { type: 'MeshKey Images', path: '/meshkey/v1/images' },
+  videos: { type: 'MeshKey Videos', path: '/meshkey/v1/videos' },
+} as const
+
 /** Endpoint type options */
 export const ENDPOINT_TYPES = {
   ALL: 'all',

@@ -37,9 +37,6 @@ type FilterState = {
   search?: string
   sort?: string
   vendor?: string
-  group?: string
-  quotaType?: string
-  endpointType?: string
   tag?: string
   tokenUnit?: TokenUnit
   view?: ViewMode
@@ -59,9 +56,6 @@ export function useFilters(models: PricingModel[], modelOrder?: ModelOrder) {
     search: search.search,
     sort: search.sort,
     vendor: search.vendor,
-    group: search.group,
-    quotaType: search.quotaType,
-    endpointType: search.endpointType,
     tag: search.tag,
     tokenUnit: search.tokenUnit,
     view: search.view,
@@ -72,9 +66,6 @@ export function useFilters(models: PricingModel[], modelOrder?: ModelOrder) {
   const debouncedSearchInput = useDebounce(searchInput, 200)
   const sortBy = filterState.sort || SORT_OPTIONS.RECOMMENDED
   const vendorFilter = filterState.vendor || FILTER_ALL
-  const groupFilter = filterState.group || FILTER_ALL
-  const quotaTypeFilter = filterState.quotaType || QUOTA_TYPES.ALL
-  const endpointTypeFilter = filterState.endpointType || ENDPOINT_TYPES.ALL
   const tagFilter = filterState.tag || FILTER_ALL
   const tokenUnit: TokenUnit =
     filterState.tokenUnit === 'K' ? 'K' : DEFAULT_TOKEN_UNIT
@@ -104,22 +95,6 @@ export function useFilters(models: PricingModel[], modelOrder?: ModelOrder) {
   )
   const setVendorFilter = useCallback(
     (v: string) => updateFilters({ vendor: v === FILTER_ALL ? undefined : v }),
-    [updateFilters]
-  )
-  const setGroupFilter = useCallback(
-    (v: string) => updateFilters({ group: v === FILTER_ALL ? undefined : v }),
-    [updateFilters]
-  )
-  const setQuotaTypeFilter = useCallback(
-    (v: string) =>
-      updateFilters({ quotaType: v === QUOTA_TYPES.ALL ? undefined : v }),
-    [updateFilters]
-  )
-  const setEndpointTypeFilter = useCallback(
-    (v: string) =>
-      updateFilters({
-        endpointType: v === ENDPOINT_TYPES.ALL ? undefined : v,
-      }),
     [updateFilters]
   )
   const setTagFilter = useCallback(
@@ -152,9 +127,9 @@ export function useFilters(models: PricingModel[], modelOrder?: ModelOrder) {
     return filterAndSortModels(models, {
       search: debouncedSearchInput,
       vendor: vendorFilter,
-      group: groupFilter,
-      quotaType: quotaTypeFilter,
-      endpointType: endpointTypeFilter,
+      group: FILTER_ALL,
+      quotaType: QUOTA_TYPES.ALL,
+      endpointType: ENDPOINT_TYPES.ALL,
       tag: tagFilter,
       sortBy,
       modelOrder,
@@ -164,39 +139,17 @@ export function useFilters(models: PricingModel[], modelOrder?: ModelOrder) {
     modelOrder,
     debouncedSearchInput,
     vendorFilter,
-    groupFilter,
-    quotaTypeFilter,
-    endpointTypeFilter,
     tagFilter,
     sortBy,
   ])
 
-  const hasActiveFilters = useMemo(
-    () =>
-      vendorFilter !== FILTER_ALL ||
-      groupFilter !== FILTER_ALL ||
-      quotaTypeFilter !== QUOTA_TYPES.ALL ||
-      endpointTypeFilter !== ENDPOINT_TYPES.ALL ||
-      tagFilter !== FILTER_ALL,
-    [vendorFilter, groupFilter, quotaTypeFilter, endpointTypeFilter, tagFilter]
-  )
-
-  const activeFilterCount = useMemo(
-    () =>
-      (vendorFilter !== FILTER_ALL ? 1 : 0) +
-      (groupFilter !== FILTER_ALL ? 1 : 0) +
-      (quotaTypeFilter !== QUOTA_TYPES.ALL ? 1 : 0) +
-      (endpointTypeFilter !== ENDPOINT_TYPES.ALL ? 1 : 0) +
-      (tagFilter !== FILTER_ALL ? 1 : 0),
-    [vendorFilter, groupFilter, quotaTypeFilter, endpointTypeFilter, tagFilter]
-  )
+  const activeFilterCount =
+    Number(vendorFilter !== FILTER_ALL) + Number(tagFilter !== FILTER_ALL)
+  const hasActiveFilters = activeFilterCount > 0
 
   const clearFilters = useCallback(() => {
     updateFilters({
       vendor: undefined,
-      group: undefined,
-      quotaType: undefined,
-      endpointType: undefined,
       tag: undefined,
     })
   }, [updateFilters])
@@ -209,9 +162,6 @@ export function useFilters(models: PricingModel[], modelOrder?: ModelOrder) {
     searchInput,
     sortBy,
     vendorFilter,
-    groupFilter,
-    quotaTypeFilter,
-    endpointTypeFilter,
     tagFilter,
     tokenUnit,
     viewMode,
@@ -219,9 +169,6 @@ export function useFilters(models: PricingModel[], modelOrder?: ModelOrder) {
     setSearchInput,
     setSortBy,
     setVendorFilter,
-    setGroupFilter,
-    setQuotaTypeFilter,
-    setEndpointTypeFilter,
     setTagFilter,
     setTokenUnit,
     setViewMode,

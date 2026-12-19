@@ -18,9 +18,13 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+
+import { ROLE } from '@/lib/roles'
+import { useAuthStore } from '@/stores/auth-store'
 
 import { PricingSidebar } from '../components/pricing-sidebar'
+import { PricingTable } from '../components/pricing-table'
 import {
   PricingToolbar,
   type PricingToolbarProps,
@@ -36,23 +40,15 @@ function toolbarProps(): PricingToolbarProps {
     tokenUnit: 'M',
     showRechargePrice: false,
     viewMode: 'card',
-    quotaTypeFilter: 'all',
-    endpointTypeFilter: 'all',
     vendorFilter: 'all',
-    groupFilter: 'all',
     tagFilter: 'all',
     onSortChange: vi.fn(),
     onTokenUnitChange: vi.fn(),
     onRechargePriceChange: vi.fn(),
     onViewModeChange: vi.fn(),
-    onQuotaTypeChange: vi.fn(),
-    onEndpointTypeChange: vi.fn(),
     onVendorChange: vi.fn(),
-    onGroupChange: vi.fn(),
     onTagChange: vi.fn(),
     vendors: [],
-    groups: ['default', 'premium'],
-    groupRatios: { default: 1, premium: 3 },
     tags: [],
     models: [],
     hasActiveFilters: false,
@@ -62,22 +58,65 @@ function toolbarProps(): PricingToolbarProps {
 }
 
 describe('pricing controls', () => {
-  it('offers actual media protocols instead of labeling unified task endpoints as chat', async () => {
-    const user = userEvent.setup()
-    const props = toolbarProps()
-    const model: PricingModel = {
-      id: 1,
-      model_name: 'test',
-      quota_type: 0,
-      model_ratio: 1,
-      completion_ratio: 1,
-      enable_groups: ['default'],
-      supported_endpoint_types: ['openai', 'APIPod Videos', 'openai-video'],
+  afterEach(() => {
+    useAuthStore.setState(useAuthStore.getInitialState(), true)
+  })
+
+  const mediaModel: PricingModel = {
+    id: 1,
+    model_name: 'video-test',
+    vendor_name: 'Vendor A',
+    tags: 'Video',
+    quota_type: 0,
+    model_ratio: 1,
+    completion_ratio: 1,
+    enable_groups: ['premium'],
+    supported_endpoint_types: ['MeshKey Videos'],
+  }
+
+  it.each([ROLE.GUEST, ROLE.USER, ROLE.ADMIN, ROLE.SUPER_ADMIN])(
+    'shows only vendor and tag filters in the public square for role %i',
+    async (role) => {
+      if (role !== ROLE.GUEST) {
+        useAuthStore
+          .getState()
+          .auth.setUser({ id: 1, username: 'tester', role })
+      }
+      const user = userEvent.setup()
+      const props = toolbarProps()
+      render(
+        <PricingSidebar
+          {...props}
+          vendors={[{ id: 1, name: 'Vendor A' }]}
+          tags={['Video']}
+          models={[mediaModel]}
+        />
+      )
+      expect(screen.getAllByRole('button', { expanded: true })).toHaveLength(2)
+      expect(screen.getByRole('button', { name: 'All Vendors' })).toBeVisible()
+      expect(screen.getByRole('button', { name: 'Model Tags' })).toBeVisible()
+      expect(
+        screen.queryByText(
+          /Groups|Pricing Type|Endpoint Type|premium|MeshKey Videos/
+        )
+      ).not.toBeInTheDocument()
+      await user.click(screen.getByRole('button', { name: /^Vendor A/ }))
+      await user.click(screen.getByRole('button', { name: /^Video/ }))
+      expect(props.onVendorChange).toHaveBeenCalledWith('Vendor A')
+      expect(props.onTagChange).toHaveBeenCalledWith('Video')
     }
-    render(<PricingSidebar {...props} models={[model]} />)
-    expect(screen.queryByRole('button', { name: /^Chat/ })).toBeNull()
-    await user.click(screen.getByRole('button', { name: /^APIPod Videos/ }))
-    expect(props.onEndpointTypeChange).toHaveBeenCalledWith('APIPod Videos')
+  )
+
+  it('keeps prices, vendors and tags without exposing internal columns in table view', () => {
+    render(<PricingTable models={[mediaModel]} />)
+    expect(screen.getByText('Vendor A')).toBeVisible()
+    expect(screen.getByText('Video')).toBeVisible()
+    expect(screen.getByText('Price')).toBeVisible()
+    expect(
+      screen.queryByText(
+        /^(Groups|Type|Endpoints|premium|MeshKey Videos|Token-based)$/
+      )
+    ).not.toBeInTheDocument()
   })
 
   it.each<{
@@ -208,7 +247,7 @@ describe('pricing controls', () => {
       matches: ['request'],
     },
   ])(
-    'keeps filter results and sidebar counts consistent for $name',
+    'preserves the underlying price classification for $name',
     ({ pricing, matches }) => {
       const model: PricingModel = {
         id: 1,
@@ -220,27 +259,12 @@ describe('pricing controls', () => {
         ...pricing,
       }
       const models = [model]
-      render(<PricingSidebar {...toolbarProps()} models={models} />)
-
-      for (const [quotaType, label] of [
-        ['token', 'Token-based'],
-        ['request', 'Per Request'],
-        ['task', 'Task billing'],
-      ]) {
-        const included = matches.includes(quotaType)
+      for (const quotaType of ['token', 'request', 'task']) {
         expect(filterByQuotaType(models, quotaType)).toEqual(
-          included ? [model] : []
+          matches.includes(quotaType) ? [model] : []
         )
-        expect(
-          screen.getByRole('button', {
-            name: new RegExp(`^${label}\\s*${included ? 1 : 0}$`),
-          })
-        ).toBeVisible()
       }
       expect(filterByQuotaType(models, 'all')).toEqual([model])
-      expect(
-        screen.getByRole('button', { name: /^All Models\s*1$/ })
-      ).toBeVisible()
     }
   )
 
@@ -295,17 +319,6 @@ describe('pricing controls', () => {
     expect(screen.getByRole('button', { name: /^Vendor A\s*2$/ })).toBeVisible()
     expect(screen.getByRole('button', { name: /^Vendor B\s*1$/ })).toBeVisible()
     expect(screen.getByRole('button', { name: /^Chat\s*2$/ })).toBeVisible()
-    expect(screen.getByRole('button', { name: /^Chat\s*1$/ })).toBeVisible()
-    expect(
-      screen.getByRole('button', { name: /^Token-based\s*1$/ })
-    ).toBeVisible()
-    expect(
-      screen.getByRole('button', { name: /^Per Request\s*1$/ })
-    ).toBeVisible()
-    expect(
-      screen.getByRole('button', { name: /^Task billing\s*1$/ })
-    ).toBeVisible()
-
     rerender(<PricingSidebar {...sidebarProps} models={[models[1]]} />)
     expect(
       screen.getByRole('button', { name: /^All Vendors\s*1$/ })
@@ -313,13 +326,7 @@ describe('pricing controls', () => {
     expect(screen.getByRole('button', { name: /^Vendor A\s*1$/ })).toBeVisible()
     expect(screen.queryByRole('button', { name: /^Vendor B\s*1$/ })).toBeNull()
     expect(screen.getByRole('button', { name: /^Chat\s*1$/ })).toBeVisible()
-    expect(screen.getByRole('button', { name: /^Chat\s*0$/ })).toBeVisible()
-    expect(
-      screen.getByRole('button', { name: /^Token-based\s*0$/ })
-    ).toBeVisible()
-    expect(
-      screen.getByRole('button', { name: /^Task billing\s*0$/ })
-    ).toBeVisible()
+    expect(screen.getByRole('button', { name: /^Video\s*0$/ })).toBeVisible()
   })
 
   it('changes the token unit and keeps the selected unit pressed when clicked again', async () => {
@@ -402,26 +409,35 @@ describe('pricing controls', () => {
     expect(props.onSortChange).toHaveBeenCalledWith('requests')
   })
 
-  it('opens mobile filters from the left, selects a group, and restores focus on close', async () => {
-    const props = toolbarProps()
+  it('selects a tag in the media filter drawer and restores focus on close', async () => {
+    const props = {
+      ...toolbarProps(),
+      mediaOnly: true,
+      tags: ['Video'],
+      models: [mediaModel],
+    }
     const user = userEvent.setup()
     const { rerender } = render(<PricingToolbar {...props} />)
     await user.click(screen.getByRole('button', { name: 'Filter' }))
     const dialog = await screen.findByRole('dialog', { name: 'Filter' })
     expect(dialog).toHaveAttribute('data-side', 'left')
     expect(within(dialog).getByRole('button', { name: 'Reset' })).toBeDisabled()
-    await user.click(within(dialog).getByRole('button', { name: /premium/ }))
-    expect(props.onGroupChange).toHaveBeenCalledWith('premium')
+    expect(dialog).not.toHaveTextContent(/group|endpoint|pricing type/i)
+    expect(
+      within(dialog).getByRole('button', { name: 'All Vendors' })
+    ).toBeVisible()
+    await user.click(within(dialog).getByRole('button', { name: /^Video/ }))
+    expect(props.onTagChange).toHaveBeenCalledWith('Video')
     rerender(
       <PricingToolbar
         {...props}
-        groupFilter='premium'
+        tagFilter='Video'
         hasActiveFilters
         activeFilterCount={1}
       />
     )
     expect(
-      within(dialog).getByRole('button', { name: /premium/ })
+      within(dialog).getByRole('button', { name: /^Video/ })
     ).toHaveAttribute('aria-pressed', 'true')
     await user.click(within(dialog).getByRole('button', { name: 'Reset' }))
     expect(props.onClearFilters).toHaveBeenCalledOnce()

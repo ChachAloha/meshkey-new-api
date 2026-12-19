@@ -24,10 +24,13 @@ import { getUserTaskLogs } from '@/features/usage-logs/api'
 import type { TaskLog } from '@/features/usage-logs/types'
 import { api, getSelf } from '@/lib/api'
 
+export { readSubscriptionQuota } from '@/features/subscriptions/credits'
+
 const quoteResponse = z.object({
   quote_id: z.string().min(1),
   quota: z.number().nonnegative(),
   balance: z.number(),
+  unlimited: z.boolean(),
   expires_at: z.number().positive(),
   fallback: z.boolean(),
 })
@@ -51,8 +54,12 @@ export function explainFailure(t: TFunction, error: unknown) {
     case 'forbidden':
     case 'model_unavailable':
       return t('This model is unavailable for your account.')
-    case 'insufficient_balance':
-      return t('Insufficient balance')
+    case 'subscription_required':
+      return t(
+        'Generation requires an active subscription. Contact the administrator for access.'
+      )
+    case 'subscription_insufficient':
+      return t('No single plan has enough credits for this task.')
     case 'provider_quota':
       return t(
         'The platform has insufficient generation credits. No task was created. Please contact the site administrator.'
@@ -131,10 +138,7 @@ export async function readAccount(owner: number) {
   ) {
     throw new CanvasError('unauthorized')
   }
-  return {
-    balance: Number(result.data.quota),
-    group: result.data.group as string,
-  }
+  return { group: result.data.group as string }
 }
 
 export async function readModels(group: string) {
@@ -168,7 +172,7 @@ export async function readTasks(
       'task_id' in item &&
       typeof item.task_id === 'string' &&
       item.user_id === owner &&
-      item.platform?.toLowerCase() === 'apipod' &&
+      item.platform?.toLowerCase() === 'meshkey' &&
       (!id || item.task_id === id)
   )
 }

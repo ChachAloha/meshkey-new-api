@@ -36,6 +36,11 @@ import { OverviewDashboard } from '../overview-dashboard'
 const storageKey = 'dashboard_overview_setup_guide_expanded'
 let client: QueryClient
 let keyLookupError: Error | null
+let subscriptionOnly: boolean
+let plan: { amount_total: number; amount_used: number } | undefined
+let sidebarModules: Record<string, unknown>
+let pricingEnabled: boolean
+let models: string[]
 
 beforeEach(() => {
   window.localStorage.clear()
@@ -52,6 +57,11 @@ beforeEach(() => {
     defaultOptions: { queries: { retry: false } },
   })
   keyLookupError = null
+  subscriptionOnly = false
+  plan = undefined
+  sidebarModules = {}
+  pricingEnabled = true
+  models = ['gpt-image-2']
   vi.spyOn(api, 'get').mockImplementation(async (url) => {
     switch (url) {
       case '/api/token/?p=1&size=10':
@@ -64,10 +74,28 @@ beforeEach(() => {
             },
           },
         }
+      case '/api/subscription/self': {
+        const subscription = {
+          id: 1,
+          plan_id: 1,
+          user_id: 1,
+          status: 'active',
+          start_time: 1,
+          end_time: 4102444800,
+          ...plan,
+        }
+        const subscriptions = plan ? [{ subscription }] : []
+        return { data: { success: true, data: { subscriptions } } }
+      }
       case '/api/status':
         return {
           data: {
             data: {
+              subscription_only: subscriptionOnly,
+              SidebarModulesAdmin: JSON.stringify(sidebarModules),
+              HeaderNavModules: JSON.stringify({
+                pricing: { enabled: pricingEnabled },
+              }),
               api_info_enabled: false,
               announcements_enabled: false,
               faq_enabled: false,
@@ -76,7 +104,7 @@ beforeEach(() => {
           },
         }
       case '/api/user/models':
-        return { data: { success: true, data: ['gpt-image-2'] } }
+        return { data: { success: true, data: models } }
       case '/api/data/self':
         return { data: { success: true, data: [] } }
       default:
@@ -107,13 +135,140 @@ async function renderOverview() {
 }
 
 describe('overview setup guide', () => {
-  it('shows a media request matching the model platform', async () => {
+  it('offers the media workflow and reports missing subscription credits even when the wallet is funded', async () => {
+    subscriptionOnly = true
+    await renderOverview()
+    expect(await screen.findByText('No active subscription')).toBeVisible()
+    expect(
+      await screen.findByRole('button', { name: /^Model Square/ })
+    ).toHaveAttribute('href', '/pricing')
+    expect(screen.getByRole('button', { name: 'Canvas' })).toBeVisible()
+    expect(screen.getByRole('button', { name: /^Usage Logs/ })).toHaveAttribute(
+      'href',
+      '/usage-logs'
+    )
+    expect(screen.getByRole('button', { name: /^API Keys/ })).toHaveAttribute(
+      'href',
+      '/keys'
+    )
+    expect(
+      screen.getByRole('button', { name: 'View credits' })
+    ).toHaveAttribute('href', '/wallet')
+    expect(
+      await screen.findByText(/curl .*meshkey\/v1\/images\/generations/)
+    ).toBeVisible()
+    expect(screen.queryByText('Add credits')).not.toBeInTheDocument()
+    expect(screen.queryByText('Subscription Plans')).not.toBeInTheDocument()
+    expect(screen.queryByText('Credit remaining')).not.toBeInTheDocument()
+    expect(screen.queryByText('Runway')).not.toBeInTheDocument()
+  })
+
+  it.each([
+    { total: 2000000, used: 500000, display: '3,000 credits' },
+    { total: 2000000, used: 2000000, display: '0 credits' },
+    { total: 0, used: 2000000, display: 'Unlimited' },
+  ])(
+    'shows $display for an active subscription even when the wallet is empty',
+    async ({ total, used, display }) => {
+      subscriptionOnly = true
+      plan = { amount_total: total, amount_used: used }
+      useAuthStore
+        .getState()
+        .auth.setUser({ id: 1, username: 'creator', role: 1, quota: 0 })
+      await renderOverview()
+      const credits = await screen.findByRole('status', {
+        name: 'Most credits left in one plan',
+      })
+      await waitFor(() => expect(credits).toHaveTextContent(display))
+      expect(screen.queryByText('Balance depleted')).not.toBeInTheDocument()
+      expect(
+        screen.queryByText('No active subscription')
+      ).not.toBeInTheDocument()
+    }
+  )
+
+  it('hides disabled destinations and API examples without hiding the remaining usage link', async () => {
+    subscriptionOnly = true
+    sidebarModules = { chat: { playground: false }, personal: { topup: false } }
+    pricingEnabled = false
+    useAuthStore.getState().auth.setUser({
+      id: 1,
+      username: 'creator',
+      role: 1,
+      sidebar_modules: JSON.stringify({ console: { token: false } }),
+    })
+    await renderOverview()
+    await screen.findByRole('button', { name: 'Hide setup guide' })
+    expect(
+      await screen.findByRole('button', { name: /^Usage Logs/ })
+    ).toBeVisible()
+    expect(
+      screen.queryByRole('button', { name: 'Canvas' })
+    ).not.toBeInTheDocument()
+    expect(screen.queryByText('Model Square')).not.toBeInTheDocument()
+    expect(screen.queryByText('View credits')).not.toBeInTheDocument()
+    expect(screen.queryByText('API Keys')).not.toBeInTheDocument()
+    expect(screen.queryByText('First API request')).not.toBeInTheDocument()
+    expect(api.get).not.toHaveBeenCalledWith('/api/token/?p=1&size=10')
+  })
+
+  it('omits the guide and its toggles when every destination is hidden', async () => {
+    subscriptionOnly = true
+    sidebarModules = {
+      chat: { playground: false },
+      console: { token: false, log: false },
+      personal: { topup: false },
+    }
+    pricingEnabled = false
+    await renderOverview()
+    expect(await screen.findByText('No active subscription')).toBeVisible()
+    expect(
+      screen.queryByRole('button', { name: /setup guide/i })
+    ).not.toBeInTheDocument()
+    expect(screen.queryByText('Usage Logs')).not.toBeInTheDocument()
+  })
+
+  it('keeps only enabled shortcuts and no payment checklist when the media guide is collapsed', async () => {
+    subscriptionOnly = true
+    sidebarModules = { console: { log: false } }
+    const user = userEvent.setup()
+    await renderOverview()
+    await user.click(
+      await screen.findByRole('button', { name: 'Hide setup guide' })
+    )
+    expect(
+      screen.getByRole('button', { name: 'Show setup guide' })
+    ).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.getByRole('button', { name: 'Canvas' })).toBeVisible()
+    expect(
+      screen.getByRole('button', { name: 'Model Square' })
+    ).toHaveAttribute('href', '/pricing')
+    expect(screen.getByRole('button', { name: 'My credits' })).toHaveAttribute(
+      'href',
+      '/wallet'
+    )
+    expect(screen.queryByText('Usage Logs')).not.toBeInTheDocument()
+    expect(screen.queryByText(/Setup progress:/)).not.toBeInTheDocument()
+  })
+
+  it('does not suggest an unavailable image request when the account has only text models', async () => {
+    subscriptionOnly = true
+    models = ['text-only']
+    await renderOverview()
+    await screen.findByRole('button', { name: 'Hide setup guide' })
+    expect(
+      await screen.findByRole('button', { name: /^API Keys/ })
+    ).toBeVisible()
+    expect(screen.queryByText('First API request')).not.toBeInTheDocument()
+  })
+
+  it('shows a MeshKey media request for an available image model', async () => {
     useAuthStore
       .getState()
       .auth.setUser({ id: 1, username: 'creator', role: 1 })
     await renderOverview()
     expect(
-      await screen.findByText(/curl .*apipod\/v1\/images\/generations/)
+      await screen.findByText(/curl .*meshkey\/v1\/images\/generations/)
     ).toBeVisible()
     expect(screen.getByText(/"model":"gpt-image-2","prompt"/)).toBeVisible()
   })
@@ -132,8 +287,8 @@ describe('overview setup guide', () => {
     for (const name of ['API Keys', 'Channels', 'Usage Logs', 'Pricing']) {
       expect(screen.queryByRole('button', { name })).not.toBeInTheDocument()
     }
-    const panel = document.getElementById(
-      toggle.getAttribute('aria-controls') ?? ''
+    const panel = document.querySelector(
+      `[id="${toggle.getAttribute('aria-controls')}"]`
     )
     expect(panel).toBeInTheDocument()
     expect(panel).not.toBeVisible()
@@ -149,7 +304,7 @@ describe('overview setup guide', () => {
     await user.keyboard('{Enter}')
     expect(toggle).toHaveAttribute('aria-expanded', 'true')
     expect(
-      document.getElementById(toggle.getAttribute('aria-controls') ?? '')
+      document.querySelector(`[id="${toggle.getAttribute('aria-controls')}"]`)
     ).toBeVisible()
     expect(
       screen.getByRole('heading', {

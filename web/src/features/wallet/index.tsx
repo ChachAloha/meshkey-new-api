@@ -297,7 +297,14 @@ export function Wallet(props: WalletProps) {
                   : 'grid gap-4'
               }
             >
-              <div id='wallet-add-funds' className='scroll-mt-4'>
+              <div
+                id='wallet-add-funds'
+                className={
+                  status?.subscription_only
+                    ? 'order-last scroll-mt-4'
+                    : 'scroll-mt-4'
+                }
+              >
                 <RechargeFormCard
                   topupInfo={topupInfo}
                   presetAmounts={presetAmounts}

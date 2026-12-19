@@ -25,6 +25,7 @@ import {
   ChevronDown,
   ChevronUp,
   Circle,
+  Coins,
   Copy,
   CreditCard,
   FileText,
@@ -50,11 +51,16 @@ import { Button } from '@/components/ui/button'
 import { IconBadge, type IconBadgeTone } from '@/components/ui/icon-badge'
 import { fetchTokenKey, getApiKeys } from '@/features/keys/api'
 import type { ApiKey } from '@/features/keys/types'
+import { MEDIA_ENDPOINTS } from '@/features/pricing/constants'
 import { CanvasButton } from '@/features/studio/canvas-button'
+import { subscriptionCreditsQuery } from '@/features/subscriptions/credits'
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard'
+import { useIsSidebarModuleVisible } from '@/hooks/use-sidebar-config'
+import { useStatus } from '@/hooks/use-status'
 import { getUserModels } from '@/lib/api'
 import { handleServerError } from '@/lib/handle-server-error'
 import { MOTION_TRANSITION } from '@/lib/motion'
+import { getModuleAccessFromStatus } from '@/lib/nav-modules'
 import { ROLE } from '@/lib/roles'
 import { requireServerSuccess } from '@/lib/server-error-message'
 import { cn } from '@/lib/utils'
@@ -75,11 +81,11 @@ const SETUP_GUIDE_VISIBILITY_STORAGE_KEY =
   'dashboard_overview_setup_guide_expanded'
 
 const SETUP_GUIDE_CODE_PATTERN = [
-  'POST /apipod/v1/images/generations',
+  `POST ${MEDIA_ENDPOINTS.images.path}/generations`,
   '  "model": "gpt-image-2",',
   '  "prompt": "A cinematic sunrise."',
   '',
-  'GET /apipod/v1/images/status/{task_id}',
+  `GET ${MEDIA_ENDPOINTS.images.path}/status/{task_id}`,
   '  data.result',
 ].join('\n')
 
@@ -104,7 +110,7 @@ interface QuickAction {
   description: string
   to: DashboardActionPath
   icon: LucideIcon
-  adminOnly?: boolean
+  visible: boolean
 }
 
 interface RequestExample {
@@ -173,7 +179,7 @@ function buildCurlCommand(args: {
   ].join('\n')
 }
 
-function SetupGuideBackdrop(props: { compact?: boolean }) {
+function SetupGuideBackdrop(props: { compact?: boolean; showCode: boolean }) {
   return (
     <>
       <div
@@ -200,7 +206,7 @@ function SetupGuideBackdrop(props: { compact?: boolean }) {
               : 'top-1 text-[11px] leading-5'
           )}
         >
-          {SETUP_GUIDE_CODE_PATTERN}
+          {props.showCode && SETUP_GUIDE_CODE_PATTERN}
         </pre>
       </div>
       <div
@@ -416,7 +422,7 @@ function QuickActionItem(props: { action: QuickAction }) {
   return (
     <Button
       variant='outline'
-      className='h-auto justify-start rounded-xl px-3 py-3 text-left'
+      className='h-auto min-w-0 justify-start rounded-xl px-3 py-3 text-left whitespace-normal'
       render={<Link to={props.action.to} />}
     >
       <span className='bg-muted flex size-9 shrink-0 items-center justify-center rounded-lg'>
@@ -470,9 +476,21 @@ export function OverviewDashboard() {
   const remainQuota = Number(user?.quota ?? 0)
   const usedQuota = Number(user?.used_quota ?? 0)
   const isAdmin = Boolean(user?.role && user.role >= ROLE.ADMIN)
+  const { status, loading: statusLoading } = useStatus()
+  const subscriptionOnly = status?.subscription_only === true
+  const credits = useQuery(
+    subscriptionCreditsQuery(subscriptionOnly ? (user?.id ?? 0) : 0)
+  )
+  const showModels = getModuleAccessFromStatus(status, 'pricing').enabled
+  const showCanvas = useIsSidebarModuleVisible('/playground')
+  const showKeys = useIsSidebarModuleVisible('/keys')
+  const showUsage = useIsSidebarModuleVisible('/usage-logs')
+  const showChannels = useIsSidebarModuleVisible('/channels')
+  const showWallet = useIsSidebarModuleVisible('/wallet')
 
   const apiKeysQuery = useQuery({
-    queryKey: ['dashboard', 'overview', 'api-keys'],
+    queryKey: ['dashboard', 'overview', 'api-keys', user?.id],
+    enabled: !statusLoading && showKeys,
     queryFn: async () => {
       const result = requireServerSuccess(await getApiKeys({ p: 1, size: 10 }))
       return result.success ? (result.data?.items ?? []) : []
@@ -481,7 +499,8 @@ export function OverviewDashboard() {
   })
 
   const modelsQuery = useQuery({
-    queryKey: ['dashboard', 'overview', 'user-models'],
+    queryKey: ['dashboard', 'overview', 'user-models', user?.id],
+    enabled: !statusLoading && showKeys,
     queryFn: async () => {
       const result = requireServerSuccess(await getUserModels())
       return result.success ? (result.data ?? []) : []
@@ -524,37 +543,63 @@ export function OverviewDashboard() {
   const quickActions = useMemo<QuickAction[]>(
     () => [
       {
+        title: t('Model Square'),
+        description: t('Choose an image or video model'),
+        to: '/pricing',
+        icon: BookOpen,
+        visible: subscriptionOnly && showModels,
+      },
+      {
+        title: t('My credits'),
+        description: t('Available subscription credits'),
+        to: '/wallet',
+        icon: Coins,
+        visible: subscriptionOnly && showWallet,
+      },
+      {
         title: t('API Keys'),
         description: t('Create a key for your app or service'),
         to: '/keys',
         icon: KeyRound,
+        visible: showKeys,
       },
       {
         title: t('Channels'),
         description: t('Configure upstream providers and routing.'),
         to: '/channels',
         icon: RadioTower,
-        adminOnly: true,
+        visible: isAdmin && showChannels,
       },
       {
         title: t('Usage Logs'),
         description: t('Inspect requests, errors, and billing details'),
         to: '/usage-logs',
         icon: FileText,
+        visible: showUsage,
       },
       {
         title: t('Pricing'),
         description: t('Review model rates before scaling traffic'),
         to: '/pricing',
         icon: BookOpen,
+        visible: !subscriptionOnly && showModels,
       },
     ],
-    [t]
+    [
+      isAdmin,
+      showChannels,
+      showKeys,
+      showModels,
+      showUsage,
+      showWallet,
+      subscriptionOnly,
+      t,
+    ]
   )
 
   const visibleQuickActions = useMemo(
-    () => quickActions.filter((action) => !action.adminOnly || isAdmin),
-    [isAdmin, quickActions]
+    () => quickActions.filter((action) => action.visible),
+    [quickActions]
   )
 
   const selectedExample = examples.find(
@@ -589,7 +634,7 @@ export function OverviewDashboard() {
 
   const requestExample = useMemo<RequestExample>(() => {
     const { model, type } = selectedExample ?? examples[0]
-    const endpoint = `${getCurrentOrigin()}/apipod/v1/${type}/generations`
+    const endpoint = `${getCurrentOrigin()}${MEDIA_ENDPOINTS[type].path}/generations`
     const keyName = preferredKey?.name ?? t('No API key yet')
     const ready = Boolean(
       preferredKey?.id && preferredKey.status === 1 && selectedExample
@@ -607,14 +652,42 @@ export function OverviewDashboard() {
     }
   }, [selectedExample, preferredKey, t])
 
-  const completedStepCount = startSteps.filter((step) => step.completed).length
-  const setupComplete = completedStepCount === startSteps.length
-  const setupStatusReady = apiKeysQuery.isFetched && Boolean(user)
+  const visibleSteps = startSteps.filter((step) => {
+    if (step.to === '/keys') return showKeys
+    if (step.to === '/wallet') return showWallet
+    return showModels
+  })
+  const showPreview = showKeys && (!subscriptionOnly || !!selectedExample)
+  const showGuide =
+    !statusLoading &&
+    (visibleQuickActions.length > 0 ||
+      (subscriptionOnly ? showCanvas : visibleSteps.length > 0))
+  const completedStepCount = visibleSteps.filter(
+    (step) => step.completed
+  ).length
+  const setupComplete = subscriptionOnly
+    ? requestCount > 0 && credits.isSuccess && credits.data.remaining !== null
+    : completedStepCount === visibleSteps.length
+  const setupStatusReady =
+    Boolean(user) &&
+    (subscriptionOnly ? credits.isFetched : !showKeys || apiKeysQuery.isFetched)
   const setupGuideExpanded =
-    manualSetupGuideExpanded ?? (setupStatusReady && !setupComplete)
+    showGuide &&
+    (manualSetupGuideExpanded ?? (setupStatusReady && !setupComplete))
   const showLeftContentPanels =
     isAdmin || showApiInfoPanel || showAnnouncementsPanel || showFAQPanel
   const showContentPanels = showLeftContentPanels || showUptimePanel
+  const showActionPanel = !subscriptionOnly && visibleQuickActions.length > 0
+  let guideTitle = t('Build on your API gateway in minutes')
+  let guideDescription = t(
+    'A focused home for keys, balance, routing, and service health.'
+  )
+  if (subscriptionOnly) {
+    guideTitle = showCanvas ? t('Start creating') : t('Quick actions')
+    guideDescription = showCanvas
+      ? t('Check the estimated cost before submitting.')
+      : t('One API for AI images, video and upscaling.')
+  }
 
   const handleSetupGuideToggle = () => {
     const nextExpanded = !setupGuideExpanded
@@ -629,7 +702,7 @@ export function OverviewDashboard() {
     <SectionPageLayout>
       <SectionPageLayout.Title>{t('Overview')}</SectionPageLayout.Title>
       <SectionPageLayout.Actions>
-        {setupStatusReady && setupComplete && (
+        {showGuide && setupStatusReady && setupComplete && (
           <Button
             ref={setupGuideToggleRef}
             variant='ghost'
@@ -642,17 +715,29 @@ export function OverviewDashboard() {
             {t('Setup guide')}
           </Button>
         )}
-        <CanvasButton size='sm' />
+        {!statusLoading && (!subscriptionOnly || !setupGuideExpanded) && (
+          <CanvasButton size='sm' />
+        )}
       </SectionPageLayout.Actions>
       <SectionPageLayout.Content>
         <div className='flex flex-col gap-4'>
           <div id={setupGuideId} hidden={!setupGuideExpanded}>
             {setupGuideExpanded && (
-              <CardStaggerContainer className='grid items-stretch gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]'>
+              <CardStaggerContainer
+                className={cn(
+                  'grid items-stretch gap-4',
+                  showActionPanel && 'xl:grid-cols-[minmax(0,1fr)_22rem]'
+                )}
+              >
                 <CardStaggerItem className='bg-card h-full overflow-hidden rounded-2xl border shadow-xs'>
                   <div className='relative h-full overflow-hidden p-4 sm:p-5'>
-                    <SetupGuideBackdrop />
-                    <div className='relative grid gap-5 lg:grid-cols-[minmax(0,1fr)_21rem]'>
+                    <SetupGuideBackdrop showCode={!subscriptionOnly} />
+                    <div
+                      className={cn(
+                        'relative grid gap-5',
+                        showPreview && 'lg:grid-cols-[minmax(0,1fr)_21rem]'
+                      )}
+                    >
                       <div className='flex min-w-0 flex-col gap-5'>
                         <div className='flex flex-wrap items-start justify-between gap-3'>
                           <div className='flex max-w-2xl flex-col gap-1'>
@@ -664,12 +749,10 @@ export function OverviewDashboard() {
                               {t('Get started')}
                             </div>
                             <h3 className='text-xl font-semibold tracking-tight sm:text-2xl'>
-                              {t('Build on your API gateway in minutes')}
+                              {guideTitle}
                             </h3>
                             <p className='text-muted-foreground max-w-xl text-sm leading-relaxed'>
-                              {t(
-                                'A focused home for keys, balance, routing, and service health.'
-                              )}
+                              {guideDescription}
                             </p>
                           </div>
                           <div className='flex flex-wrap items-center gap-2'>
@@ -683,58 +766,76 @@ export function OverviewDashboard() {
                               <ChevronUp data-icon='inline-start' />
                               {t('Hide setup guide')}
                             </Button>
-                            <Button size='sm' render={<Link to='/keys' />}>
-                              <KeyRound data-icon='inline-start' />
-                              {t('Create API Key')}
-                            </Button>
+                            {subscriptionOnly && <CanvasButton size='sm' />}
+                            {!subscriptionOnly && showKeys && (
+                              <Button size='sm' render={<Link to='/keys' />}>
+                                <KeyRound data-icon='inline-start' />
+                                {t('Create API Key')}
+                              </Button>
+                            )}
                           </div>
                         </div>
 
-                        <ol className='bg-background/45 rounded-2xl border p-2 backdrop-blur'>
-                          {startSteps.map((step, index) => (
-                            <StartStepItem
-                              key={step.title}
-                              step={step}
-                              index={index}
-                              isLast={index === startSteps.length - 1}
-                            />
-                          ))}
-                        </ol>
+                        {subscriptionOnly ? (
+                          <div className='grid gap-2 sm:grid-cols-2'>
+                            {visibleQuickActions.map((action) => (
+                              <QuickActionItem
+                                key={action.title}
+                                action={action}
+                              />
+                            ))}
+                          </div>
+                        ) : (
+                          <ol className='bg-background/45 rounded-2xl border p-2 backdrop-blur'>
+                            {visibleSteps.map((step, index) => (
+                              <StartStepItem
+                                key={step.title}
+                                step={step}
+                                index={index}
+                                isLast={index === visibleSteps.length - 1}
+                              />
+                            ))}
+                          </ol>
+                        )}
                       </div>
 
-                      <RequestPreview
-                        example={requestExample}
-                        signals={heroSignals}
-                      />
+                      {showPreview && (
+                        <RequestPreview
+                          example={requestExample}
+                          signals={heroSignals}
+                        />
+                      )}
                     </div>
                   </div>
                 </CardStaggerItem>
 
-                <CardStaggerItem className='bg-card h-full rounded-2xl border p-4 shadow-xs sm:p-5'>
-                  <div className='flex h-full flex-col gap-4'>
-                    <div className='flex flex-col gap-1'>
-                      <div className='text-muted-foreground text-xs font-medium tracking-wider uppercase'>
-                        {t('Recommended actions')}
+                {showActionPanel && (
+                  <CardStaggerItem className='bg-card h-full rounded-2xl border p-4 shadow-xs sm:p-5'>
+                    <div className='flex h-full flex-col gap-4'>
+                      <div className='flex flex-col gap-1'>
+                        <div className='text-muted-foreground text-xs font-medium tracking-wider uppercase'>
+                          {t('Recommended actions')}
+                        </div>
+                        <h3 className='text-lg font-semibold tracking-tight'>
+                          {t('Keep the platform ready')}
+                        </h3>
                       </div>
-                      <h3 className='text-lg font-semibold tracking-tight'>
-                        {t('Keep the platform ready')}
-                      </h3>
+                      <div className='grid gap-2'>
+                        {visibleQuickActions.map((action) => (
+                          <QuickActionItem key={action.title} action={action} />
+                        ))}
+                      </div>
                     </div>
-                    <div className='grid gap-2'>
-                      {visibleQuickActions.map((action) => (
-                        <QuickActionItem key={action.title} action={action} />
-                      ))}
-                    </div>
-                  </div>
-                </CardStaggerItem>
+                  </CardStaggerItem>
+                )}
               </CardStaggerContainer>
             )}
           </div>
-          {!setupGuideExpanded && !setupComplete && (
+          {showGuide && !setupGuideExpanded && !setupComplete && (
             <CardStaggerContainer>
               <CardStaggerItem className='bg-card overflow-hidden rounded-2xl border shadow-xs'>
                 <div className='relative overflow-hidden px-4 py-3 sm:px-5'>
-                  <SetupGuideBackdrop compact />
+                  <SetupGuideBackdrop compact showCode={!subscriptionOnly} />
                   <div className='relative flex flex-wrap items-center justify-between gap-3'>
                     <div className='flex min-w-0 items-center gap-3'>
                       <span className='bg-background/70 flex size-9 shrink-0 items-center justify-center rounded-xl border shadow-xs'>
@@ -748,12 +849,14 @@ export function OverviewDashboard() {
                           <h3 className='truncate text-sm font-semibold'>
                             {t('Setup guide')}
                           </h3>
-                          <span className='text-muted-foreground bg-background/60 rounded-md border px-2 py-0.5 text-xs'>
-                            {t('Setup progress: {{completed}}/{{total}}', {
-                              completed: completedStepCount,
-                              total: startSteps.length,
-                            })}
-                          </span>
+                          {!subscriptionOnly && (
+                            <span className='text-muted-foreground bg-background/60 rounded-md border px-2 py-0.5 text-xs'>
+                              {t('Setup progress: {{completed}}/{{total}}', {
+                                completed: completedStepCount,
+                                total: visibleSteps.length,
+                              })}
+                            </span>
+                          )}
                         </div>
                         <p className='text-muted-foreground line-clamp-1 text-xs'>
                           {t('Setup guide is collapsed. Expand it anytime.')}
@@ -786,7 +889,10 @@ export function OverviewDashboard() {
             </CardStaggerContainer>
           )}
 
-          <SummaryCards />
+          <SummaryCards
+            showWallet={showWallet}
+            subscriptionCredits={subscriptionOnly ? credits : undefined}
+          />
 
           {showContentPanels && (
             <CardStaggerContainer

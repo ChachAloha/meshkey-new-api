@@ -21,6 +21,7 @@ import {
   act,
   fireEvent,
   render,
+  renderHook,
   screen,
   waitFor,
   within,
@@ -38,6 +39,7 @@ import {
 import { CachedPriceCell } from '../components/cached-price-cell'
 import { ModelCard } from '../components/model-card'
 import { ModelCardGrid } from '../components/model-card-grid'
+import { usePublicPricingData } from '../hooks/use-pricing-data'
 import type { PricingModel } from '../types'
 
 function pricingModel(overrides: Partial<PricingModel> = {}): PricingModel {
@@ -88,13 +90,66 @@ afterEach(() => {
 })
 
 describe('model cards', () => {
+  it('groups media workflows, keeps filtered rates separate, and opens the clicked operation', async () => {
+    const user = userEvent.setup()
+    const onModelClick = vi.fn()
+    const ids = [
+      ['extend', '视频编辑,视频延长'],
+      ['i2v', '图生视频'],
+      ['r2v', '图生视频'],
+      ['t2v', '文生视频'],
+    ]
+    const models = ids.map(([mode, tags], id) =>
+      pricingModel({
+        id,
+        model_name: `gemini-omni-flash-1.1-${mode}`,
+        tags,
+        supported_endpoint_types: ['MeshKey Videos'],
+      })
+    )
+    const grid = (visible: PricingModel[], search?: string) => (
+      <QueryClientProvider client={queryClient}>
+        <ModelCardGrid
+          models={visible}
+          search={search}
+          onModelClick={onModelClick}
+          canvasVisible
+        />
+      </QueryClientProvider>
+    )
+    const { rerender } = render(grid(models))
+    const card = within(screen.getByRole('article'))
+    expect(card.getByText('4 models')).toBeVisible()
+    expect(card.getByText(/800 credits\/request.*36 credits\/s/)).toBeVisible()
+    expect(card.queryByText(/USD|\$|apipod/i)).not.toBeInTheDocument()
+    await user.click(card.getByRole('button', { name: /Use in canvas/ }))
+    expect(onModelClick).toHaveBeenLastCalledWith(models[3].model_name)
+    await user.click(card.getByRole('button', { name: /Image to Video/ }))
+    expect(onModelClick).toHaveBeenLastCalledWith(
+      models[1].model_name,
+      '图生视频'
+    )
+    await user.click(card.getByRole('button', { name: /Video extension/ }))
+    expect(onModelClick).toHaveBeenLastCalledWith(
+      models[0].model_name,
+      '视频延长'
+    )
+    rerender(grid(models, models[2].model_name))
+    await user.click(card.getByRole('button', { name: /Use in canvas/ }))
+    expect(onModelClick).toHaveBeenLastCalledWith(models[2].model_name)
+    rerender(grid([models[1]]))
+    expect(screen.getByText('1 model')).toBeVisible()
+    expect(screen.getByText('From 60 credits/s')).toBeVisible()
+    expect(screen.queryByText(/800 credits/)).not.toBeInTheDocument()
+  })
+
   it('uses a readable media title and preserves the exact copyable model ID', async () => {
     const user = userEvent.setup()
     const onClick = vi.fn()
     const model = pricingModel({
       model_name: 'veo3-1-fast',
-      supported_endpoint_types: ['APIPod Videos'],
-      description: 'Veo 3.1 Fast。Async route /apipod/v1/videos/generations',
+      supported_endpoint_types: ['MeshKey Videos'],
+      description: 'Veo 3.1 Fast。Async route /meshkey/v1/videos/generations',
       tags: '视频,文生视频,图生视频',
     })
     render(<ModelCard model={model} onClick={onClick} />)
@@ -126,6 +181,83 @@ describe('model cards', () => {
     expect(screen.getByText('Image Cache').parentElement).toHaveTextContent(
       '$0'
     )
+  })
+  it('localizes media usage labels without rewriting the cached prices or example facts', () => {
+    const media = {
+      billing_mode: 'tiered_expr' as const,
+      billing_expr: 'tier("base", u("cost_usd") * 1)',
+      billing_usage_schema: {
+        cost_usd: {
+          type: 'number' as const,
+          unit: 'credit' as const,
+          description: { en: 'MeshKey usage in USD', zh: '实际用量（美元）' },
+        },
+      },
+      billing_usage_examples: [{ label: '1 USD', facts: { cost_usd: 1 } }],
+    }
+    const variant = { ...media, plugin_key: 'meshkey', plugin_name: 'MeshKey' }
+    const data = [
+      pricingModel(media),
+      pricingModel({ billing_plugin_variants: [variant] }),
+    ]
+    queryClient.setQueryData(['status'], { quota_display_type: 'CUSTOM' })
+    queryClient.setQueryData(['pricing'], {
+      data,
+      vendors: [],
+      group_ratio: {},
+    })
+    const { result } = renderHook(usePublicPricingData, {
+      wrapper: ({ children }) => (
+        <QueryClientProvider client={queryClient}>
+          {children}
+        </QueryClientProvider>
+      ),
+    })
+    expect(result.current.models[0].billing_usage_examples?.[0].label).toBe(
+      '1 USD'
+    )
+    act(() => {
+      useSystemConfigStore.getState().setConfig({
+        currency: {
+          ...DEFAULT_CURRENCY_CONFIG,
+          quotaDisplayType: 'CUSTOM',
+          customCurrencySymbol: '积分',
+          customCurrencyExchangeRate: 1000,
+        },
+      })
+    })
+    const [direct, plugin] = result.current.models
+    for (const model of [direct, plugin.billing_plugin_variants?.[0]]) {
+      expect(model?.billing_expr).toBe(media.billing_expr)
+      expect(model?.billing_usage_examples?.[0]).toEqual({
+        label: '1 credit',
+        facts: { cost_usd: 1 },
+      })
+      expect(model?.billing_usage_schema?.cost_usd.description).toBe(
+        'Usage-based billing'
+      )
+    }
+    expect(media.billing_usage_examples[0].label).toBe('1 USD')
+    render(<ModelCard model={direct} onClick={vi.fn()} />)
+    expect(screen.getAllByText(/积分 1,000/).length).toBeGreaterThan(0)
+    expect(screen.queryByText(/USD|美元|\$/)).not.toBeInTheDocument()
+  })
+  it('converts a fixed request price into the configured credits once', () => {
+    useSystemConfigStore.getState().setConfig({
+      currency: {
+        ...DEFAULT_CURRENCY_CONFIG,
+        quotaDisplayType: 'CUSTOM',
+        customCurrencySymbol: '积分',
+        customCurrencyExchangeRate: 1000,
+      },
+    })
+    const model = pricingModel({
+      billing_mode: 'tiered_expr',
+      billing_expr: 'tier("request", fixed(0.01))',
+    })
+    render(<ModelCard model={model} onClick={vi.fn()} />)
+    expect(screen.getByText('积分 10')).toBeVisible()
+    expect(screen.queryByText(/\$/)).not.toBeInTheDocument()
   })
   it('shows fixed prices per request in both token display units', () => {
     const model = pricingModel({
@@ -276,7 +408,7 @@ describe('model cards', () => {
     expect(within(idle).getByText('—t/s')).toBeVisible()
   })
 
-  it('keeps group, endpoint and tag overflow counts with their own metadata', () => {
+  it('keeps tags and prices while omitting internal model metadata', () => {
     const groups = ['default-with-a-long-group-name', 'premium', 'internal']
     const endpoints = ['openai-response', 'openai', 'claude', 'gemini', 'jina']
     const tags = [
@@ -298,29 +430,18 @@ describe('model cards', () => {
       />
     )
 
-    const groupField = screen.getByText('Groups').parentElement
-    const endpointField = screen.getByText('Endpoints').parentElement
-    if (!groupField || !endpointField) {
-      throw new Error('Expected labeled group and endpoint fields')
-    }
-    const tagField = screen.getByRole('group', { name: 'Tags' })
-    expect(within(groupField).getByText(groups[0])).toBeVisible()
-    expect(within(groupField).getByText('+2')).toHaveAttribute(
-      'title',
-      groups.slice(1).join(', ')
-    )
     expect(
-      within(endpointField).getByText('openai-response, openai')
-    ).toHaveAttribute('title', endpoints.join(', '))
-    expect(within(endpointField).getByText('+3')).toBeVisible()
+      screen.queryByText(
+        /Groups|Endpoints|Token-based|default-with-a-long-group-name|openai-response/
+      )
+    ).not.toBeInTheDocument()
+    const tagField = screen.getByRole('group', { name: 'Tags' })
     expect(
       within(tagField).getByText('video-generation, high-resolution')
     ).toHaveAttribute('title', tags.join(', '))
     expect(within(tagField).getByText('+4')).toBeVisible()
     expect(
-      within(screen.getByRole('group', { name: 'Pricing' })).getByText(
-        'Token-based'
-      )
+      within(screen.getByRole('group', { name: 'Pricing' })).getByText('Input')
     ).toBeVisible()
   })
 
@@ -407,7 +528,7 @@ describe('model cards', () => {
     )
     expect(screen.getByText(/\$0.6/)).toHaveTextContent(/\$0.6\s*\/\s*request/)
     expect(screen.queryByText(/1K|1M/)).not.toBeInTheDocument()
-    expect(screen.getAllByText('Per Request')).toHaveLength(1)
+    expect(screen.queryByText('Per Request')).not.toBeInTheDocument()
     expect(screen.queryByText('Per-request')).not.toBeInTheDocument()
   })
 
@@ -680,6 +801,36 @@ describe('model cards', () => {
     expect(screen.getByRole('button', { name: 'Next page' })).toBeDisabled()
     await user.click(screen.getByRole('button', { name: 'Previous page' }))
     expect(screen.getByRole('heading', { name: 'model-1' })).toBeVisible()
+  })
+
+  it('sizes single-column rows and the grid to fit cards with wrapping content', () => {
+    const models = [
+      pricingModel(),
+      pricingModel({
+        id: 2,
+        model_name: 'provider/video-model-with-a-long-name-and-version-suffix',
+        supported_endpoint_types: ['MeshKey Videos'],
+        tags: '视频,文生视频,图生视频,视频编辑,视频延长',
+      }),
+    ]
+    queryClient.setQueryData(
+      ['perf-metrics-summary', 24, models.map((model) => model.model_name)],
+      { success: true, data: { models: [] } }
+    )
+    render(
+      <QueryClientProvider client={queryClient}>
+        <ModelCardGrid models={models} onModelClick={vi.fn()} />
+      </QueryClientProvider>
+    )
+
+    const heading = screen.getByRole('heading', { name: models[1].model_name })
+    expect(heading.closest('.grid')).toHaveClass(
+      'grid-cols-1',
+      'auto-rows-max',
+      'shrink-0',
+      'basis-[max-content]'
+    )
+    expect(heading.closest('[data-slot="card"]')).not.toHaveClass('h-full')
   })
 
   it('switches the card grid to three columns at the xl breakpoint instead of 2xl', () => {

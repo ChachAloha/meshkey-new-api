@@ -16,6 +16,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { ArrowRight01Icon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { applyNodeChanges, type NodeChange } from '@xyflow/react'
@@ -40,9 +42,12 @@ import { Dialog } from '@/components/dialog'
 import { Button } from '@/components/ui/button'
 import { consumeCanvasDraft } from '@/features/studio/canvas-draft'
 import type { Work } from '@/features/studio/media'
+import { formatGenerationQuota } from '@/features/subscriptions/credit-amount'
+import { subscriptionCreditsQuery } from '@/features/subscriptions/credits'
 import type { TaskLog } from '@/features/usage-logs/types'
-import { formatQuotaWithCurrency } from '@/lib/currency'
+import { getUserGroups } from '@/lib/api'
 import { formatTimestamp } from '@/lib/format'
+import { requireServerSuccess } from '@/lib/server-error-message'
 import { useAuthStore } from '@/stores/auth-store'
 
 import {
@@ -58,7 +63,9 @@ import {
 } from './api'
 import { Board, Starters } from './board'
 import { canvasModels, type CanvasKind, type CanvasModel } from './catalog'
+import { DraftDialog } from './draft-dialog'
 import { Editor, type Draft } from './editor'
+import { ModelDetails } from './model-details'
 import { buildCanvasPayload } from './payload'
 import {
   imageData,
@@ -73,12 +80,6 @@ import {
 
 import './canvas.css'
 
-const money = (quota: number) =>
-  formatQuotaWithCurrency(quota, {
-    digitsLarge: 4,
-    digitsSmall: 6,
-    abbreviate: false,
-  })
 const empty: Draft = { kind: 'image', prompt: '' }
 type Pending = {
   quote: Quote
@@ -115,7 +116,7 @@ function ChargeDialog({
     )
     return () => window.clearTimeout(timer)
   }, [quote])
-  const insufficient = quote.balance < quote.quota
+  const insufficient = !quote.unlimited && quote.balance < quote.quota
   return (
     <ConfirmDialog
       open
@@ -139,15 +140,21 @@ function ChargeDialog({
             <span>
               {quote.fallback ? t('Reference hold') : t('Estimated hold')}
             </span>
-            <strong className='text-primary'>{money(quote.quota)}</strong>
+            <strong className='text-primary'>
+              {formatGenerationQuota(quote.quota)}
+            </strong>
           </div>
           <div>
-            <span>{t('Balance')}</span>
-            <strong>{money(quote.balance)}</strong>
+            <span>{t('Available subscription credits')}</span>
+            <strong>
+              {quote.unlimited
+                ? t('Unlimited')
+                : formatGenerationQuota(quote.balance)}
+            </strong>
           </div>
           <p>
             {t(
-              'Credits are reserved on submission. Final cost depends on actual usage and may be higher or lower. Failed tasks are refunded.'
+              'Credits are reserved from one subscription. Final charges depend on usage. Failed tasks are refunded.'
             )}
           </p>
           <p>
@@ -156,9 +163,10 @@ function ChargeDialog({
             )}
           </p>
           {insufficient && (
-            <Link to='/wallet'>
-              {t('Insufficient balance')} · {t('Wallet')}
-            </Link>
+            <p>
+              {t('No single plan has enough credits for this task.')}{' '}
+              <Link to='/wallet'>{t('View credits')}</Link>
+            </p>
           )}
           {expired && !busy && (
             <p role='status'>
@@ -187,6 +195,28 @@ function ChargeDialog({
   )
 }
 
+function SubscriptionQuota({ owner }: { owner: number }) {
+  const { t } = useTranslation()
+  const quota = useQuery(subscriptionCreditsQuery(owner))
+  const plan = quota.isSuccess ? quota.data : undefined
+  let amount = quota.isPending ? '…' : '—'
+  if (plan?.unlimited) amount = t('Unlimited')
+  else if (plan?.remaining === null) amount = t('View credits')
+  else if (plan) amount = formatGenerationQuota(plan.remaining)
+  return (
+    <Link className='mc-funds' to='/wallet' title={t('View credits')}>
+      <Coins />
+      <span>
+        {plan?.remaining === null
+          ? t('No active subscription')
+          : t('Most credits left in one plan')}
+      </span>
+      <b>{amount}</b>
+      <HugeiconsIcon icon={ArrowRight01Icon} aria-hidden='true' />
+    </Link>
+  )
+}
+
 function Recent({
   owner,
   restore,
@@ -210,7 +240,7 @@ function Recent({
       trigger={
         <Button
           variant='ghost'
-          className='mc-history'
+          className='mc-top-action'
           title={t('Recent creations')}
           aria-label={t('Recent creations')}
         >
@@ -279,6 +309,17 @@ function Workspace({ owner }: { owner: number }) {
     retry: 1,
   })
   const group = account.data?.group
+  const groups = useQuery({
+    queryKey: ['canvas', owner, 'groups', group],
+    queryFn: async () => requireServerSuccess(await getUserGroups()),
+    enabled: !!group,
+    staleTime: 60000,
+    retry: false,
+    meta: { errorToast: false },
+  })
+  const rawRatio = group && groups.data?.data?.[group]?.ratio
+  const ratio = Number(String(rawRatio ?? '').trim() || Number.NaN)
+  const groupRatio = Number.isFinite(ratio) && ratio >= 0 ? ratio : undefined
   const allowed = useQuery({
     queryKey: ['canvas', owner, 'models', group],
     queryFn: () => readModels(group ?? ''),
@@ -290,6 +331,9 @@ function Workspace({ owner }: { owner: number }) {
   const [nodes, setNodes] = useState<CardNode[]>(() => loadBoard(owner))
   const [focus, setFocus] = useState<{ id: string }>()
   const [showIdeas, setShowIdeas] = useState(false)
+  const [showDetails, setShowDetails] = useState(false)
+  const detailsButton = useRef<HTMLButtonElement>(null)
+  const promptInput = useRef<HTMLTextAreaElement>(null)
   const [clear, setClear] = useState(false)
   const [pending, setPending] = useState<Pending>()
   const [busy, setBusy] = useState(false)
@@ -299,6 +343,18 @@ function Workspace({ owner }: { owner: number }) {
   const checkTasks =
     error instanceof CanvasError &&
     ['submit_unknown', 'in_progress', 'submit_failed'].includes(error.message)
+  const needsPlan =
+    error instanceof CanvasError &&
+    ['subscription_required', 'subscription_insufficient'].includes(
+      error.message
+    )
+  useEffect(() => {
+    if (needsPlan) {
+      void client.invalidateQueries({
+        queryKey: ['canvas', owner, 'account', 'subscription'],
+      })
+    }
+  }, [client, needsPlan, owner])
   const lock = useRef(false)
   const models = useMemo(
     () => canvasModels(allowed.data ?? [], draft.kind),
@@ -316,6 +372,7 @@ function Workspace({ owner }: { owner: number }) {
   useEffect(() => {
     const saved = consumeCanvasDraft()
     if (saved) {
+      setShowDetails(!!saved.model && !!saved.details)
       setDraft({
         kind: saved.kind ?? 'image',
         model: saved.model,
@@ -330,6 +387,7 @@ function Workspace({ owner }: { owner: number }) {
 
   function add(item: Omit<CardInfo, 'position'>) {
     setShowIdeas(false)
+    setShowDetails(false)
     setNodes((prev) => {
       if (prev.some((n) => n.id === item.id)) return prev
       const parent = prev.find((n) => n.id === item.parent)
@@ -358,7 +416,10 @@ function Workspace({ owner }: { owner: number }) {
     }
   }
   function change(kind: CanvasKind, picked?: CanvasModel) {
-    if (!picked && kind === draft.kind && model) return
+    if (kind === draft.kind && model && (!picked || picked.id === model.id)) {
+      return
+    }
+    if (!model) setShowDetails(false)
     const chosen = picked ?? canvasModels(allowed.data ?? [], kind)[0]
     const image = chosen?.image === 'none' ? undefined : draft.image
     const video = chosen?.video === 'none' ? undefined : draft.video
@@ -375,6 +436,7 @@ function Workspace({ owner }: { owner: number }) {
   function choose(work: Work) {
     setError('')
     setShowIdeas(false)
+    setShowDetails(false)
     setDraft(
       work.kind === 'upscale'
         ? {
@@ -564,36 +626,66 @@ function Workspace({ owner }: { owner: number }) {
               size='icon-sm'
               title={t('Start with an idea')}
               aria-label={t('Start with an idea')}
-              onClick={() => setShowIdeas(!showIdeas)}
+              onClick={() => {
+                setShowDetails(false)
+                setShowIdeas(!showIdeas)
+              }}
             >
               <Sparkles />
             </Button>
           </>
         )}
         <div className='mc-top-tools'>
+          <DraftDialog
+            owner={owner}
+            draft={draft}
+            model={model}
+            busy={busy || !!pending}
+            onRestore={(saved) => {
+              setError('')
+              setShowDetails(false)
+              setDraft(saved)
+            }}
+          />
           <Recent owner={owner} restore={restore} />
-          <Link className='mc-funds' to='/wallet' title={t('Wallet')}>
-            <Coins />
-            <span>{t('Balance')}</span>
-            <b>{account.data ? money(account.data.balance) : '…'}</b>
-            <Plus />
-          </Link>
+          <SubscriptionQuota owner={owner} />
         </div>
       </div>
       <div className='mc-stage'>
-        {nodes.length > 0 && !showIdeas ? (
-          <Board
-            nodes={nodes}
-            focus={focus}
-            owner={owner}
-            useSource={useSource}
-            remove={remove}
-            remix={remix}
-            onNodesChange={(changes: NodeChange[]) =>
-              setNodes((prev) => applyNodeChanges(changes, prev) as CardNode[])
-            }
+        {model && showDetails && (
+          <ModelDetails
+            model={model}
+            models={models}
+            groupRatio={groupRatio}
+            onPick={(picked) => change(draft.kind, picked)}
+            onPrompt={(prompt) => {
+              update({ prompt })
+              promptInput.current?.focus({ preventScroll: true })
+            }}
+            onClose={() => {
+              setShowDetails(false)
+              detailsButton.current?.focus({ preventScroll: true })
+            }}
           />
-        ) : (
+        )}
+        {nodes.length > 0 && !showIdeas && (
+          <div className='absolute inset-0' inert={!!model && showDetails}>
+            <Board
+              nodes={nodes}
+              focus={focus}
+              owner={owner}
+              useSource={useSource}
+              remove={remove}
+              remix={remix}
+              onNodesChange={(changes: NodeChange[]) =>
+                setNodes(
+                  (prev) => applyNodeChanges(changes, prev) as CardNode[]
+                )
+              }
+            />
+          </div>
+        )}
+        {(!model || !showDetails) && (!nodes.length || showIdeas) && (
           <Starters choose={choose} />
         )}
       </div>
@@ -629,6 +721,7 @@ function Workspace({ owner }: { owner: number }) {
                 {t('Task logs')}
               </Link>
             )}
+            {needsPlan && <Link to='/wallet'>{t('View credits')}</Link>}
             {!unavailable && !error && (
               <Button size='sm' variant='ghost' onClick={() => change('image')}>
                 {t('Reset')}
@@ -650,6 +743,11 @@ function Workspace({ owner }: { owner: number }) {
           draft={draft}
           model={model}
           models={models}
+          groupRatio={groupRatio}
+          detailsButton={detailsButton}
+          promptInput={promptInput}
+          showDetails={showDetails}
+          toggleDetails={() => setShowDetails((current) => !current)}
           loading={loading}
           busy={busy}
           update={update}
@@ -658,6 +756,7 @@ function Workspace({ owner }: { owner: number }) {
           attach={attach}
           reset={() => {
             setDraft({ ...empty, kind: draft.kind })
+            setShowDetails(false)
             setError('')
           }}
           generate={price}

@@ -22,6 +22,7 @@ import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { PublicLayout } from '@/components/layout'
+import { Footer } from '@/components/layout/components/footer'
 import { PageTransition } from '@/components/page-transition'
 import { Button } from '@/components/ui/button'
 import { mediaInfo } from '@/features/canvas/media'
@@ -41,9 +42,10 @@ import {
 import { FILTER_ALL, VIEW_MODES } from './constants'
 import { useFilters } from './hooks/use-filters'
 import { usePublicPricingData } from './hooks/use-pricing-data'
+import { coverDraft } from './lib/cover-draft'
 
 export function Pricing() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const canvasVisible = useIsSidebarModuleVisible('/playground')
   const [selectedModelName, setSelectedModelName] = useState<string | null>(
@@ -89,20 +91,25 @@ export function Pricing() {
   const mediaOnly =
     models.length > 0 && models.every((m) => mediaInfo(m.model_name))
   const handleModelClick = useCallback(
-    (modelName: string, operation?: string) => {
+    (modelName: string, operation?: string, action?: 'trial') => {
       const media = mediaInfo(modelName)
       if (!media || !canvasVisible) {
         setSelectedModelName(modelName)
         return
       }
-      saveCanvasDraft({
-        model: modelName,
-        kind: (operation ?? tagFilter) === '超分辨率' ? 'upscale' : media.kind,
-        details: true,
-      })
+      const kind =
+        (operation ?? tagFilter) === '超分辨率' ? 'upscale' : media.kind
+      saveCanvasDraft(
+        coverDraft(
+          modelName,
+          kind,
+          i18n.resolvedLanguage || i18n.language,
+          action
+        )
+      )
       void navigate({ to: '/playground' })
     },
-    [canvasVisible, navigate, tagFilter]
+    [canvasVisible, navigate, tagFilter, i18n]
   )
 
   const selectedModel = useMemo(
@@ -309,6 +316,7 @@ export function Pricing() {
           )}
         </div>
       </PageTransition>
+      <Footer className='mk-footer' />
     </PublicLayout>
   )
 }

@@ -1,0 +1,566 @@
+{
+  "/mk/v1/alpine.webp": {
+    "zh": "傍晚的阿尔卑斯山道上，橙色复古跑车驶入弯道。低角度后侧视角，红色尾灯拉出光轨，雪峰映着粉色霞光。",
+    "en": "An orange vintage sports car rounds an alpine bend at dusk. Low rear angle, red taillight trails and snowy peaks catching the last pink light.",
+    "motion": {
+      "zh": "贴着路面跟拍，弯道尽头露出群山。",
+      "en": "Track the car at road level as the bend opens onto the peaks."
+    }
+  },
+  "/mk/v1/bloom.webp": {
+    "zh": "一只金色蝴蝶停在深红牡丹边缘。侧逆光透过翅脉，花瓣上的露珠闪亮。纯黑背景，浅景深微距。",
+    "en": "A gold butterfly rests on a crimson peony. Backlight reveals the veins in its wings and tiny beads of dew. Macro photograph against velvet black.",
+    "motion": {
+      "zh": "焦点从露珠移向缓缓张开的蝶翼。",
+      "en": "Rack focus from a dewdrop to the slowly opening wings."
+    }
+  },
+  "/mk/v1/coast.webp": {
+    "zh": "黄衣旅人站在海边铁路道口，红色列车从花坡间驶来。远处碧海映着高耸的积云，手绘动画质感。",
+    "en": "A traveler in yellow waits at a coastal crossing as a red train approaches through flowering slopes. Painted animation, towering clouds over a sparkling blue sea.",
+    "motion": {
+      "zh": "镜头随列车平移，近处的百合花迎风轻摆。",
+      "en": "Pan with the train as lilies sway in the foreground."
+    }
+  },
+  "/mk/v1/drive.webp": {
+    "zh": "雨夜高架桥下，银色跑车冲过积水。低机位后侧构图，猩红尾灯与青蓝霓虹映在湿润路面。",
+    "en": "A silver coupe cuts through puddles under a rainy overpass at night. Low rear view with crimson taillights and blue neon reflected on wet asphalt.",
+    "motion": {
+      "zh": "跟车加速，让水雾短暂掠过镜头。",
+      "en": "Match its acceleration as spray briefly sweeps across the lens."
+    }
+  },
+  "/mk/v1/dunes.webp": {
+    "zh": "一位骑手穿过赤色沙丘，巨大的环状行星悬在地平线上。暖光勾勒马蹄扬起的尘沙和远处高耸的石柱。",
+    "en": "A lone rider crosses rust-red dunes under a giant ringed planet. Warm light catches the dust behind the horse and the distant stone monoliths.",
+    "motion": {
+      "zh": "从马蹄特写缓慢拉远，逐渐展现整片荒漠。",
+      "en": "Pull back from the hooves to reveal the expanse of desert."
+    }
+  },
+  "/mk/v1/fox.webp": {
+    "zh": "雪地里一只白狐直视镜头，冰蓝色眼睛清晰透亮，细密的白色绒毛透出暖色轮廓光。近距离对称构图，背景柔焦。",
+    "en": "A white fox looks straight into the lens in fresh snow. Ice-blue eyes, fine whiskers and a warm rim of light on the fur. Symmetrical close-up, soft background.",
+    "motion": {
+      "zh": "保持眼睛合焦，耳尖微动，雪花缓慢飘落。",
+      "en": "Hold focus on the eyes as one ear twitches and snow drifts past."
+    }
+  },
+  "/mk/v1/glass.webp": {
+    "zh": "粉色竖纹玻璃香水瓶立在浅水中，左侧盛开带露珠的粉牡丹。柔和的桃色反光映出金色瓶颈和水面涟漪。",
+    "en": "A fluted pink perfume bottle in shallow water, with a dew-covered peony on the left. Peach light catches the gold collar and the ripples around its base.",
+    "motion": {
+      "zh": "镜头沿水面缓缓推进，一片花瓣漂过瓶身倒影。",
+      "en": "Dolly forward at water level as a petal drifts across the reflection."
+    }
+  },
+  "/mk/v1/peaks.webp": {
+    "zh": "一名披红斗篷的旅人立于悬崖，面向悬浮山峰和飞瀑。金光穿透青色山雾，群鸟掠过峡谷。奇幻宽银幕构图。",
+    "en": "A traveler in a red cloak stands on a cliff facing floating peaks and waterfalls. Gold light cuts through teal mist and birds cross the valley. Wide fantasy landscape.",
+    "motion": {
+      "zh": "绕到旅人背后，风吹动斗篷，云雾缓缓散开。",
+      "en": "Arc behind the traveler as the cloak lifts and the mist parts."
+    }
+  },
+  "/mk/v1/portrait.webp": {
+    "zh": "一位黑发女子枕着手臂，躺在橙色虞美人和白色雏菊之间。近景肖像，树影落在雀斑上，细腻的胶片颗粒。",
+    "en": "A dark-haired woman rests her head on her arm among orange poppies and white daisies. Intimate portrait with dappled light on her freckles and fine film grain.",
+    "motion": {
+      "zh": "花茎随风摇动，她眨眼望向镜头。",
+      "en": "Let the stems sway as she blinks and looks into the lens."
+    }
+  },
+  "/mk/v1/solar.webp": {
+    "zh": "右侧一位宇航员侧身仰望山脊后升起的橙色巨日。透明面罩上折射出金色弧光，白色宇航服半隐在阴影中。宽银幕胶片质感。",
+    "en": "An astronaut in profile on the right gazes at a vast orange sun rising above a ridge. A gold arc catches the visor, the white suit half in shadow. Widescreen film grain.",
+    "motion": {
+      "zh": "缓慢推近面罩，弧光随抬头动作滑过玻璃。",
+      "en": "Push in on the visor as the astronaut tilts up and the reflection slides across the glass."
+    }
+  },
+  "/mk/v1/wave.webp": {
+    "zh": "冲浪者从碧绿色的管状巨浪中穿出，清晨的阳光透过浪壁，白色浪花在半空散开。贴近水面的广角视角。",
+    "en": "A surfer emerges from a translucent turquoise barrel. Morning light shines through the wave and white spray hangs in the air. Wide angle at water level.",
+    "motion": {
+      "zh": "跟随冲浪者前行，浪尖在身后慢慢卷下。",
+      "en": "Track the surfer as the crest folds over behind them."
+    }
+  },
+  "/mk/v2/airship.webp": {
+    "zh": "手绘水彩动画，一艘红色小飞艇掠过海滨山城，驾驶舱的女孩迎风微笑，积云洁白高耸。",
+    "en": "Hand-painted animation of a little red airship above a coastal hill town. A smiling girl leans into the breeze beneath towering white clouds.",
+    "motion": {
+      "zh": "跟随飞艇穿出云层，向下俯瞰湛蓝海湾。",
+      "en": "Follow it out of the clouds and tilt down to the blue bay."
+    }
+  },
+  "/mk/v2/amalfi.webp": {
+    "zh": "明黄复古轿跑转过海岸公路，近景柠檬枝框住彩色山城、石拱桥与蓝色海湾。明亮夏日胶片。",
+    "en": "A yellow vintage coupe rounds a coastal bend. Lemon branches frame pastel hill houses, a stone viaduct and a blue bay in bright summer film colors.",
+    "motion": {
+      "zh": "沿公路倒退跟拍，柠檬枝掠过画面上缘。",
+      "en": "Retreat ahead of the car as lemon leaves sweep past the upper edge."
+    }
+  },
+  "/mk/v2/amethyst.webp": {
+    "zh": "一枚紫水晶晶洞在黑暗中裂开，透明晶簇棱面闪着冷白光，细碎金粉悬浮其间。微距摄影。",
+    "en": "An amethyst geode splits against black. Cold white glints scatter across violet crystal facets and floating gold dust. Macro photography.",
+    "motion": {
+      "zh": "慢镜头捕捉碎晶旋转飞向右侧。",
+      "en": "Follow the spinning fragments to the right in slow motion."
+    }
+  },
+  "/mk/v2/android.webp": {
+    "zh": "雨林中，白色仿生人侧脸朝左，墨绿面罩映出湿润枝叶，耳侧露出精密的铜色齿轮。微距特写，柔和散射光。",
+    "en": "Side profile of an ivory android facing left in a rainforest. Wet leaves reflect in a green visor above exposed copper gears at the ear. Soft diffused macro shot.",
+    "motion": {
+      "zh": "从叶尖水滴转焦至面罩，仿生人轻轻抬头。",
+      "en": "Rack focus from a falling droplet to the visor as the android lifts its head."
+    }
+  },
+  "/mk/v2/archer.webp": {
+    "zh": "宣纸水墨画，黑甲骑手骑白马回身拉弓，身后红绸横穿画面。远山淡墨，马蹄下墨点飞溅。",
+    "en": "Ink painting on rice paper. An armored archer draws a bow on a white horse, red sash streaming over pale mountains and splashes of ink.",
+    "motion": {
+      "zh": "横向跟拍，马鬃扬起，弓弦松开，箭划出一道墨痕。",
+      "en": "Track sideways as the mane lifts and the released arrow draws a stroke of ink."
+    }
+  },
+  "/mk/v2/aurora.webp": {
+    "zh": "青紫极光横跨雪山峡湾，右侧红木小屋的暖黄窗光映入深蓝水面。冬夜广角风光摄影。",
+    "en": "Teal and violet aurora over a snowy fjord. Amber windows of a red cabin on the right reflect in deep blue water. Wide winter nightscape.",
+    "motion": {
+      "zh": "固定机位延时，极光如帷幕舒展，倒影随水波荡开。",
+      "en": "Time-lapse from a fixed camera as curtains of light unfold and reflections ripple."
+    }
+  },
+  "/mk/v2/balloon.webp": {
+    "zh": "橙绿条纹热气球悬在晨雾中的石柱山谷上，岩壁上密布洞屋，朝阳从左侧地平线升起。",
+    "en": "An orange and teal striped balloon floats over misty rock spires and cave dwellings at sunrise. Warm light enters from the left.",
+    "motion": {
+      "zh": "镜头与吊篮一同上升，云海慢慢铺满脚下。",
+      "en": "Rise beside the basket until a sea of clouds fills the valley below."
+    }
+  },
+  "/mk/v2/cheetah.webp": {
+    "zh": "金色草原上猎豹全速奔跑，目光锐利，背光照亮每一粒扬起的尘沙。低机位长焦，背景动感模糊。",
+    "en": "A cheetah sprints through golden grass with sharp eyes and backlit dust. Low telephoto shot with a streaking background.",
+    "motion": {
+      "zh": "与猎豹同步平移，慢动作展现脊背舒展和爪子落地。",
+      "en": "Pan at its speed, slowing the stride to reveal the arch of its back and the landing."
+    }
+  },
+  "/mk/v2/citadel.webp": {
+    "zh": "云海上悬浮着尖塔之城，瀑布垂入晚霞。雕花金色鳐鱼形飞船牵着绳索，环绕城堡滑翔。",
+    "en": "A city of spires floats above sunset clouds, waterfalls spilling below. Ornate golden ray-shaped airships tow it on long cables.",
+    "motion": {
+      "zh": "镜头从飞船翼下穿过，拉远展现整座浮城。",
+      "en": "Pass under one wing and pull back to reveal the floating city."
+    }
+  },
+  "/mk/v2/clockwork.webp": {
+    "zh": "机械鹰头部侧面微距，黑金雕花金属羽片层层叠合，黄铜齿轮围绕明亮琥珀色眼睛。黑色背景，窄束侧光。",
+    "en": "Macro profile of a mechanical eagle. Engraved black and gold feathers overlap brass gears around a luminous amber eye. Narrow side light against black."
+  },
+  "/mk/v2/cranes.webp": {
+    "zh": "两只丹顶鹤展开黑白双翅掠过朱红圆日。宣纸纹理，金箔祥云与层叠的水墨松山，留白疏朗。",
+    "en": "Two red-crowned cranes spread black and white wings across a vermilion sun. Rice paper, gold-leaf clouds and ink-wash mountains with airy negative space."
+  },
+  "/mk/v2/crescent.webp": {
+    "zh": "巨大的金色弯月轻触湖面，戴斗笠的渔人独坐右下方的小船，船尾灯笼与月光照亮涟漪。远山笼罩蓝雾。",
+    "en": "A giant golden crescent rests on a lake. A lone angler in a small boat at lower right sits by a lantern. Moonlit ripples lead to distant hills in blue mist."
+  },
+  "/mk/v2/crown.webp": {
+    "zh": "低角度时尚肖像，深肤色女子抬起下颌，放射状金冠、几何耳坠和黑金铠甲映出锐利高光，背景深钴蓝。",
+    "en": "Low-angle fashion portrait of a dark-skinned woman lifting her chin. A fan-shaped gold crown, geometric earrings and black armor catch sharp highlights against cobalt blue."
+  },
+  "/mk/v2/crystal.webp": {
+    "zh": "红衣探险者站在粉水晶洞穴底部，巨大的半透明晶柱斜向洞顶。阳光穿过裂隙，折射在浅水和冰面上。",
+    "en": "An explorer in red stands below colossal rose quartz pillars in a cavern. Sunbeams through the ceiling refract across ice and shallow pools. Wide sense of scale."
+  },
+  "/mk/v2/cycle.webp": {
+    "zh": "蓝衣公路车手压低身体驶过雪山发卡弯，白色头盔与湿润柏油路映出冷光。低机位，护栏拉成线条。",
+    "en": "A road cyclist in blue leans through a snowy mountain hairpin. Cold light on a white helmet and wet asphalt. Low angle with streaking guardrails.",
+    "motion": {
+      "zh": "镜头在前方倒退跟拍，随自行车倾斜进入弯道。",
+      "en": "Track backward ahead of the rider and bank into the turn."
+    }
+  },
+  "/mk/v2/dancer.webp": {
+    "zh": "黑色舞台中央，芭蕾舞者踮足伸展双臂，长长的红色薄纱在身后铺开。侧光勾出绸缎褶皱，全身构图。",
+    "en": "A ballerina balances on pointe against a black stage, arms extended. Side light traces long folds of scarlet chiffon. Full body in frame.",
+    "motion": {
+      "zh": "随舞者旋转半周，红纱在她停下后缓缓落下。",
+      "en": "Arc halfway around the dancer, letting the silk settle after she stops."
+    }
+  },
+  "/mk/v2/dragon.webp": {
+    "zh": "雪峰上的中式殿宇亮起暖灯，银白巨龙盘旋在上空，紫色雷光照亮云海和龙鳞。东方奇幻远景。",
+    "en": "A silver dragon curls above a lantern-lit mountain temple in the snow. Violet lightning illuminates the scales and clouds. Wide fantasy vista.",
+    "motion": {
+      "zh": "沿石阶向上推进，仰拍巨龙从屋脊后探出。",
+      "en": "Climb the stone steps and tilt up as the dragon emerges behind the roof."
+    }
+  },
+  "/mk/v2/eagle.webp": {
+    "zh": "白头海雕展开双翼掠过红岩峡谷，落日为羽毛镶上金边，蜿蜒河流如光带穿过谷底。",
+    "en": "A bald eagle glides over a red canyon, wings edged in sunset gold. A river threads a ribbon of light along the valley floor.",
+    "motion": {
+      "zh": "镜头与鹰并飞，随它转向逐渐俯瞰河谷。",
+      "en": "Fly alongside and bank with the eagle to reveal the river below."
+    }
+  },
+  "/mk/v2/frost.webp": {
+    "zh": "雪中的女子抬头仰望，毛绒兜帽和睫毛结着细霜，远处篝火化为橙色光斑。脸部侧面特写。",
+    "en": "Close profile of a woman looking up in snowfall. Frost rims her lashes and fur-lined hood, with a distant campfire in amber bokeh.",
+    "motion": {
+      "zh": "缓慢推近眼睛，呼气凝成白雾，火光在瞳孔中闪动。",
+      "en": "Ease toward her eyes as breath turns to mist and firelight flickers in her pupils."
+    }
+  },
+  "/mk/v2/gardener.webp": {
+    "zh": "长满青苔的白色小机器人在林间蹲下，双手捧一朵雏菊，圆眼发出暖光。湿润蘑菇与叶片环绕，微缩电影布景。",
+    "en": "A tiny moss-covered white robot crouches in a forest, holding a daisy in both hands. Round glowing eyes, dewy mushrooms and sunlit leaves. Miniature film set."
+  },
+  "/mk/v2/gilded.webp": {
+    "zh": "纯黑背景前，金色绸缎起伏成流动的波浪，右边缘化为细密的发光金粉。侧光突出柔软褶皱。",
+    "en": "Golden satin forms a rolling wave against pure black. Its right edge dissolves into luminous gold dust. Side lighting brings out the folds.",
+    "motion": {
+      "zh": "慢镜头沿褶皱滑动，追随金粉飘散。",
+      "en": "Slide along the folds in slow motion and follow the dispersing particles."
+    }
+  },
+  "/mk/v2/hummingbird.webp": {
+    "zh": "蓝绿色蜂鸟悬停在挂满露珠的洋红木槿花前，羽毛泛着金属光泽，背景是柔焦的深绿树叶。",
+    "en": "An iridescent turquoise hummingbird hovers at a dew-covered magenta hibiscus against soft green foliage. Detailed macro view.",
+    "motion": {
+      "zh": "高速慢动作展现双翼拍动，花蕊上的水滴被轻轻振落。",
+      "en": "Slow the wingbeats until a droplet shakes loose from the stamens."
+    }
+  },
+  "/mk/v2/jellyfish.webp": {
+    "zh": "半透明水母悬在深蓝海水里，伞盖透出淡粉和冰蓝光芒，丝带般的触须向右延伸，细小气泡环绕。微距逆光。",
+    "en": "A translucent jellyfish floats in deep blue water. Its bell glows pale pink and icy blue, ribbon-like tentacles trailing right through tiny bubbles. Backlit macro."
+  },
+  "/mk/v2/jet.webp": {
+    "zh": "黑色三角翼喷气机正面飞过蓝色群岛，机翼后两道白色尾迹通向天际，云影掠过浅滩。",
+    "en": "A dark delta-wing jet seen head-on above turquoise islands. Two straight white contrails reach the horizon as cloud shadows cross the reefs.",
+    "motion": {
+      "zh": "镜头同步倒退，飞机轻轻侧倾露出海面反光。",
+      "en": "Track backward in formation as the jet banks gently over sunlit water."
+    }
+  },
+  "/mk/v2/kayak.webp": {
+    "zh": "俯瞰一艘黄色皮划艇穿行于冰山之间，橙色桨叶划开透明的蓝绿色海水，右侧巨大的冰拱投下阴影。",
+    "en": "Overhead view of a yellow kayak between icebergs. Orange paddles cut through clear turquoise water beneath the shadow of a glacial arch.",
+    "motion": {
+      "zh": "航拍紧跟小艇，尾波形成扇面，镜头渐渐升高。",
+      "en": "Follow from above and climb as the wake fans outward."
+    }
+  },
+  "/mk/v2/koi.webp": {
+    "zh": "从池底仰望两条橙白长尾金鱼，薄纱般的尾鳍透着阳光，翠绿荷叶之间洒下清晰光束。",
+    "en": "Underwater view looking up at two orange and white goldfish with flowing translucent tails. Shafts of sunlight filter between green lotus leaves."
+  },
+  "/mk/v2/lanterns.webp": {
+    "zh": "深蓝夜幕下，中式古城层层飞檐亮起琥珀色灯光。数百盏橙色孔明灯从屋顶间升起，远处山头矗立楼阁。",
+    "en": "Hundreds of amber sky lanterns ascend above the layered tiled roofs of an old Chinese city. A hilltop pavilion glows against deep blue twilight.",
+    "motion": {
+      "zh": "跟随近处一盏灯升过屋檐，向远处众灯拉焦。",
+      "en": "Rise beside a single lantern and shift focus to the distant lights."
+    }
+  },
+  "/mk/v2/lava.webp": {
+    "zh": "冰雪覆盖的群峰之间火山喷发，橙红熔岩沿黑色岩脊分流，暗紫色厚云被火光照亮。",
+    "en": "A volcano erupts among snowy peaks. Orange rivers of lava fork across black ridges beneath billowing purple clouds lit from below.",
+    "motion": {
+      "zh": "沿熔岩河低空向前飞行，远处火山口喷出耀眼火星。",
+      "en": "Fly low above a lava channel as the crater showers sparks in the distance."
+    }
+  },
+  "/mk/v2/leap.webp": {
+    "zh": "橙衣越野跑者从长满青苔的岩石间腾空跃起，背景双瀑垂落，水雾中细小石子悬在半空。侧面全身构图。",
+    "en": "A trail runner in orange leaps between mossy ledges in front of twin waterfalls. Pebbles hang in the spray. Full-body side view.",
+    "motion": {
+      "zh": "侧向追拍起跳、腾空和落地，水雾向身后散开。",
+      "en": "Track the takeoff, airborne stride and landing as mist trails behind."
+    }
+  },
+  "/mk/v2/leopard.webp": {
+    "zh": "雪豹在风雪中直视镜头，淡青色瞳孔位于对称构图中央，细雪附在斑点皮毛与胡须上。冷白自然光，长焦特写。",
+    "en": "A snow leopard stares into the lens with pale jade eyes. Powder clings to spotted fur and whiskers. Symmetrical telephoto close-up in soft winter light."
+  },
+  "/mk/v2/lighthouse.webp": {
+    "zh": "满月下，左侧卷起深蓝巨浪，右侧悬崖顶的白色灯塔射出金色光束。海面银光破碎，浪尖透出青蓝光。",
+    "en": "Under a full moon a huge blue wave towers over the left side of the frame. A white lighthouse on the right casts a gold beam across silver foam.",
+    "motion": {
+      "zh": "固定远景，海浪拍上礁石，灯光扫过飞溅的浪花。",
+      "en": "Hold the wide shot as the wave breaks and the beacon sweeps through spray."
+    }
+  },
+  "/mk/v2/mangrove.webp": {
+    "zh": "身披红色格纹布的船夫划着独木舟驶入红树林，树根之间紫色微光沿水面延伸，林间漂浮点点萤火。",
+    "en": "A paddler in a red checked wrap guides a canoe into a mangrove tunnel. Violet reflections wind through the roots amid golden fireflies.",
+    "motion": {
+      "zh": "从船尾向前跟拍，每次落桨都荡开一圈荧光。",
+      "en": "Follow from the stern as each paddle stroke sends out luminous rings."
+    }
+  },
+  "/mk/v2/manta.webp": {
+    "zh": "黄昏的城市天际线上空，一只透明巨型蝠鲼舒展双翼，体内闪烁着蓝金色星点，下方是灯火初上的摩天楼。",
+    "en": "A giant translucent manta ray sails above a twilight skyline. Blue and gold constellations glow inside its wings as skyscrapers light up below.",
+    "motion": {
+      "zh": "镜头沿楼顶平移，蝠鲼轻振双翼，长尾拂过塔尖。",
+      "en": "Glide along the rooftops as its wings ripple and its tail passes a spire."
+    }
+  },
+  "/mk/v2/maple.webp": {
+    "zh": "红枫林里一座黑色极简玻璃屋临水而建，室内暖灯映在平静池面，清晨阳光斜穿树间薄雾。前景枫叶自然取景。",
+    "en": "A minimalist black glass house stands beside a pond in a red maple forest. Warm windows reflect in still water. Framing leaves and diagonal morning rays in the mist."
+  },
+  "/mk/v2/mirror.webp": {
+    "zh": "一颗抛光银色镜面球立于浅水盐湖上，倒映粉橙晚霞与远山。雪白盐晶勾勒多边形纹路，低机位超现实摄影。",
+    "en": "A polished silver sphere on a shallow salt flat reflects peach clouds and distant mountains. White salt crystals trace polygons in the water. Low surreal landscape."
+  },
+  "/mk/v2/moon.webp": {
+    "zh": "一头巨大的座头鲸在满月下穿过云海，胸鳍舒展，腹部流淌着星蓝色微光。仰视广角，远山沉入深蓝夜雾。",
+    "en": "A vast humpback whale glides through clouds under a full moon. Starlight glows blue along its belly and outstretched fins. Low wide angle above misty mountains.",
+    "motion": {
+      "zh": "从鲸鳍下方平稳跟拍，发光的星尘逐渐散入云层。",
+      "en": "Glide beneath the near fin as a trail of luminous dust fades into the clouds."
+    }
+  },
+  "/mk/v2/museum.webp": {
+    "zh": "海边白色博物馆的屋顶像贝壳般层叠舒展，巨型弧形玻璃窗映着金色夕阳。访客沿栈道走来，浪花拍打暗礁。建筑广角摄影。",
+    "en": "A white coastal museum with a ribbed shell roof and sweeping glass walls in golden evening light. Visitors on the promenade give scale to waves and dark rocks. Wide architectural photograph."
+  },
+  "/mk/v2/mustang.webp": {
+    "zh": "一匹黑色骏马在落日下向右疾驰，鬃毛飞扬，马蹄扬起赤红尘土。逆光侧面全身构图，橙红天空与远山层叠。",
+    "en": "A black mustang gallops to the right at sunset, mane streaming and red dust rising from its hooves. Full side view against orange skies and layered hills.",
+    "motion": {
+      "zh": "低机位并行追拍，马蹄腾空时稍稍放慢。",
+      "en": "Track alongside at hoof level and ease into slow motion as all four feet leave the ground."
+    }
+  },
+  "/mk/v2/opera.webp": {
+    "zh": "京剧旦角仰首侧望，朱红眼妆和细长眼线清晰，点翠头面缀满珍珠与红绒球，绣花衣领在前景虚化。舞台暖光特写。",
+    "en": "A Peking opera performer gazes upward in profile. Precise red eye makeup, turquoise ornaments, pearls and crimson pompoms above a soft embroidered collar. Warm stage close-up."
+  },
+  "/mk/v2/orbit.webp": {
+    "zh": "巨型环形空间站沿地球边缘悬浮，蓝色金属桁架与舷窗灯光清晰，夜半球城市灯火延伸至日出弧线。",
+    "en": "A vast rotating ring station above Earth. Blue steel trusses and tiny windows frame city lights stretching toward the sunlit horizon.",
+    "motion": {
+      "zh": "沿外环缓缓滑行，旭日从地球弧面露出，金光掠过舷窗。",
+      "en": "Glide along the rim as sunlight crests the planet and sweeps across the windows."
+    }
+  },
+  "/mk/v2/owl.webp": {
+    "zh": "雪鸮展开白色双翼迎面飞来，金色眼睛锐利，后方是秋日白桦林，逆光照透羽尖。",
+    "en": "A snowy owl flies straight toward the viewer, golden eyes sharp and white wings spread. Sunlight shines through the feather tips in an amber birch forest.",
+    "motion": {
+      "zh": "镜头向后平移，慢动作展现每次振翅。",
+      "en": "Retreat smoothly to match the owl and show each wingbeat in slow motion."
+    }
+  },
+  "/mk/v2/panda.webp": {
+    "zh": "小熊猫趴在长满青苔的树枝上，毛茸茸的尾巴围住身体，橙红枫叶间漏出暖光。浅景深野生动物摄影。",
+    "en": "A red panda rests on a mossy branch with its fluffy tail curled around its body. Warm light filters through orange maple leaves. Shallow-focus wildlife portrait.",
+    "motion": {
+      "zh": "它慢慢偏头，一片枫叶从鼻尖前飘落。",
+      "en": "The panda gently tilts its head as a maple leaf floats past its nose."
+    }
+  },
+  "/mk/v2/panther.webp": {
+    "zh": "黑豹藏在湿润的热带叶片间，一双琥珀色眼睛直视前方，水珠沿黑色皮毛和胡须凝结。低调光正面特写。",
+    "en": "A black panther peers through wet tropical leaves, amber eyes facing forward. Droplets cling to dark fur and fine whiskers. Low-key frontal close-up."
+  },
+  "/mk/v2/peony.webp": {
+    "zh": "深色卷发女子置身盛放的粉色牡丹之间，日光透过叶隙在雀斑和金色耳环上留下斑驳投影。低角度杂志肖像。",
+    "en": "A woman with dark curls framed by lush pink peonies. Dappled shadows fall over freckles and a gold hoop earring. Low-angle editorial portrait in daylight."
+  },
+  "/mk/v2/perfume.webp": {
+    "zh": "祖母绿折面玻璃香水瓶搭配扇形金色瓶盖，置于深绿大理石台面。斜射光穿过棱面，在镜面台面上形成清晰倒影。",
+    "en": "An emerald fluted perfume bottle with a fan-shaped gold cap on deep green marble. Diagonal beams pass through the facets and reflect in the polished surface."
+  },
+  "/mk/v2/pilot.webp": {
+    "zh": "复古红色水上飞机飞过热带群岛，阳光照亮机翼、浮筒和旋转的螺旋桨。下方青绿泻湖环绕陡峭山峰。",
+    "en": "A vintage red seaplane flies over tropical islands. Sunlight catches the wings, floats and spinning propeller above turquoise lagoons and jagged green peaks.",
+    "motion": {
+      "zh": "与飞机并肩飞行，机翼倾斜，云层下露出海湾。",
+      "en": "Fly alongside as it banks and the cloud opens over a bay."
+    }
+  },
+  "/mk/v2/polar.webp": {
+    "zh": "水下仰拍北极熊在蓝绿色海水中翻身，一只厚实前掌靠近镜头，水面光斑穿过细密气泡照亮白色皮毛。",
+    "en": "Underwater view of a polar bear rolling in turquoise water, one broad paw near the lens. Sunlight filters through bubbles onto its white coat.",
+    "motion": {
+      "zh": "镜头随它下潜，成串气泡向水面升起。",
+      "en": "Descend beside the bear as trails of bubbles rise toward the surface."
+    }
+  },
+  "/mk/v2/porcelain.webp": {
+    "zh": "纯黑背景下金边白瓷茶壶悬空倾斜，壶身绘着金色梅花，琥珀色茶水在空中划出弧线，水珠闪亮。",
+    "en": "A floating white porcelain teapot with gilded blossoms tips against pure black. Amber tea traces a luminous arc suspended among bright droplets.",
+    "motion": {
+      "zh": "高速摄影跟随茶水卷成丝带，末端分成晶莹水滴。",
+      "en": "Follow the stream in slow motion as it curls into a ribbon and separates into droplets."
+    }
+  },
+  "/mk/v2/presenter.webp": {
+    "zh": "红色西装女主持人坐在镜头前，黑色短发和金色耳环被柔光照亮，暖色演播室灯光化为圆形光斑。平视半身近景。",
+    "en": "A presenter in a red blazer sits facing the lens. Soft light on a short black bob and gold hoops, warm studio lamps in bokeh. Eye-level medium close-up.",
+    "motion": {
+      "zh": "保持目光自然，按配音节奏说话，停顿时微笑点头。",
+      "en": "Maintain eye contact, speak in sync with the voice track and nod gently during a pause."
+    }
+  },
+  "/mk/v2/puffer.webp": {
+    "zh": "一只圆滚滚的黄色河豚睁大双眼，在橙色和紫色珊瑚之间吐泡泡。透明鱼鳍被阳光照亮，明快的三维动画质感。",
+    "en": "A round yellow pufferfish with wide eyes blows bubbles among orange and violet coral. Sunlight catches its translucent fins. Playful 3D animated look."
+  },
+  "/mk/v2/rail.webp": {
+    "zh": "绿色蒸汽火车牵引红色车厢驶过石拱高架桥，白烟飘过绿色山坡，远处山湖澄蓝，近景石楠花盛开。",
+    "en": "A green steam engine pulls red carriages over a stone viaduct. White smoke drifts across green slopes above a blue lake and purple heather.",
+    "motion": {
+      "zh": "镜头沿弧形桥面平稳跟随车头，山谷在身后展开。",
+      "en": "Follow the engine around the curve as the valley opens behind it."
+    }
+  },
+  "/mk/v2/rally.webp": {
+    "zh": "红色拉力赛车亮着四盏圆灯冲过峡谷砂石弯道，沙尘在身后翻涌，石粒飞向前景。低角度运动摄影。",
+    "en": "A red rally car with four round lamps powers around a gravel bend in a canyon. Dust rolls behind it and pebbles fly toward the foreground. Low sports camera.",
+    "motion": {
+      "zh": "追随车头漂移过弯，车身回正后迅速驶远。",
+      "en": "Pan through the drift as the car straightens and accelerates away."
+    }
+  },
+  "/mk/v2/ribbon.webp": {
+    "zh": "一金一红两轮巨月悬在暗色山脊之上，半透明的红绸横贯天际，峡谷薄雾泛着紫光。极简奇幻构图。",
+    "en": "Two giant moons, one gold and one red, hang above dark ridgelines. Sheer crimson ribbons span a violet misty valley. Minimal fantasy composition.",
+    "motion": {
+      "zh": "让绸带随风起伏，交替遮住两轮月亮。",
+      "en": "Let the ribbons ripple in the breeze and drift across each moon in turn."
+    }
+  },
+  "/mk/v2/ruins.webp": {
+    "zh": "雨林中一座爬满青苔的石拱门框住远处瀑布，溪水从门下流向镜头。阳光穿过树冠，前景红花沾满水珠。",
+    "en": "A mossy stone arch frames a rainforest waterfall. A stream leads toward the viewer under sunbeams filtering through the canopy. Dewy red flowers in the foreground."
+  },
+  "/mk/v2/sail.webp": {
+    "zh": "一艘红帆木船行于晨雾笼罩的江面，戴斗笠的船夫站在船头撑篙。层叠喀斯特山峰间升起朝阳，水面泛金。",
+    "en": "A red-sailed wooden boat drifts through river mist. A boatman in a straw hat poles from the bow as dawn breaks over layered karst peaks. Gold reflections."
+  },
+  "/mk/v2/silk.webp": {
+    "zh": "一位有雀斑的女子侧身望向右方，半透明的橙红薄纱环绕面庞。夕阳从左侧穿透丝织纹理，勾出鼻尖和下颌的暖色轮廓。",
+    "en": "A freckled woman faces right in profile, wrapped in sheer vermilion silk. Sunlight from the left shines through the weave and outlines her cheek and chin.",
+    "motion": {
+      "zh": "定机位，风掀起薄纱，她缓缓抬起下颌。",
+      "en": "Keep the frame still as the wind lifts the veil and she slowly raises her chin."
+    }
+  },
+  "/mk/v2/skate.webp": {
+    "zh": "滑板手在碗池上方腾空，身后巨大的金色落日映衬棕榈树剪影。池底仰拍，橙红色天空，鱼眼广角。",
+    "en": "A skateboarder hangs above a concrete bowl against a huge setting sun and silhouetted palms. Fisheye view from below under a fiery orange sky.",
+    "motion": {
+      "zh": "镜头跟随滑板翻转，放慢腾空瞬间，再随落地恢复原速。",
+      "en": "Follow the flip, slowing at the apex and returning to full speed on landing."
+    }
+  },
+  "/mk/v2/snowboard.webp": {
+    "zh": "身穿亮黄雪服的单板滑手压刃转弯，白色粉雪扑向镜头，蓝天下阳光照亮身后的雪峰。近距离广角。",
+    "en": "A snowboarder in a yellow jacket carves a turn and throws powder toward the lens. Sunlit peaks under a clear blue sky. Close wide-angle shot.",
+    "motion": {
+      "zh": "贴着雪面追拍，飞雪掠过镜头后露出远山。",
+      "en": "Skim above the slope as the powder clears to reveal the mountains."
+    }
+  },
+  "/mk/v2/space.webp": {
+    "zh": "橙色宇航服的宇航员背对镜头，漂浮在巨大的蓝色星球前方，云带绕过深青色海洋，右侧露出一线太空。",
+    "en": "An astronaut in orange floats with their back to the camera above a huge blue planet. Cloud bands curl over teal oceans beside a narrow strip of space.",
+    "motion": {
+      "zh": "从背后缓慢拉远，星球弧线逐渐显现。",
+      "en": "Pull back slowly to reveal the curvature of the planet."
+    }
+  },
+  "/mk/v2/sphinx.webp": {
+    "zh": "巨大石雕法老头像半埋在赤色沙海中，黄铜色满月悬于脸侧，细沙掠过石面裂纹。低角度史诗远景。",
+    "en": "A monumental stone pharaoh head lies half buried in red dunes. A bronze full moon hangs beside its face as sand sweeps across weathered cracks. Low epic vista.",
+    "motion": {
+      "zh": "沿沙脊缓慢上升，露出月光中的整座雕像。",
+      "en": "Rise over the dune to reveal the monument in moonlight."
+    }
+  },
+  "/mk/v2/stag.webp": {
+    "zh": "雄鹿顶着分叉巨角穿过布满青苔的林地，金色晨光从树干间斜射，薄雾勾勒出鹿角轮廓。低角度正面构图。",
+    "en": "A stag with branching antlers walks through mossy woodland. Angled shafts of morning light outline its antlers in the mist. Low frontal composition.",
+    "motion": {
+      "zh": "镜头缓缓后退，雄鹿走近停下，双耳转向林间。",
+      "en": "Track back as the stag approaches, stops and turns its ears toward the trees."
+    }
+  },
+  "/mk/v2/studio.webp": {
+    "zh": "蓝色牛仔衬衫的卷发男画家在工作室里对着镜头微笑。窗边自然光落在脸上，背景是浅青色画布和画笔。",
+    "en": "A curly-haired painter in a denim shirt smiles into the camera. Soft window light, turquoise canvas and paintbrushes blurred in the studio behind him.",
+    "motion": {
+      "zh": "自然配合语音说话，轻轻偏头，句末展露笑容。",
+      "en": "Match the voice track with a slight tilt of the head and finish with a warm smile."
+    }
+  },
+  "/mk/v2/tempest.webp": {
+    "zh": "木制帆船在暴雨中迎向蓝黑巨浪，舱窗透出暖光，闪电照亮倾斜的风帆与白色浪沫。近水面视角。",
+    "en": "A wooden sailing ship rides a towering wave in heavy rain. Lightning reveals taut sails and white spray above warmly lit cabins. Water-level view.",
+    "motion": {
+      "zh": "镜头随海浪升降，跟随船头冲过浪脊。",
+      "en": "Rise with the swell and follow the bow over the crest."
+    }
+  },
+  "/mk/v2/terrace.webp": {
+    "zh": "漂浮在粉色云海上的圆形小岛层层铺满翠绿梯田，几栋黄墙瓦房升起炊烟，溪流从岛边化作瀑布。微缩景观。",
+    "en": "A floating island of green rice terraces above pink clouds. Smoke rises from yellow farmhouses and streams spill over the rim as waterfalls. Miniature landscape."
+  },
+  "/mk/v2/turtle.webp": {
+    "zh": "一只海龟舒展前鳍游过浅海珊瑚礁，水面光束落在斑纹和龟甲上，青蓝海水清澈通透。低角度水下摄影。",
+    "en": "A sea turtle spreads its flippers over a shallow reef. Sunbeams dapple its patterned shell in crystal blue water. Low underwater angle.",
+    "motion": {
+      "zh": "从龟甲侧下方平稳跟拍，水面光纹随划动掠过。",
+      "en": "Glide beside and below the turtle as rippled light sweeps across its shell."
+    }
+  },
+  "/mk/v2/velocity.webp": {
+    "zh": "雨夜都市高架上，一辆红色未来摩托压弯疾驰，车轮光带映在湿路上，远处橙色铁塔和蓝白灯光交错。",
+    "en": "A futuristic red motorcycle banks on a wet expressway at night. Luminous wheel rims reflect against a backdrop of blue city lights and an orange tower.",
+    "motion": {
+      "zh": "低机位并行追拍，水花飞向两侧，灯光拉成长线。",
+      "en": "Race alongside at wheel height as water sprays outward and lights stretch into lines."
+    }
+  },
+  "/mk/v2/venice.webp": {
+    "zh": "清晨的威尼斯运河，戴草帽的船夫撑着黑色贡多拉驶向雾中的圆顶教堂。两侧彩色楼房缀满花朵，水面泛着金光。",
+    "en": "A straw-hatted gondolier heads toward a misty domed church on a Venetian canal at dawn. Flower-covered houses flank the golden water.",
+    "motion": {
+      "zh": "从船尾跟拍，桨叶轻推，倒影随涟漪散开。",
+      "en": "Follow the stern as each stroke breaks the reflections into ripples."
+    }
+  },
+  "/mk/v2/violin.webp": {
+    "zh": "小提琴手身着黑色礼服，背对镜头站在金色聚光灯下。琴身与发丝泛出暖色轮廓光，乐团隐入暗处。",
+    "en": "A violinist in a black evening gown seen from behind in a shaft of gold stage light. Warm rim light traces the violin and loose hair above a dark orchestra.",
+    "motion": {
+      "zh": "沿琴弓缓缓推近，尘埃在光束中飘动。",
+      "en": "Push in along the moving bow as dust motes drift through the light."
+    }
+  },
+  "/mk/v2/visor.webp": {
+    "zh": "雨夜头盔面罩后的绿色眼睛特写，玻璃上布满水滴，左右分别映出玫红和冷蓝霓虹。对称画面，浅景深。",
+    "en": "Extreme close-up of green eyes behind a rain-streaked helmet visor. Magenta and blue neon reflect on opposite sides of the glass. Symmetrical shallow focus.",
+    "motion": {
+      "zh": "锁定瞳孔，水珠缓缓滑下，霓虹倒影掠过面罩。",
+      "en": "Keep the eyes sharp as droplets slide down and neon reflections race across the visor."
+    }
+  },
+  "/mk/v2/watch.webp": {
+    "zh": "镂空机械腕表微距，拉丝钢桥板、黄铜齿轮与红宝石轴承清晰可辨。一道斜向白色反光掠过弧形表镜，背景纯黑。",
+    "en": "Macro of a skeleton wristwatch. Brushed steel bridges, brass gears and ruby bearings beneath a curved crystal with a single diagonal reflection. Deep black background."
+  }
+}

@@ -33,6 +33,7 @@ import {
 import userEvent from '@testing-library/user-event'
 import { afterEach, expect, test, vi } from 'vitest'
 
+import { coverDraft } from '@/features/pricing/lib/cover-draft'
 import { saveCanvasDraft } from '@/features/studio/canvas-draft'
 import { api } from '@/lib/api'
 import { useAuthStore } from '@/stores/auth-store'
@@ -83,6 +84,17 @@ async function openCanvas() {
 
 const button = (name: string) => screen.getByRole('button', { name })
 const prompt = () => screen.getByRole('textbox', { name: 'Creative prompt' })
+
+test('trying a model fills the prompt editor without overwriting a local draft or requesting a quote', async () => {
+  saveLocalDraft(8, { kind: 'image', prompt: 'Saved work' })
+  saveCanvasDraft(coverDraft('gpt-image-2', 'image', 'en', 'trial'))
+  const { post } = await openCanvas()
+  expect((prompt() as HTMLTextAreaElement).value).toMatch(/astronaut/i)
+  expect(prompt()).toBeEnabled()
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  expect(loadLocalDraft(8)).toMatchObject({ prompt: 'Saved work' })
+  expect(post).not.toHaveBeenCalled()
+})
 
 test('a user without a plan can save and restore the current prompt and model settings without requesting a quote', async () => {
   const { user, post } = await openCanvas()

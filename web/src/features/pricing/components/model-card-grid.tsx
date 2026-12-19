@@ -56,7 +56,11 @@ function modelSeries(models: PricingModel[], group?: string) {
 
 export interface ModelCardGridProps {
   models: PricingModel[]
-  onModelClick: (modelName: string, operation?: string) => void
+  onModelClick: (
+    modelName: string,
+    operation?: string,
+    action?: 'trial'
+  ) => void
   search?: string
   canvasVisible?: boolean
   priceRate?: number

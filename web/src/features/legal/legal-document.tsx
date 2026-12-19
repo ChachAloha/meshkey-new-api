@@ -25,13 +25,14 @@ import { RichContent } from '@/components/rich-content'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
+import { MeshKeyInfoPage } from '@/features/meshkey-info'
 import { isHttpUrl, isLikelyHtml } from '@/lib/content-format'
 
 import type { LegalDocumentResponse } from './types'
 
 type LegalDocumentProps = {
   title: string
-  queryKey: string
+  queryKey: 'user-agreement' | 'privacy-policy'
   fetchDocument: () => Promise<LegalDocumentResponse>
   emptyMessage: string
 }
@@ -68,7 +69,14 @@ export function LegalDocument({
     )
   }
 
-  if (!success || !hasContent) {
+  if (success && !hasContent) {
+    return (
+      <MeshKeyInfoPage
+        page={queryKey === 'privacy-policy' ? 'privacy' : 'terms'}
+      />
+    )
+  }
+  if (!success) {
     return (
       <PublicLayout>
         <div className='mx-auto max-w-2xl py-12'>

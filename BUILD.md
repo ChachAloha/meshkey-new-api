@@ -21,3 +21,5 @@ sh package-source.sh
 Set `SUBSCRIPTION_ONLY=true` on the server to require subscription credit for new requests. The default is off. This setting preserves previously saved billing preferences.
 
 Serve `web/dist` at the site root. Use HTML history fallback for frontend routes. Retain the same-origin service endpoints on the backend. The source archive is available at `/studio-source.tar.gz`. The name and marks of MeshKey remain those of their respective owner.
+
+MeshKey modified the web interface on 2026-12-19. This update includes model covers, card interactions, Canvas trial prompts, bilingual information pages, footer links and the branded loading screen. The service code is unchanged.

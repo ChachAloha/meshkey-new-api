@@ -69,6 +69,7 @@ import { usePublicPricingData } from '../hooks/use-pricing-data'
 import type { ParsedTaskTier, ParsedTier } from '../lib/billing-expr'
 import { formatBillingCondition } from '../lib/billing-expression/condition-display'
 import { getTierCachePricingMode } from '../lib/cache-pricing'
+import { coverDraft } from '../lib/cover-draft'
 import {
   formatTaskUsageUnitPrice,
   getDynamicPriceEntries,
@@ -614,27 +615,37 @@ function ModelBackendDetailsSection(props: ModelOverviewProps) {
 // ----------------------------------------------------------------------------
 
 function ModelHeader(props: ModelOverviewProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const model = props.model
   const modelIconKey = model.icon || model.vendor_icon
   const modelIcon = modelIconKey ? getLobeIcon(modelIconKey, 20) : null
   const description = model.description || model.vendor_description || null
   const media = mediaEndpoint(model)
-  const canvasDraft = canvasDraftForModel(model)
+  const family = mediaInfo(model.model_name)
+  const draft = canvasDraftForModel(model)
+  const kind = draft?.kind ?? family?.kind
+  const canvasDraft =
+    kind &&
+    coverDraft(
+      model.model_name,
+      kind,
+      i18n.resolvedLanguage || i18n.language,
+      'trial'
+    )
   const artwork = media?.endsWith('/videos') ? 'drive' : 'bloom'
 
   return (
     <header
       className={cn(
         'pb-4',
-        media &&
+        (media || family) &&
           'bg-card relative isolate overflow-hidden rounded-2xl border p-5 sm:p-7 sm:pr-[25%]'
       )}
     >
-      {media && (
+      {(media || family) && (
         <>
           <img
-            src={mediaInfo(model.model_name)?.cover ?? `/mk/v1/${artwork}.webp`}
+            src={family?.cover ?? `/mk/v1/${artwork}.webp`}
             alt=''
             className='absolute inset-0 -z-20 size-full object-cover object-[78%_52%] opacity-70'
           />
@@ -676,12 +687,7 @@ function ModelHeader(props: ModelOverviewProps) {
           {description}
         </p>
       )}
-      {canvasDraft && (
-        <CanvasButton
-          className='mt-4'
-          draft={{ ...canvasDraft, details: true }}
-        />
-      )}
+      {canvasDraft && <CanvasButton className='mt-4' draft={canvasDraft} />}
     </header>
   )
 }

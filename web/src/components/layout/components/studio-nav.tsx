@@ -40,7 +40,7 @@ export function StudioWordmark() {
         src='/mk/v1/wordmark.svg'
         width='626'
         height='108'
-        alt='Meshkey.ai'
+        alt='MeshKey'
       />
     </Link>
   )
@@ -188,7 +188,12 @@ export function StudioFooterLinks() {
   return (
     <nav className='mk-footer-links'>
       {links
-        .filter((link) => link.href !== '/' && link.href !== '/dashboard')
+        .filter(
+          (link) =>
+            link.href !== '/' &&
+            link.href !== '/dashboard' &&
+            link.href !== '/about'
+        )
         .map((link) =>
           link.external ? (
             <a
@@ -209,12 +214,6 @@ export function StudioFooterLinks() {
       <Link to='/usage-logs/$section' params={{ section: 'task' }}>
         {t('Task logs')}
       </Link>
-      <a
-        href={`/studio-source.tar.gz?v=${import.meta.env.STUDIO_BUILD}`}
-        download
-      >
-        {t('Source code')}
-      </a>
     </nav>
   )
 }

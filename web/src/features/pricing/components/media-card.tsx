@@ -16,9 +16,10 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { ArrowUpRight, Coins, Layers } from 'lucide-react'
+import { ArrowUpRight, Coins, Layers, Sparkles } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
+import { Button } from '@/components/ui/button'
 import { familyRate, type MediaInfo } from '@/features/canvas/media'
 import { useSystemConfigStore } from '@/stores/system-config-store'
 
@@ -43,7 +44,7 @@ export function MediaCard(props: {
   ratio: number
   search?: string
   canvasVisible?: boolean
-  onClick: (id: string, operation?: string) => void
+  onClick: (id: string, operation?: string, action?: 'trial') => void
 }) {
   const { t } = useTranslation()
   useSystemConfigStore((state) => state.config.currency)
@@ -109,26 +110,41 @@ export function MediaCard(props: {
           <Coins size={14} aria-hidden />
           <span>{rate}</span>
         </div>
-        <div className='mk-series-modes'>
-          {modes.map(([tag, label, suffix]) => {
-            const matches = variants.filter((v) => v.tags.includes(tag))
-            const target =
-              matches.find((v) => v.id.toLowerCase() === query) ??
-              matches.find((v) => suffix && v.id.endsWith(suffix)) ??
-              matches[0]
-            if (!target) return null
-            return (
-              <button
-                type='button'
-                key={tag}
-                title={`${action} · ${target.id}`}
-                aria-label={`${info.title} · ${label}`}
-                onClick={() => props.onClick(target.id, tag)}
-              >
-                {label}
-              </button>
-            )
-          })}
+        <div className='mk-series-actions'>
+          <div className='mk-series-modes'>
+            {modes.map(([tag, label, suffix]) => {
+              const matches = variants.filter((v) => v.tags.includes(tag))
+              const target =
+                matches.find((v) => v.id.toLowerCase() === query) ??
+                matches.find((v) => suffix && v.id.endsWith(suffix)) ??
+                matches[0]
+              if (!target) return null
+              return (
+                <button
+                  type='button'
+                  key={tag}
+                  title={`${action} · ${target.id}`}
+                  aria-label={`${info.title} · ${label}`}
+                  onClick={() => props.onClick(target.id, tag)}
+                >
+                  {label}
+                </button>
+              )
+            })}
+          </div>
+          {props.canvasVisible && (
+            <Button
+              type='button'
+              size='sm'
+              className='mk-series-try'
+              aria-label={`${t('Try model')} · ${info.title}`}
+              title={`${t('Try model')} · ${primary.id}`}
+              onClick={() => props.onClick(primary.id, undefined, 'trial')}
+            >
+              <Sparkles aria-hidden data-icon='inline-start' />
+              {t('Try model')}
+            </Button>
+          )}
         </div>
       </div>
     </article>

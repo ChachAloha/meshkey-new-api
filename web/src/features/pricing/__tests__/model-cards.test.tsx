@@ -90,6 +90,44 @@ afterEach(() => {
 })
 
 describe('model cards', () => {
+  it('opens a separate trial for the selected visible model by keyboard and hides it without canvas access', async () => {
+    const user = userEvent.setup()
+    const onModelClick = vi.fn()
+    const models = [
+      pricingModel({ model_name: 'gemini-omni-i2v', tags: '图生视频' }),
+      pricingModel({ model_name: 'gemini-omni-t2v', tags: '文生视频' }),
+    ]
+    const grid = (canvasVisible: boolean, search?: string) => (
+      <QueryClientProvider client={queryClient}>
+        <ModelCardGrid
+          models={models}
+          canvasVisible={canvasVisible}
+          search={search}
+          onModelClick={onModelClick}
+        />
+      </QueryClientProvider>
+    )
+    const { rerender } = render(grid(true))
+    const trial = () =>
+      screen.getByRole('button', { name: /Try model.*Gemini Omni/ })
+    trial().focus()
+    await user.keyboard('{Enter}')
+    expect(onModelClick).toHaveBeenCalledExactlyOnceWith(
+      'gemini-omni-t2v',
+      undefined,
+      'trial'
+    )
+    rerender(grid(true, 'gemini-omni-i2v'))
+    await user.click(trial())
+    expect(onModelClick).toHaveBeenLastCalledWith(
+      'gemini-omni-i2v',
+      undefined,
+      'trial'
+    )
+    rerender(grid(false))
+    expect(screen.queryByRole('button', { name: /Try model/ })).toBeNull()
+  })
+
   it('groups media workflows, keeps filtered rates separate, and opens the clicked operation', async () => {
     const user = userEvent.setup()
     const onModelClick = vi.fn()

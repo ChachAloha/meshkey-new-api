@@ -27,7 +27,7 @@ For commercial licensing, please contact support@quantumnous.com
   gap: 2rem;
   min-width: 0;
   min-height: 13rem;
-  padding: 0.85rem 1rem 1rem;
+  padding: 0.85rem 0.8rem 0.9rem;
   border-radius: 1rem;
   color: white;
   background: #17171b;
@@ -100,6 +100,10 @@ For commercial licensing, please contact support@quantumnous.com
   content: '';
   border-radius: 1rem;
 }
+/* A transformed title would shrink the stretched hit area to the title on press. */
+.mk-series h3 button:active {
+  transform: none;
+}
 .mk-series button {
   cursor: pointer;
 }
@@ -122,20 +126,44 @@ For commercial licensing, please contact support@quantumnous.com
   font-variant-numeric: tabular-nums;
   margin-top: 0.35rem;
 }
+.mk-series-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  margin-top: 0.55rem;
+}
+.mk-series .mk-series-try {
+  position: relative;
+  flex-shrink: 0;
+  align-self: flex-end;
+  min-height: 1.85rem;
+  border-radius: 50px;
+  padding-inline: 0.5rem;
+  background: #ff934f;
+  color: #261309;
+  font-weight: 650;
+}
+.mk-series .mk-series-try:hover {
+  background: #ffb07c;
+}
 .mk-series-modes {
   flex-wrap: wrap;
-  margin-top: 0.55rem;
-  gap: 0.3rem;
+  gap: 0.24rem 0.18rem;
 }
 .mk-series-modes button {
   position: relative;
-  padding: 0.2rem 0.45rem;
+  padding: 0.22rem 0.3rem;
   font-weight: 500;
   font-size: 0.72rem;
   line-height: 1.55;
   color: #f8f8fa;
   background: #ffffff24;
   border-radius: 0.36rem;
+}
+.mk-series-modes:has(button:nth-child(4)) button {
+  font-size: 0.68rem;
+  padding-inline: 0.1875rem;
 }
 @media (hover: hover) {
   .mk-series:hover {
@@ -158,11 +186,24 @@ For commercial licensing, please contact support@quantumnous.com
     min-height: 14rem;
   }
 }
+@media (min-width: 1720px) {
+  .mk-series-modes:has(button:nth-child(4)) button {
+    font-size: 0.72rem;
+    padding-inline: 0.4rem;
+  }
+  .mk-series .mk-series-try {
+    padding-inline: 0.8rem;
+  }
+}
 @media (max-width: 639px) {
   .mk-series {
     min-height: clamp(13rem, 59vw, 16rem);
   }
   .mk-series-modes button {
     padding-block: 0.36rem;
+  }
+  .mk-series .mk-series-try {
+    min-height: 2.25rem;
+    padding-inline: 0.85rem;
   }
 }

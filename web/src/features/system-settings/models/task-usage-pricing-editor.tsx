@@ -517,18 +517,26 @@ export const TaskUsagePricingEditor = memo(function TaskUsagePricingEditor(
                     </Label>
                     <div className='grid gap-3 sm:grid-cols-2'>
                       {numberFields.map(([field, definition]) => {
-                        const description = taskPriceLabel(
-                          definition.description,
-                          field,
-                          i18n.language
-                        )
+                        const multiplier =
+                          field === 'cost_usd' && definition.unit === 'credit'
+                        const description = multiplier
+                          ? t('Upstream cost multiplier')
+                          : taskPriceLabel(
+                              definition.description,
+                              field,
+                              i18n.language
+                            )
                         return (
                           <Field key={field} className='gap-1.5'>
                             <FieldLabel>{description}</FieldLabel>
                             <div className='flex items-center gap-2'>
                               <PricingAmountInput
-                                currency={props.currency}
-                                aria-label={field}
+                                currency={
+                                  multiplier
+                                    ? USD_PRICING_CURRENCY
+                                    : props.currency
+                                }
+                                aria-label={multiplier ? description : field}
                                 min={0}
                                 step={0.000001}
                                 value={matrixRows[0].unitPrices[field] ?? 0}
@@ -552,22 +560,26 @@ export const TaskUsagePricingEditor = memo(function TaskUsagePricingEditor(
                                 }}
                                 className='font-mono'
                               />
-                              <span className='text-muted-foreground shrink-0 text-xs'>
-                                {
-                                  (props.currency ?? USD_PRICING_CURRENCY)
-                                    .symbol
-                                }
-                                /
-                                {taskUsageUnitLabel(
-                                  definition,
-                                  i18n.language,
-                                  t(
-                                    getTaskUsagePriceUnitLabelKey(
-                                      definition.unit
+                              {multiplier ? (
+                                <span aria-hidden='true'>×</span>
+                              ) : (
+                                <span className='text-muted-foreground shrink-0 text-xs'>
+                                  {
+                                    (props.currency ?? USD_PRICING_CURRENCY)
+                                      .symbol
+                                  }
+                                  /
+                                  {taskUsageUnitLabel(
+                                    definition,
+                                    i18n.language,
+                                    t(
+                                      getTaskUsagePriceUnitLabelKey(
+                                        definition.unit
+                                      )
                                     )
-                                  )
-                                )}
-                              </span>
+                                  )}
+                                </span>
+                              )}
                             </div>
                           </Field>
                         )

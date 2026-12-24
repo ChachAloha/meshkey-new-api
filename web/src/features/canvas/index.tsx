@@ -40,14 +40,13 @@ import { toast } from 'sonner'
 import { ConfirmDialog } from '@/components/confirm-dialog'
 import { Dialog } from '@/components/dialog'
 import { Button } from '@/components/ui/button'
+import { pricingQuery } from '@/features/pricing/api'
 import { consumeCanvasDraft } from '@/features/studio/canvas-draft'
 import type { Work } from '@/features/studio/media'
 import { formatGenerationQuota } from '@/features/subscriptions/credit-amount'
 import { subscriptionCreditsQuery } from '@/features/subscriptions/credits'
 import type { TaskLog } from '@/features/usage-logs/types'
-import { getUserGroups } from '@/lib/api'
 import { formatTimestamp } from '@/lib/format'
-import { requireServerSuccess } from '@/lib/server-error-message'
 import { useAuthStore } from '@/stores/auth-store'
 
 import {
@@ -309,15 +308,11 @@ function Workspace({ owner }: { owner: number }) {
     retry: 1,
   })
   const group = account.data?.group
-  const groups = useQuery({
-    queryKey: ['canvas', owner, 'groups', group],
-    queryFn: async () => requireServerSuccess(await getUserGroups()),
+  const pricing = useQuery({
+    ...pricingQuery({ owner, group, silent: true }),
     enabled: !!group,
-    staleTime: 60000,
-    retry: false,
-    meta: { errorToast: false },
   })
-  const rawRatio = group && groups.data?.data?.[group]?.ratio
+  const rawRatio = group && pricing.data?.group_ratio?.[group]
   const ratio = Number(String(rawRatio ?? '').trim() || Number.NaN)
   const groupRatio = Number.isFinite(ratio) && ratio >= 0 ? ratio : undefined
   const allowed = useQuery({
@@ -356,10 +351,16 @@ function Workspace({ owner }: { owner: number }) {
     }
   }, [client, needsPlan, owner])
   const lock = useRef(false)
-  const models = useMemo(
-    () => canvasModels(allowed.data ?? [], draft.kind),
-    [allowed.data, draft.kind]
-  )
+  const models = useMemo(() => {
+    // Only the account model list grants access. Prices are for display.
+    const rates = new Map(
+      pricing.data?.data?.map((row) => [row.model_name, row])
+    )
+    return canvasModels(allowed.data ?? [], draft.kind).map((item) => ({
+      ...item,
+      pricing: rates.get(item.id),
+    }))
+  }, [allowed.data, draft.kind, pricing.data])
   const model = draft.model
     ? models.find((m) => m.id === draft.model)
     : models[0]

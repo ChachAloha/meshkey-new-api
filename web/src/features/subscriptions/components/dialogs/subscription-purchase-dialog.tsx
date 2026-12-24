@@ -39,23 +39,19 @@ import {
   paySubscriptionWaffoPancake,
   paySubscriptionBalance,
 } from '../../api'
+import { formatGenerationQuota } from '../../credit-amount'
 import { formatDuration, formatResetPeriod } from '../../lib'
+import {
+  subscriptionPaymentMethods,
+  type SubscriptionGateways,
+} from '../../lib/checkout'
 import type { PlanRecord } from '../../types'
 
-interface PaymentMethod {
-  type: string
-  name?: string
-}
-
-interface Props {
+interface Props extends SubscriptionGateways {
   open: boolean
   onOpenChange: (open: boolean) => void
   plan: PlanRecord | null
-  enableStripe?: boolean
-  enableCreem?: boolean
-  enableWaffoPancake?: boolean
-  enableOnlineTopUp?: boolean
-  epayMethods?: PaymentMethod[]
+  creditOnly?: boolean
   purchaseLimit?: number
   purchaseCount?: number
   userQuota?: number
@@ -79,14 +75,10 @@ export function SubscriptionPurchaseDialog(props: Props) {
   const plan = props.plan?.plan
   if (!plan) return null
 
-  const hasStripe = props.enableStripe && !!plan.stripe_price_id
-  const hasCreem = props.enableCreem && !!plan.creem_product_id
-  const hasWaffoPancake =
-    props.enableWaffoPancake && !!plan.waffo_pancake_product_id
-  const hasEpay =
-    props.enableOnlineTopUp && (props.epayMethods || []).length > 0
-  const hasAnyPayment = hasStripe || hasCreem || hasWaffoPancake || hasEpay
+  const { hasStripe, hasCreem, hasWaffoPancake, hasEpay, hasAnyPayment } =
+    subscriptionPaymentMethods(plan, props)
   const totalAmount = Number(plan.total_amount || 0)
+  const displayQuota = props.creditOnly ? formatGenerationQuota : formatQuota
   const price = Number(plan.price_amount || 0).toFixed(2)
   const quotaPerUnit =
     currency?.quotaPerUnit && currency.quotaPerUnit > 0
@@ -97,7 +89,7 @@ export function SubscriptionPurchaseDialog(props: Props) {
     Math.ceil(Number(plan.price_amount || 0) * quotaPerUnit)
   )
   const userQuota = Math.max(0, Number(props.userQuota || 0))
-  const allowBalancePay = plan.allow_balance_pay !== false
+  const allowBalancePay = !props.creditOnly && plan.allow_balance_pay !== false
   const insufficientBalance = userQuota < balanceCost
   const limitReached =
     (props.purchaseLimit || 0) > 0 &&
@@ -272,7 +264,7 @@ export function SubscriptionPurchaseDialog(props: Props) {
             </span>
             <span className='flex items-center gap-1 text-sm'>
               <Package className='h-3.5 w-3.5' />
-              {totalAmount > 0 ? formatQuota(totalAmount) : t('Unlimited')}
+              {totalAmount > 0 ? displayQuota(totalAmount) : t('Unlimited')}
             </span>
           </div>
           {plan.upgrade_group && (

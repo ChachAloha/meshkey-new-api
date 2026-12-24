@@ -1,0 +1,4 @@
+interface:
+  display_name: "MeshKey 项目记录"
+  short_description: "记录并沿用 MeshKey 项目约定，统一在 4175 测试和验收"
+  default_prompt: "使用 $meshkey-project-records 查阅项目约定，检查 4175 测试环境。"

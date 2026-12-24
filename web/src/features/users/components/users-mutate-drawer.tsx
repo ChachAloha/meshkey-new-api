@@ -35,7 +35,6 @@ import { PasswordInput } from '@/components/password-input'
 import { PasswordStrength } from '@/components/password-strength'
 import { PermissionMatrix } from '@/components/permission-matrix'
 import { Button } from '@/components/ui/button'
-import { Combobox } from '@/components/ui/combobox'
 import {
   Form,
   FormControl,
@@ -98,6 +97,7 @@ import {
   transformUserToFormDefaults,
 } from '../lib'
 import type { User } from '../types'
+import { UserGroupField } from './user-group-field'
 import { UserQuotaDialog } from './user-quota-dialog'
 import { useUsers } from './users-provider'
 
@@ -146,17 +146,25 @@ export function UsersMutateDrawer({
   // Load existing data when updating
   useEffect(() => {
     if (open && isUpdate && currentRow) {
-      // For update, fetch fresh data
+      // A previous edit or a late response must never supply this user's group.
+      form.reset(USER_FORM_DEFAULT_VALUES)
+      let active = true
       getUser(currentRow.id)
         .then((result) => {
-          if (result.success && result.data) {
+          if (!active) return
+          if (result.success && result.data?.id === currentRow.id) {
             loadedPermissions.current = result.data.admin_permissions
             form.reset(transformUserToFormDefaults(result.data))
           } else {
             handleServerError(result, t('Failed to load'))
           }
         })
-        .catch((error) => handleServerError(error, t('Failed to load')))
+        .catch((error) => {
+          if (active) handleServerError(error, t('Failed to load'))
+        })
+      return () => {
+        active = false
+      }
     } else if (open && !isUpdate) {
       // For create, reset to defaults
       form.reset(USER_FORM_DEFAULT_VALUES)
@@ -168,6 +176,8 @@ export function UsersMutateDrawer({
   const tokensOnly = currencyMeta.kind === 'tokens'
 
   const currentQuotaRaw = form.watch('quota_dollars') || 0
+  const username = form.watch('username')
+  const waitingForUser = isUpdate && !username
   const selectedRole = form.watch('role')
   const canEditAdminPermissions = currentUser?.role === ROLE.SUPER_ADMIN
   const targetIsAdmin = (selectedRole ?? currentRow?.role ?? 0) >= ROLE.ADMIN
@@ -248,7 +258,14 @@ export function UsersMutateDrawer({
         onOpenChange(false)
         triggerRefresh()
       } else {
-        handleServerError(result, t(ERROR_MESSAGES.CREATE_FAILED))
+        handleServerError(
+          result,
+          t(
+            isUpdate
+              ? ERROR_MESSAGES.UPDATE_FAILED
+              : ERROR_MESSAGES.CREATE_FAILED
+          )
+        )
       }
     } catch (error) {
       handleServerError(
@@ -433,22 +450,14 @@ export function UsersMutateDrawer({
                     control={form.control}
                     name='group'
                     render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{t('Group')}</FormLabel>
-                        <FormControl>
-                          <Combobox
-                            options={groups.map((group) => ({
-                              value: group,
-                              label: group,
-                            }))}
-                            onValueChange={field.onChange}
-                            value={field.value}
-                            className='w-full'
-                            placeholder={t('Select a group')}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
+                      <UserGroupField
+                        key={currentRow.id}
+                        groups={groups}
+                        username={username}
+                        value={field.value}
+                        onChange={field.onChange}
+                        disabled={isSubmitting || waitingForUser}
+                      />
                     )}
                   />
 
@@ -599,7 +608,11 @@ export function UsersMutateDrawer({
             <SheetClose render={<Button variant='outline' />}>
               {t('Close')}
             </SheetClose>
-            <Button form='user-form' type='submit' disabled={isSubmitting}>
+            <Button
+              form='user-form'
+              type='submit'
+              disabled={isSubmitting || waitingForUser}
+            >
               {isSubmitting ? t('Saving...') : t('Save changes')}
             </Button>
           </SheetFooter>

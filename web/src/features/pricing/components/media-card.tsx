@@ -23,6 +23,7 @@ import { Button } from '@/components/ui/button'
 import { familyRate, type MediaInfo } from '@/features/canvas/media'
 import { useSystemConfigStore } from '@/stores/system-config-store'
 
+import { getMediaTagLabels, MEDIA_MODES } from '../constants'
 import { parseTags } from '../lib/filters'
 import type { PricingModel } from '../types'
 
@@ -49,17 +50,7 @@ export function MediaCard(props: {
   const { t } = useTranslation()
   useSystemConfigStore((state) => state.config.currency)
   const { info, models } = props
-  const modes = [
-    ['文生图', t('Text to Image')],
-    ['图生图', t('Image to Image'), '-edit'],
-    ['文生视频', t('Text to Video'), '-t2v'],
-    ['图生视频', t('Image to Video'), '-i2v'],
-    ['视频编辑', t('Video editing'), '-edit'],
-    ['视频延长', t('Video extension'), '-extend'],
-    ['超分辨率', t('Upscaling')],
-    ['图层拆分', t('Layer separation')],
-    ['口型同步', t('Lip sync')],
-  ]
+  const labels = getMediaTagLabels(t)
   const variants = models.map((model) => ({
     id: model.model_name,
     tags: parseTags(model.tags),
@@ -73,12 +64,13 @@ export function MediaCard(props: {
     ) ??
     variants[0]
   const action = props.canvasVisible ? t('Use in canvas') : t('Details')
-  const rate = familyRate(
-    variants.map((v) => v.id),
-    props.ratio
-  )
+  const rate = familyRate(models, props.ratio)
   return (
-    <article className='mk-series' data-family={info.family}>
+    <article
+      className='mk-series'
+      data-family={info.family}
+      aria-label={info.title}
+    >
       <img alt='' loading='lazy' decoding='async' src={info.cover} />
       <div className='mk-series-meta'>
         <span>
@@ -112,13 +104,14 @@ export function MediaCard(props: {
         </div>
         <div className='mk-series-actions'>
           <div className='mk-series-modes'>
-            {modes.map(([tag, label, suffix]) => {
+            {MEDIA_MODES.map(([tag, suffix]) => {
               const matches = variants.filter((v) => v.tags.includes(tag))
               const target =
                 matches.find((v) => v.id.toLowerCase() === query) ??
                 matches.find((v) => suffix && v.id.endsWith(suffix)) ??
                 matches[0]
               if (!target) return null
+              const label = labels.get(tag) ?? tag
               return (
                 <button
                   type='button'

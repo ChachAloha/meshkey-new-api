@@ -16,23 +16,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { useSearch } from '@tanstack/react-router'
 import { renderHook } from '@testing-library/react'
-import { afterEach, describe, expect, test, vi } from 'vitest'
+import { describe, expect, test } from 'vitest'
 
 import { SORT_OPTIONS } from '../constants'
 import { useFilters } from '../hooks/use-filters'
 import { compareModelUsage, sortModels } from '../lib/filters'
 import type { ModelOrder, PricingModel } from '../types'
-
-vi.mock('@tanstack/react-router', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@tanstack/react-router')>()),
-  useSearch: vi.fn(() => ({})),
-}))
-
-afterEach(() => {
-  vi.mocked(useSearch).mockReturnValue({})
-})
 
 function pricingModel(
   modelName: string,
@@ -208,13 +198,13 @@ describe('model order sorting', () => {
   })
 
   test('ignores retired filters in old links while keeping vendor and tag selections', () => {
-    vi.mocked(useSearch).mockReturnValue({
+    const search = {
       group: 'premium',
       quotaType: 'request',
       endpointType: 'openai-video',
       vendor: 'Vendor A',
       tag: 'Image',
-    })
+    }
     const match = pricingModel('alpha', {
       vendor_name: 'Vendor A',
       tags: 'Image',
@@ -224,15 +214,32 @@ describe('model order sorting', () => {
       pricingModel('beta', { vendor_name: 'Vendor B', tags: 'Image' }),
       pricingModel('gamma', { vendor_name: 'Vendor A', tags: 'Video' }),
     ]
-    const { result } = renderHook(() => useFilters(catalog))
+    const { result } = renderHook(() => useFilters(catalog, undefined, search))
     expect(result.current.filteredModels).toEqual([match])
     expect(result.current.activeFilterCount).toBe(2)
   })
 
-  test('keeps name order for old links with sort=name', () => {
-    vi.mocked(useSearch).mockReturnValue({ sort: 'name' })
+  test.each([' Seedance 2.5 Spicy ', 'reference video'])(
+    'finds the visible family title or translated workflow for %s',
+    (search) => {
+      const match = pricingModel('seedance-2.5-spicy-r2v', {
+        tags: '视频,参照生视频',
+      })
+      const catalog = [
+        match,
+        pricingModel('wan3.0-spicy-t2v', { tags: '视频,文生视频' }),
+      ]
+      const { result } = renderHook(() =>
+        useFilters(catalog, undefined, { search })
+      )
+      expect(result.current.filteredModels).toEqual([match])
+    }
+  )
 
-    const { result } = renderHook(() => useFilters(squareModels, order))
+  test('keeps name order for old links with sort=name', () => {
+    const { result } = renderHook(() =>
+      useFilters(squareModels, order, { sort: 'name' })
+    )
 
     expect(result.current.filteredModels.map((m) => m.model_name)).toEqual(
       nameOrder

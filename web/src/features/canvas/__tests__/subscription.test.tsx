@@ -80,6 +80,8 @@ async function requestQuote(plans: (typeof subscription)[]) {
     switch (url) {
       case '/api/user/self':
         return success({ id: 8, quota: 50000000, group: 'default' })
+      case '/api/pricing':
+        return success([])
       case '/api/user/models':
         return success(['gpt-image-2'])
       case '/api/subscription/self':

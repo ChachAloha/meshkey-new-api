@@ -35,6 +35,7 @@ import {
   useSaveModelPricing,
   type ModelPricingConfig,
 } from '@/features/model-pricing/api'
+import { mediaPricingPreset } from '@/features/model-pricing/media-multiplier'
 import { pricingOptions } from '@/features/model-pricing/pricing'
 import { useMediaQuery } from '@/hooks'
 import { handleServerError } from '@/lib/handle-server-error'
@@ -181,6 +182,10 @@ export function RatioSettingsCard({
   const savePricing = useSaveModelPricing()
   const [pricingBaseline, setPricingBaseline] =
     useState<ModelPricingConfig | null>(null)
+  const mediaPreset = useMemo(
+    () => (pricingBaseline ? mediaPricingPreset(pricingBaseline) : undefined),
+    [pricingBaseline]
+  )
   useEffect(() => {
     if (!pricingBaseline && pricingQuery.data) {
       setPricingBaseline(pricingQuery.data)
@@ -500,6 +505,7 @@ export function RatioSettingsCard({
           )}
           <ModelRatioForm
             form={modelForm}
+            mediaPreset={mediaPreset}
             savedValues={savedModelValues}
             onSave={saveModelRatios}
             onReset={handleResetRatios}

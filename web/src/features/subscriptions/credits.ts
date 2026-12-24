@@ -21,8 +21,26 @@ import { z } from 'zod'
 
 import { requireServerSuccess } from '@/lib/server-error-message'
 
-import { getSelfSubscriptionFull } from './api'
-import { userSubscriptionSchema, type UserSubscription } from './types'
+import { getPublicPlans, getSelfSubscriptionFull } from './api'
+import {
+  subscriptionPlanSchema,
+  userSubscriptionSchema,
+  type UserSubscription,
+} from './types'
+
+const planList = z.array(z.object({ plan: subscriptionPlanSchema }))
+
+export function publicCreditPlansQuery(owner: number) {
+  return queryOptions({
+    queryKey: ['credit-plans', owner],
+    queryFn: async () =>
+      planList
+        .parse(requireServerSuccess(await getPublicPlans()).data)
+        .filter(({ plan }) => plan.enabled),
+    enabled: owner > 0,
+    retry: false,
+  })
+}
 
 const creditRecord = userSubscriptionSchema.extend({
   amount_total: z.number().int().nonnegative(),

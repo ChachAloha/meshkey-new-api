@@ -22,7 +22,9 @@ import { z } from 'zod'
 
 import { getUserTaskLogs } from '@/features/usage-logs/api'
 import type { TaskLog } from '@/features/usage-logs/types'
-import { api, getSelf } from '@/lib/api'
+import { api } from '@/lib/api'
+
+export { readAccount } from '@/features/model-pricing/account'
 
 export { readSubscriptionQuota } from '@/features/subscriptions/credits'
 
@@ -126,19 +128,6 @@ export async function submit(payload: GenerationPayload, quoteId: string) {
   const result = submission.safeParse(await send('generate', payload, quoteId))
   if (!result.success) throw new CanvasError('submit_unknown')
   return result.data.task_id
-}
-
-export async function readAccount(owner: number) {
-  const result = await getSelf()
-  if (
-    !result.success ||
-    result.data?.id !== owner ||
-    typeof result.data.group !== 'string' ||
-    !result.data.group
-  ) {
-    throw new CanvasError('unauthorized')
-  }
-  return { group: result.data.group as string }
 }
 
 export async function readModels(group: string) {

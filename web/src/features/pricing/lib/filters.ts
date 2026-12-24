@@ -16,6 +16,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { mediaInfo } from '@/features/canvas/media'
+
 import {
   SORT_OPTIONS,
   MODEL_ORDER_SORTS,
@@ -48,17 +50,22 @@ import { calculateTokenPrice } from './price'
  */
 export function filterBySearch(
   models: PricingModel[],
-  query: string
+  query: string,
+  tagLabels?: ReadonlyMap<string, string>
 ): PricingModel[] {
-  if (!query) return models
+  const lowerQuery = query.trim().toLowerCase()
+  if (!lowerQuery) return models
 
-  const lowerQuery = query.toLowerCase()
   return models.filter(
     (m) =>
       m.model_name?.toLowerCase().includes(lowerQuery) ||
       m.description?.toLowerCase().includes(lowerQuery) ||
       m.tags?.toLowerCase().includes(lowerQuery) ||
-      m.vendor_name?.toLowerCase().includes(lowerQuery)
+      m.vendor_name?.toLowerCase().includes(lowerQuery) ||
+      mediaInfo(m.model_name)?.title.toLowerCase().includes(lowerQuery) ||
+      parseTags(m.tags).some((tag) =>
+        tagLabels?.get(tag)?.toLowerCase().includes(lowerQuery)
+      )
   )
 }
 
@@ -265,6 +272,7 @@ export function filterAndSortModels(
   models: PricingModel[],
   filters: {
     search: string
+    tagLabels?: ReadonlyMap<string, string>
     vendor: string
     group: string
     quotaType: string
@@ -274,7 +282,7 @@ export function filterAndSortModels(
     modelOrder?: ModelOrder
   }
 ): PricingModel[] {
-  let result = filterBySearch(models, filters.search)
+  let result = filterBySearch(models, filters.search, filters.tagLabels)
   result = filterByVendor(result, filters.vendor)
   result = filterByGroup(result, filters.group)
   result = filterByQuotaType(result, filters.quotaType)

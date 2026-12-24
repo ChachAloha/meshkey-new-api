@@ -23,3 +23,5 @@ Set `SUBSCRIPTION_ONLY=true` on the server to require subscription credit for ne
 Serve `web/dist` at the site root. Use HTML history fallback for frontend routes. Retain the same-origin service endpoints on the backend. The source archive is available at `/studio-source.tar.gz`. The name and marks of MeshKey remain those of their respective owner.
 
 MeshKey modified the web interface on 2026-12-19. This update includes model covers, card interactions, Canvas trial prompts, bilingual information pages, footer links and the branded loading screen. The service code is unchanged.
+
+The 2026-12-24 web update adds monthly credit plan presets, per-model media cost multipliers and the Spicy catalog. Include `/spicy` in the HTML history fallback. Update the separate Canvas gateway to read model prices from `/api/pricing` before saving the media pricing preset. The build does not publish plans, change prices or grant access. Access uses the existing restricted channel group and user administration endpoints.

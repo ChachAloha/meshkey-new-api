@@ -1561,7 +1561,7 @@ export interface ModelDetailsContentProps extends ModelOverviewProps {
 export function ModelDetailsContent(props: ModelDetailsContentProps) {
   const { t } = useTranslation()
   useSystemConfigStore((state) => state.config.currency)
-  const reference = mediaRate(props.model.model_name)
+  const reference = mediaRate(props.model)
   const showRechargePrice = props.showRechargePrice ?? false
   // The group pricing tabs list a model-level base price beside the plugin
   // prices.
@@ -1622,7 +1622,7 @@ export function ModelDetailsContent(props: ModelDetailsContentProps) {
                         <GroupBadge group={group} size='sm' />
                         <span>
                           {mediaRate(
-                            props.model.model_name,
+                            props.model,
                             getConfiguredGroupRatio(props.groupRatio, group)
                           )}
                         </span>

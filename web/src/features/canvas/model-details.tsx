@@ -118,6 +118,7 @@ export function ModelDetails(props: ModelDetailsProps) {
         (candidate) => mediaInfo(candidate.id)?.family === info.family
       )
     : []
+  const reference = mediaRate(model.pricing, props.groupRatio)
   const examples = model.promptSupported ? modelExamples(model) : []
   const Kind = model.endpoint === 'videos' ? Video : ImageIcon
   return (
@@ -194,11 +195,13 @@ export function ModelDetails(props: ModelDetailsProps) {
         )}
         <ModelInputs model={model} />
         <div className='mc-details-usage'>
-          <b>
-            <Coins aria-hidden />
-            {props.groupRatio === undefined && `${t('Base Price')} · `}
-            {mediaRate(model.id, props.groupRatio)}
-          </b>
+          {reference && (
+            <b>
+              <Coins aria-hidden />
+              {props.groupRatio === undefined && `${t('Base Price')} · `}
+              {reference}
+            </b>
+          )}
           <span>{t('The final estimate appears before submission.')}</span>
         </div>
         {examples.length > 0 && (

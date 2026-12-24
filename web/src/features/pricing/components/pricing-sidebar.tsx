@@ -30,7 +30,7 @@ import {
 import { getLobeIcon } from '@/lib/lobe-icon'
 import { cn } from '@/lib/utils'
 
-import { FILTER_ALL } from '../constants'
+import { FILTER_ALL, getMediaTagLabels } from '../constants'
 import { parseTags } from '../lib/filters'
 import type { PricingModel, PricingVendor } from '../types'
 
@@ -163,6 +163,7 @@ export const PricingSidebar = memo(function PricingSidebar(
       .filter((vendor) => vendor.count > 0),
   ]
 
+  const labels = getMediaTagLabels(t)
   const tagOptions: FilterOption[] = [
     {
       value: FILTER_ALL,
@@ -171,7 +172,7 @@ export const PricingSidebar = memo(function PricingSidebar(
     },
     ...props.tags.map((tag) => ({
       value: tag,
-      label: tag,
+      label: labels.get(tag) ?? tag,
       count: counts.tags.get(tag.toLowerCase()) ?? 0,
     })),
   ]

@@ -147,7 +147,7 @@ function ModelPicker({
               </small>
               <small className='mc-model-rate'>
                 {groupRatio === undefined && `${t('Base Price')} · `}
-                {mediaRate(m.id, groupRatio)}
+                {mediaRate(m.pricing, groupRatio)}
               </small>
             </span>
             {m.id === model.id && <Check />}
@@ -469,6 +469,12 @@ export function Editor(props: {
     video: t('Video creation'),
     upscale: t('Upscale media'),
   }
+  const reference = mediaRate(
+    model?.pricing,
+    props.groupRatio,
+    draft.duration ?? model?.durations[0],
+    draft.resolution ?? model?.resolutions[0]
+  )
   const hints = {
     image: t('Describe the image you want to create…'),
     video: t('Describe the scene, movement and camera…'),
@@ -567,14 +573,11 @@ export function Editor(props: {
       {model && (
         <div className='mc-quote-bar'>
           <span aria-live='polite'>
-            <Coins aria-hidden />
-            {props.groupRatio === undefined && `${t('Base Price')} · `}
-            {mediaRate(
-              model.id,
-              props.groupRatio,
-              draft.duration ?? model.durations[0],
-              draft.resolution ?? model.resolutions[0]
-            )}
+            {reference && <Coins aria-hidden />}
+            {reference &&
+              props.groupRatio === undefined &&
+              `${t('Base Price')} · `}
+            {reference}
           </span>
           <Button
             ref={props.detailsButton}

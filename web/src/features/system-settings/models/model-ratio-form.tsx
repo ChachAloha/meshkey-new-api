@@ -45,6 +45,7 @@ import {
 } from '@/components/ui/form'
 import { Switch } from '@/components/ui/switch'
 import { getEnabledModels } from '@/features/channels/api'
+import { mediaPolicy } from '@/features/model-pricing/media-policy'
 import {
   buildPriceChangeRows,
   pricingOptions,
@@ -84,6 +85,7 @@ type ModelFormValues = {
 
 type ModelRatioFormProps = {
   form: UseFormReturn<ModelFormValues>
+  mediaPreset?: Pick<ModelFormValues, 'BillingExpr' | 'PluginBillingExpr'>
   savedValues: ModelFormValues
   onSave: (values: ModelFormValues) => Promise<void>
   onReset: () => void
@@ -187,6 +189,7 @@ function ModelJsonTextareaField(props: {
 
 export const ModelRatioForm = memo(function ModelRatioForm({
   form,
+  mediaPreset,
   savedValues,
   onSave,
   onReset,
@@ -352,6 +355,30 @@ export const ModelRatioForm = memo(function ModelRatioForm({
                   : undefined
               }
             />
+            {mediaPreset && (
+              <Button
+                type='button'
+                variant='outline'
+                size='sm'
+                disabled={isSaving || isResetting || hasChanges}
+                onClick={() => {
+                  visualEditorRef.current?.closeEditor()
+                  handleFieldChange('BillingExpr', mediaPreset.BillingExpr)
+                  handleFieldChange(
+                    'PluginBillingExpr',
+                    mediaPreset.PluginBillingExpr
+                  )
+                }}
+              >
+                {t(
+                  'Media prices · Seedance ×{{seedance}}, others ×{{standard}}',
+                  {
+                    seedance: mediaPolicy.seedanceMultiplier,
+                    standard: mediaPolicy.standardMultiplier,
+                  }
+                )}
+              </Button>
+            )}
             {isMobile ? (
               // Phones keep Save on the same row and move the rest here.
               <DataTableRowActionMenu

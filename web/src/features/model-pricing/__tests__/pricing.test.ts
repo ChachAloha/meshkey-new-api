@@ -19,6 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { describe, expect, it } from 'vitest'
 
 import { buildPricingChanges, type ModelPricingConfig } from '../api'
+import { mediaPricingPreset } from '../media-multiplier'
 import {
   applyPriceSyncSelections,
   applyPricingDraft,
@@ -28,6 +29,104 @@ import {
 } from '../pricing'
 
 describe('shared model pricing', () => {
+  it('stages the Seedance and standard prices without overwriting custom prices or other providers', () => {
+    const base = 'tier("base", u("cost_usd") * 1)'
+    const custom = 'tier("base", u("cost_usd") * 1.75)'
+    const other = 'tier("video", u("seconds") * 0.4)'
+    const options = pricingOptions({
+      BillingMode: JSON.stringify({
+        'seedance-2.0-t2v': 'tiered_expr',
+        'gpt-image-2': 'tiered_expr',
+      }),
+      BillingExpr: JSON.stringify({
+        'seedance-2.0-t2v': base,
+        'gpt-image-2': custom,
+      }),
+      PluginBillingExpr: JSON.stringify({
+        'apipod::wan2.7-i2v': base,
+        'alibaba::wan2.7-i2v': other,
+      }),
+    })
+    const provider = {
+      plugin_key: 'apipod',
+      plugin_name: 'APIPod',
+      compatible: true,
+      configured: '',
+      effective: base,
+      usage_schema: { cost_usd: { unit: 'credit' as const } },
+    }
+    const snapshot: ModelPricingConfig = {
+      options,
+      empty_version: 'empty',
+      entries: [
+        {
+          model_name: 'seedance-2.0-t2v',
+          version: 'v1',
+          effective: {},
+          configured: {
+            'billing_setting.billing_mode': 'tiered_expr',
+            'billing_setting.billing_expr': base,
+          },
+          plugin_variants: [provider],
+        },
+        {
+          model_name: 'gpt-image-2',
+          version: 'v2',
+          effective: {},
+          configured: {},
+          plugin_variants: [{ ...provider, effective: custom }],
+        },
+        {
+          model_name: 'wan2.7-i2v',
+          version: 'v3',
+          effective: {},
+          configured: {
+            ModelPrice: 0.5,
+            'billing_setting.plugin_billing_expr': {
+              apipod: base,
+              alibaba: other,
+            },
+          },
+          plugin_variants: [
+            { ...provider, configured: base },
+            { ...provider, plugin_key: 'alibaba', effective: other },
+          ],
+        },
+      ],
+    }
+    const preset = mediaPricingPreset(snapshot)
+    expect(preset).toBeDefined()
+    const changes = buildPricingChanges(
+      snapshot,
+      options,
+      pricingOptions({ ...options, ...preset })
+    )
+    expect(changes).toEqual([
+      {
+        model_name: 'seedance-2.0-t2v',
+        expected_version: 'v1',
+        pricing: {
+          'billing_setting.billing_mode': 'tiered_expr',
+          'billing_setting.billing_expr': 'tier("base", u("cost_usd") * 2.5)',
+        },
+      },
+      {
+        model_name: 'wan2.7-i2v',
+        expected_version: 'v3',
+        pricing: {
+          ModelPrice: 0.5,
+          'billing_setting.plugin_billing_expr': {
+            apipod: 'tier("base", u("cost_usd") * 3)',
+            alibaba: other,
+          },
+        },
+      },
+    ])
+    expect(
+      mediaPricingPreset({ ...snapshot, entries: [snapshot.entries[1]] })
+    ).toBeUndefined()
+  })
+
   it('preserves explicit zero prices and cache-write configuration', () => {
     expect(
       pricingFromDraft({

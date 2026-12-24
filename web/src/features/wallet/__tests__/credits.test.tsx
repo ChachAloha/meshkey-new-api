@@ -23,7 +23,13 @@ import {
   createRouter,
   RouterProvider,
 } from '@tanstack/react-router'
-import { cleanup, render, screen } from '@testing-library/react'
+import {
+  cleanup,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
@@ -70,14 +76,20 @@ afterEach(() => {
   localStorage.clear()
 })
 
-async function openCredits(subscriptions: unknown) {
+async function openCredits(
+  subscriptions: unknown,
+  plans: unknown[] = [],
+  payment: Record<string, unknown> = {}
+) {
+  const responses: Record<string, unknown> = {
+    '/api/subscription/self': { subscription_only: true, subscriptions },
+    '/api/subscription/plans': plans,
+    '/api/user/topup/info': payment,
+  }
   const get = vi.spyOn(api, 'get').mockImplementation(async (path) => ({
     data: {
       success: true,
-      data:
-        path === '/api/subscription/self'
-          ? { subscription_only: true, subscriptions }
-          : {},
+      data: responses[path] ?? {},
     },
   }))
   const post = vi
@@ -96,7 +108,7 @@ async function openCredits(subscriptions: unknown) {
   return { get, post }
 }
 
-it('offers creative tools without invoking payment, top-up or plans when no credits are assigned', async () => {
+it('offers creative tools without loading a payment gateway when no plans are published', async () => {
   const { get, post } = await openCredits([])
   expect(await screen.findByText('No active subscription')).toBeVisible()
   expect(screen.getByRole('button', { name: 'Canvas' })).toBeVisible()
@@ -108,8 +120,109 @@ it('offers creative tools without invoking payment, top-up or plans when no cred
     screen.queryByText(/subscribe now|top.?up|pay with balance|redeem/i)
   ).not.toBeInTheDocument()
   expect(
-    get.mock.calls.map(([url]) => url).filter((url) => url !== '/api/status')
-  ).toEqual(['/api/subscription/self'])
+    get.mock.calls
+      .map(([url]) => url)
+      .filter((url) => url !== '/api/status')
+      .sort()
+  ).toEqual(['/api/subscription/plans', '/api/subscription/self'])
+  expect(post).not.toHaveBeenCalled()
+})
+
+const firstPlan = {
+  id: 10,
+  title: 'Plan 1',
+  enabled: true,
+  duration_unit: 'month',
+  duration_value: 1,
+  quota_reset_period: 'never',
+  max_purchase_per_user: 0,
+  total_amount: 19995000,
+  price_amount: 39.99,
+  sort_order: 20,
+  currency: 'USD',
+  stripe_price_id: 'price_first',
+}
+
+it('shows exact USD prices and credits only for published plans and cannot pay before approval', async () => {
+  const { post } = await openCredits(
+    [],
+    [
+      { plan: firstPlan },
+      {
+        plan: {
+          ...firstPlan,
+          id: 12,
+          title: 'Plan 2',
+          total_amount: 49995000,
+          price_amount: 99.99,
+        },
+      },
+      { plan: { ...firstPlan, id: 14, title: 'Old plan', enabled: false } },
+    ],
+    { payment_compliance_confirmed: false, enable_stripe_topup: true }
+  )
+  expect(await screen.findByText('$39.99')).toBeVisible()
+  expect(screen.getByText('$1 = 1,000 credits')).toBeVisible()
+  expect(screen.getAllByText('1 month · No Reset')).toHaveLength(2)
+  expect(screen.getByText('积分 39,990')).toBeVisible()
+  expect(screen.getByText('$99.99')).toBeVisible()
+  expect(screen.getByText('积分 99,990')).toBeVisible()
+  expect(screen.queryByText('Old plan')).not.toBeInTheDocument()
+  expect(
+    screen.queryByRole('button', { name: 'Subscribe Now' })
+  ).not.toBeInTheDocument()
+  expect(post).not.toHaveBeenCalled()
+})
+
+it('submits only the selected plan ID after the payment provider is explicitly chosen', async () => {
+  const user = userEvent.setup()
+  const open = vi.spyOn(window, 'open').mockReturnValue(null)
+  const { post } = await openCredits([], [{ plan: firstPlan }], {
+    payment_compliance_confirmed: true,
+    enable_stripe_topup: true,
+    enable_online_topup: true,
+    pay_methods: [{ type: 'waffo_pancake' }, { type: 'stripe' }],
+  })
+  post.mockResolvedValueOnce({
+    data: {
+      message: 'success',
+      data: { pay_link: 'https://example.test/pay' },
+    },
+  })
+  await user.click(await screen.findByRole('button', { name: 'Subscribe Now' }))
+  const dialog = within(await screen.findByRole('dialog'))
+  expect(dialog.queryByRole('button', { name: 'Pay' })).not.toBeInTheDocument()
+  expect(post).not.toHaveBeenCalled()
+  await user.click(dialog.getByRole('button', { name: 'Stripe' }))
+  await waitFor(() =>
+    expect(open).toHaveBeenCalledWith('https://example.test/pay', '_blank')
+  )
+  expect(post).toHaveBeenCalledExactlyOnceWith('/api/subscription/stripe/pay', {
+    plan_id: 10,
+  })
+})
+
+it('opens the configured subscription checkout for review and never offers a wallet payment', async () => {
+  const user = userEvent.setup()
+  useSystemConfigStore
+    .getState()
+    .setConfig({ currency: DEFAULT_CURRENCY_CONFIG })
+  const { post } = await openCredits(
+    [],
+    [
+      { plan: { ...firstPlan, allow_balance_pay: true } },
+      { plan: { ...firstPlan, title: 'Manual', id: 12, stripe_price_id: '' } },
+    ],
+    { payment_compliance_confirmed: true, enable_stripe_topup: true }
+  )
+  await user.click(await screen.findByRole('button', { name: 'Subscribe Now' }))
+  const dialog = within(await screen.findByRole('dialog'))
+  expect(dialog.getByText('$39.99')).toBeVisible()
+  expect(dialog.getByText('39,990 credits')).toBeVisible()
+  expect(dialog.getByRole('button', { name: 'Stripe' })).toBeEnabled()
+  expect(dialog.queryByText('Pay with Balance')).not.toBeInTheDocument()
+  expect(post).not.toHaveBeenCalled()
+  await user.keyboard('{Escape}')
   expect(post).not.toHaveBeenCalled()
 })
 

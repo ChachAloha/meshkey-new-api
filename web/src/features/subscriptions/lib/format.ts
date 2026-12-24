@@ -28,6 +28,7 @@ export function formatDuration(
 ): string {
   const unit = plan?.duration_unit || 'month'
   const value = plan?.duration_value || 1
+  if (unit === 'month' && value === 1) return t('1 month')
   const unitLabels: Record<string, string> = {
     year: t('years'),
     month: t('months'),

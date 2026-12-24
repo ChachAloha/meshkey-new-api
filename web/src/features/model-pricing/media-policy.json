@@ -1,0 +1,15 @@
+{
+  "defaultGroup": "default",
+  "spicyGroup": "apipod-18plus",
+  "publicSpicyGroup": "meshkey-18plus",
+  "restrictedMarker": "spicy",
+  "pluginKey": "apipod",
+  "publicPluginKey": "meshkey",
+  "standardMultiplier": 3,
+  "seedanceMultiplier": 2.5,
+  "seedancePattern": "^seedance(?:-|$)",
+  "priceTemplate": "tier(\"base\", u(\"cost_usd\") * {multiplier})",
+  "pricePattern": "(?:v1:)?tier\\(\\s*\"[^\"\\\\]*\"\\s*,\\s*u\\(\"cost_usd\"\\)\\s*\\*\\s*([0-9]+(?:\\.[0-9]+)?)\\s*\\)",
+  "maxMultiplier": 1000000000000,
+  "maxDecimalPlaces": 100
+}

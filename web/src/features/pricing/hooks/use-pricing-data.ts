@@ -21,19 +21,18 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { useStatus } from '@/hooks/use-status'
-import { requireServerSuccess } from '@/lib/server-error-message'
+import { useAuthStore } from '@/stores/auth-store'
 import { useSystemConfigStore } from '@/stores/system-config-store'
 
-import { getPricing } from '../api'
+import { pricingQuery } from '../api'
 import type { PricingModel } from '../types'
 
 export function usePricingData(enabled = true) {
   const { status } = useStatus()
+  const user = useAuthStore((state) => state.auth.user)
 
-  const { data, isLoading, error, refetch } = useQuery({
-    queryKey: ['pricing'],
-    queryFn: async () => requireServerSuccess(await getPricing()),
-    staleTime: 5 * 60 * 1000,
+  const { data, isLoading, isSuccess, error, refetch } = useQuery({
+    ...pricingQuery({ owner: user?.id, group: user?.group }),
     enabled,
   })
 
@@ -47,10 +46,10 @@ export function usePricingData(enabled = true) {
     [status?.usd_exchange_rate, priceRate]
   )
 
-  const models = useMemo(() => {
-    if (!data?.data || !data?.vendors) return []
+  const models = useMemo<PricingModel[]>(() => {
+    if (!Array.isArray(data?.data)) return []
 
-    const vendorMap = new Map(data.vendors.map((v) => [v.id, v]))
+    const vendorMap = new Map(data.vendors?.map((v) => [v.id, v]))
 
     return data.data.map((model) => {
       const vendor = model.vendor_id
@@ -76,6 +75,7 @@ export function usePricingData(enabled = true) {
     autoGroups: data?.auto_groups ?? [],
     modelOrder: data?.model_order,
     isLoading,
+    isSuccess,
     error,
     refetch,
     priceRate,
@@ -107,8 +107,8 @@ function withUsageLabels<
   }
 }
 
-export function usePublicPricingData() {
-  const pricing = usePricingData()
+export function usePublicPricingData(enabled = true) {
+  const pricing = usePricingData(enabled)
   const { t } = useTranslation()
   const custom = useSystemConfigStore(
     (state) => state.config.currency.quotaDisplayType === 'CUSTOM'

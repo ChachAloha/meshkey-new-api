@@ -16,6 +16,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import type { MediaPricing } from '@/features/model-pricing/media-multiplier'
+
 import data from './models.json'
 
 export type CanvasKind = 'image' | 'video' | 'upscale'
@@ -23,6 +25,7 @@ type Availability = 'none' | 'optional' | 'required'
 
 export type CanvasModel = {
   id: string
+  pricing?: MediaPricing
   name: string
   provider: string
   docs: string

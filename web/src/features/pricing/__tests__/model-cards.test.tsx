@@ -90,6 +90,19 @@ afterEach(() => {
 })
 
 describe('model cards', () => {
+  it('keeps the public catalog empty for a response without a model list', () => {
+    queryClient.setQueryData(['status'], {})
+    queryClient.setQueryData(['pricing'], { data: { items: [] } })
+    const { result } = renderHook(() => usePublicPricingData(false), {
+      wrapper: ({ children }) => (
+        <QueryClientProvider client={queryClient}>
+          {children}
+        </QueryClientProvider>
+      ),
+    })
+    expect(result.current.models).toEqual([])
+  })
+
   it('opens a separate trial for the selected visible model by keyboard and hides it without canvas access', async () => {
     const user = userEvent.setup()
     const onModelClick = vi.fn()
@@ -141,6 +154,8 @@ describe('model cards', () => {
       pricingModel({
         id,
         model_name: `gemini-omni-flash-1.1-${mode}`,
+        billing_mode: 'tiered_expr',
+        billing_expr: 'tier("base", u("cost_usd") * 3)',
         tags,
         supported_endpoint_types: ['MeshKey Videos'],
       })
@@ -158,7 +173,9 @@ describe('model cards', () => {
     const { rerender } = render(grid(models))
     const card = within(screen.getByRole('article'))
     expect(card.getByText('4 models')).toBeVisible()
-    expect(card.getByText(/800 credits\/request.*36 credits\/s/)).toBeVisible()
+    expect(
+      card.getByText(/2,400 credits\/request.*108 credits\/s/)
+    ).toBeVisible()
     expect(card.queryByText(/USD|\$|apipod/i)).not.toBeInTheDocument()
     await user.click(card.getByRole('button', { name: /Use in canvas/ }))
     expect(onModelClick).toHaveBeenLastCalledWith(models[3].model_name)
@@ -177,8 +194,8 @@ describe('model cards', () => {
     expect(onModelClick).toHaveBeenLastCalledWith(models[2].model_name)
     rerender(grid([models[1]]))
     expect(screen.getByText('1 model')).toBeVisible()
-    expect(screen.getByText('From 60 credits/s')).toBeVisible()
-    expect(screen.queryByText(/800 credits/)).not.toBeInTheDocument()
+    expect(screen.getByText('From 180 credits/s')).toBeVisible()
+    expect(screen.queryByText(/2,400 credits/)).not.toBeInTheDocument()
   })
 
   it('uses a readable media title and preserves the exact copyable model ID', async () => {

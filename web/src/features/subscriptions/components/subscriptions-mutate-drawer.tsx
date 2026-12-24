@@ -82,6 +82,7 @@ import {
   type PlanFormValues,
 } from '../lib'
 import type { PlanRecord } from '../types'
+import { CreditPlanPresets } from './credit-plan-presets'
 import { useSubscriptions } from './subscriptions-provider'
 
 interface Props {
@@ -291,6 +292,11 @@ export function SubscriptionsMutateDrawer({
             onSubmit={form.handleSubmit(onSubmit)}
             className={sideDrawerFormClassName()}
           >
+            {!isEdit && (
+              <CreditPlanPresets
+                disabled={isSubmitting || creatingPancakeProduct}
+              />
+            )}
             {/* Basic Info */}
             <SideDrawerSection>
               <h3 className='flex items-center gap-2 text-sm font-medium'>
@@ -374,7 +380,7 @@ export function SubscriptionsMutateDrawer({
                           {...field}
                           type='number'
                           min={0}
-                          step={tokensOnly ? 1 : 0.01}
+                          step={tokensOnly ? 1 : 'any'}
                           placeholder={
                             tokensOnly
                               ? t('Enter quota in tokens')

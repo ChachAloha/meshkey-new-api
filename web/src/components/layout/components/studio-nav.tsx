@@ -29,6 +29,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { useSpicyAccess } from '@/features/spicy/use-spicy-access'
 import { useTopNavLinks } from '@/hooks/use-top-nav-links'
 import { useAuthStore } from '@/stores/auth-store'
 
@@ -36,12 +37,7 @@ export function StudioWordmark() {
   const { t } = useTranslation()
   return (
     <Link to='/' aria-label={t('Go to home')} className='mk-brand'>
-      <img
-        src='/mk/v1/wordmark.svg'
-        width='626'
-        height='108'
-        alt='MeshKey'
-      />
+      <img src='/mk/v1/wordmark.svg' width='626' height='108' alt='MeshKey' />
     </Link>
   )
 }
@@ -54,6 +50,11 @@ export function StudioNav() {
   const [section, setSection] = useState('')
   const links = useTopNavLinks()
   const has = (href: string) => links.some((link) => link.href === href)
+  const onSpicy = path === '/spicy' || path === '/spicy/'
+  const { group: spicyGroup } = useSpicyAccess({
+    catalog: onSpicy,
+    enabled: has('/pricing'),
+  })
   useEffect(() => {
     if (path !== '/') return
     const check = () => {
@@ -94,6 +95,12 @@ export function StudioNav() {
       active: path.startsWith('/pricing'),
     },
     {
+      title: 'Spicy',
+      to: '/spicy',
+      hash: '',
+      active: onSpicy,
+    },
+    {
       title: t('Inspiration gallery'),
       to: '/',
       hash: 'gallery',
@@ -105,9 +112,9 @@ export function StudioNav() {
       hash: 'guide',
       active: path === '/' && section === 'guide',
     },
-  ].filter((item) => has(item.to))
+  ].filter((item) => (item.to === '/spicy' ? !!spicyGroup : has(item.to)))
   const extra = links.filter(
-    (link) => !['/', '/pricing', '/dashboard'].includes(link.href)
+    (link) => !['/', '/pricing', '/spicy', '/dashboard'].includes(link.href)
   )
   return (
     <>

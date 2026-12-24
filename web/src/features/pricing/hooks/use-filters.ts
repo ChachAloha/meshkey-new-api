@@ -16,13 +16,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { useSearch } from '@tanstack/react-router'
 import { useMemo, useCallback, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { useDebounce } from '@/hooks/use-debounce'
 
 import {
   FILTER_ALL,
+  getMediaTagLabels,
   SORT_OPTIONS,
   QUOTA_TYPES,
   ENDPOINT_TYPES,
@@ -33,7 +34,7 @@ import {
 import { filterAndSortModels, extractAllTags } from '../lib/filters'
 import type { ModelOrder, PricingModel, TokenUnit } from '../types'
 
-type FilterState = {
+export type FilterState = {
   search?: string
   sort?: string
   vendor?: string
@@ -50,8 +51,12 @@ function normalizeViewMode(value: unknown): ViewMode {
   return VIEW_MODES.CARD
 }
 
-export function useFilters(models: PricingModel[], modelOrder?: ModelOrder) {
-  const search = useSearch({ from: '/pricing/' })
+export function useFilters(
+  models: PricingModel[],
+  modelOrder?: ModelOrder,
+  search: FilterState = {}
+) {
+  const { t } = useTranslation()
   const [filterState, setFilterState] = useState<FilterState>(() => ({
     search: search.search,
     sort: search.sort,
@@ -126,6 +131,7 @@ export function useFilters(models: PricingModel[], modelOrder?: ModelOrder) {
 
     return filterAndSortModels(models, {
       search: debouncedSearchInput,
+      tagLabels: getMediaTagLabels(t),
       vendor: vendorFilter,
       group: FILTER_ALL,
       quotaType: QUOTA_TYPES.ALL,
@@ -138,6 +144,7 @@ export function useFilters(models: PricingModel[], modelOrder?: ModelOrder) {
     models,
     modelOrder,
     debouncedSearchInput,
+    t,
     vendorFilter,
     tagFilter,
     sortBy,

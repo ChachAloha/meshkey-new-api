@@ -71,11 +71,23 @@ const success = (data: unknown) => ({ data: { success: true, data } })
 async function openModel(model: string, allowed = [model], ratio = 1) {
   const responses: Record<string, unknown> = {
     '/api/user/self': { id: 8, group: 'creator' },
-    '/api/user/self/groups': { creator: { ratio } },
     '/api/user/models': allowed,
     '/api/subscription/self': { subscriptions: [] },
   }
   vi.spyOn(api, 'get').mockImplementation(async (url) => {
+    if (url === '/api/pricing') {
+      return {
+        data: {
+          success: true,
+          group_ratio: { creator: ratio },
+          data: allowed.map((model_name) => ({
+            model_name,
+            billing_mode: 'tiered_expr',
+            billing_expr: 'tier("base", u("cost_usd") * 1.5)',
+          })),
+        },
+      }
+    }
     if (!(url in responses)) throw new Error(`Unexpected request ${url}`)
     return success(responses[url])
   })
@@ -166,12 +178,12 @@ test('changes the estimated credits when duration or account ratio changes witho
   )
   await details()
   const composer = within(screen.getByRole('region', { name: 'Canvas' }))
-  expect(await composer.findByText(/1,?200 credits/)).toBeVisible()
+  expect(await composer.findByText(/1,?800 credits/)).toBeVisible()
   await user.selectOptions(
     composer.getByRole('combobox', { name: 'Clip length' }),
     '4'
   )
-  expect(composer.getByText(/480 credits/)).toBeVisible()
+  expect(composer.getByText(/720 credits/)).toBeVisible()
   expect(post).not.toHaveBeenCalled()
 })
 
@@ -196,7 +208,7 @@ test('closing and reopening details keeps the editor accessible and the model se
 test('labels the base rate when the current account ratio is unknown', async () => {
   await openModel('gemini-omni-t2v', undefined, Number.NaN)
   const panel = within(await details())
-  expect(panel.getByText(/Base Price · 250 credits/)).toBeVisible()
+  expect(panel.getByText(/Base Price · 375 credits/)).toBeVisible()
 })
 
 test('a missing model never switches to another available variant or submits a quote', async () => {

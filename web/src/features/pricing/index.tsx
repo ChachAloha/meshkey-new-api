@@ -16,35 +16,71 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { useNavigate } from '@tanstack/react-router'
+import { useNavigate, useSearch } from '@tanstack/react-router'
 import { Image, LayoutGrid, Scan, Video } from 'lucide-react'
-import { useCallback, useMemo, useState } from 'react'
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { PublicLayout } from '@/components/layout'
+import { EmptyState as NoModels } from '@/components/empty-state'
 import { Footer } from '@/components/layout/components/footer'
+import { PublicLayout } from '@/components/layout/components/public-layout'
+import { LoadingState } from '@/components/loading-state'
 import { PageTransition } from '@/components/page-transition'
 import { Button } from '@/components/ui/button'
 import { mediaInfo } from '@/features/canvas/media'
 import { saveCanvasDraft } from '@/features/studio/canvas-draft'
 import { useIsSidebarModuleVisible } from '@/hooks/use-sidebar-config'
 
-import {
-  LoadingSkeleton,
-  EmptyState,
-  SearchBar,
-  PricingTable,
-  PricingSidebar,
-  PricingToolbar,
-  ModelCardGrid,
-  ModelDetailsDrawer,
-} from './components'
+import { EmptyState } from './components/empty-state'
+import { LoadingSkeleton } from './components/loading-skeleton'
+import { ModelCardGrid } from './components/model-card-grid'
+import { PricingSidebar } from './components/pricing-sidebar'
+import { PricingTable } from './components/pricing-table'
+import { PricingToolbar } from './components/pricing-toolbar'
+import { SearchBar } from './components/search-bar'
 import { FILTER_ALL, VIEW_MODES } from './constants'
-import { useFilters } from './hooks/use-filters'
+import { useFilters, type FilterState } from './hooks/use-filters'
 import { usePublicPricingData } from './hooks/use-pricing-data'
 import { coverDraft } from './lib/cover-draft'
 
+const ModelDetailsDrawer = lazy(async () => ({
+  default: (await import('./components/model-details')).ModelDetailsDrawer,
+}))
+
 export function Pricing() {
+  const { t } = useTranslation()
+  const pricing = usePublicPricingData()
+  const search = useSearch({ from: '/pricing/' })
+  return (
+    <ModelSquare
+      title={t('Model Square')}
+      cover='/mk/v1/drive.webp'
+      pricing={pricing}
+      initialFilters={search}
+    />
+  )
+}
+
+type ModelSquareProps = {
+  title: string
+  cover: string
+  badge?: ReactNode
+  description?: string
+  pricing: ReturnType<typeof usePublicPricingData>
+  initialFilters?: FilterState
+  limitCategories?: boolean
+  selectedGroup?: string
+  children?: ReactNode
+}
+
+export function ModelSquare(props: ModelSquareProps) {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const canvasVisible = useIsSidebarModuleVisible('/playground')
@@ -63,7 +99,7 @@ export function Pricing() {
     isLoading,
     priceRate,
     usdExchangeRate,
-  } = usePublicPricingData()
+  } = props.pricing
 
   const {
     searchInput,
@@ -86,10 +122,9 @@ export function Pricing() {
     availableTags,
     clearFilters,
     clearSearch,
-  } = useFilters(models || [], modelOrder)
+  } = useFilters(models, modelOrder, props.initialFilters)
 
-  const mediaOnly =
-    models.length > 0 && models.every((m) => mediaInfo(m.model_name))
+  const mediaOnly = models.every((m) => mediaInfo(m.model_name))
   const handleModelClick = useCallback(
     (modelName: string, operation?: string, action?: 'trial') => {
       const media = mediaInfo(modelName)
@@ -115,9 +150,7 @@ export function Pricing() {
   const selectedModel = useMemo(
     () =>
       selectedModelName
-        ? (models || []).find(
-            (model) => model.model_name === selectedModelName
-          ) || null
+        ? models.find((model) => model.model_name === selectedModelName) || null
         : null,
     [models, selectedModelName]
   )
@@ -132,9 +165,32 @@ export function Pricing() {
     { value: '图像', label: t('Image generation'), icon: Image },
     { value: '视频', label: t('Video generation'), icon: Video },
     { value: '超分辨率', label: t('Upscaling'), icon: Scan },
-  ]
+  ].filter(
+    ({ value }) =>
+      !props.limitCategories ||
+      value === FILTER_ALL ||
+      availableTags.includes(value)
+  )
 
+  const filterProps = {
+    models,
+    vendors,
+    vendorFilter,
+    tagFilter,
+    hasActiveFilters,
+    tags: availableTags,
+    onVendorChange: setVendorFilter,
+    onTagChange: setTagFilter,
+    onClearFilters: clearFilters,
+  }
+  const filterKey = JSON.stringify([
+    searchInput,
+    tagFilter,
+    vendorFilter,
+    sortBy,
+  ])
   const renderPricingContent = () => {
+    if (!models.length) return <NoModels title={t('No models available')} />
     if (filteredModels.length === 0) {
       return (
         <EmptyState
@@ -145,32 +201,26 @@ export function Pricing() {
       )
     }
 
+    const viewProps = {
+      models: filteredModels,
+      selectedGroup: props.selectedGroup,
+      priceRate,
+      usdExchangeRate,
+      tokenUnit,
+      showRechargePrice,
+      onModelClick: handleModelClick,
+    }
     if (viewMode === VIEW_MODES.CARD) {
       return (
         <ModelCardGrid
-          key={JSON.stringify([searchInput, tagFilter, vendorFilter, sortBy])}
-          models={filteredModels}
+          key={filterKey}
+          {...viewProps}
           search={searchInput}
           canvasVisible={canvasVisible}
-          onModelClick={handleModelClick}
-          priceRate={priceRate}
-          usdExchangeRate={usdExchangeRate}
-          tokenUnit={tokenUnit}
-          showRechargePrice={showRechargePrice}
         />
       )
     }
-
-    return (
-      <PricingTable
-        models={filteredModels}
-        priceRate={priceRate}
-        usdExchangeRate={usdExchangeRate}
-        tokenUnit={tokenUnit}
-        showRechargePrice={showRechargePrice}
-        onModelClick={handleModelClick}
-      />
-    )
+    return <PricingTable key={filterKey} {...viewProps} />
   }
 
   return (
@@ -180,7 +230,7 @@ export function Pricing() {
           <img
             className='absolute inset-0 -z-20 size-full object-cover object-[68%_54%] opacity-70 sm:object-center'
             alt=''
-            src='/mk/v1/drive.webp'
+            src={props.cover}
           />
           <div
             aria-hidden
@@ -193,17 +243,23 @@ export function Pricing() {
           <div className='mk-wrap relative pt-24 pb-6 md:pt-30 md:pb-8'>
             <div className='flex flex-wrap items-center gap-x-4 gap-y-1'>
               <h1 className='text-[clamp(2rem,3.35vw,3.5rem)] leading-tight font-bold tracking-tight'>
-                {t('Model Square')}
+                {props.title}
               </h1>
+              {props.badge}
               {!isLoading && (
                 <span className='text-muted-foreground mt-1 inline-flex items-center gap-2 text-sm'>
                   <span className='bg-primary size-1.5 rounded-full' />
                   {t('{{count}} available models', {
-                    count: models?.length || 0,
+                    count: models.length,
                   })}
                 </span>
               )}
             </div>
+            {props.description && (
+              <p className='text-muted-foreground mt-2 max-w-xl text-sm'>
+                {props.description}
+              </p>
+            )}
             <SearchBar
               value={searchInput}
               onChange={setSearchInput}
@@ -249,15 +305,7 @@ export function Pricing() {
             >
               {!mediaOnly && (
                 <PricingSidebar
-                  vendorFilter={vendorFilter}
-                  tagFilter={tagFilter}
-                  onVendorChange={setVendorFilter}
-                  onTagChange={setTagFilter}
-                  vendors={vendors || []}
-                  tags={availableTags}
-                  models={models || []}
-                  hasActiveFilters={hasActiveFilters}
-                  onClearFilters={clearFilters}
+                  {...filterProps}
                   className='hover-scrollbar sticky top-24 hidden max-h-[calc(100dvh-7rem)] self-start overflow-y-auto xl:block'
                 />
               )}
@@ -266,7 +314,7 @@ export function Pricing() {
                 <PricingToolbar
                   mediaOnly={mediaOnly}
                   filteredCount={filteredModels.length}
-                  totalCount={models?.length}
+                  totalCount={models.length}
                   sortBy={sortBy}
                   onSortChange={setSortBy}
                   tokenUnit={tokenUnit}
@@ -275,16 +323,8 @@ export function Pricing() {
                   onRechargePriceChange={setShowRechargePrice}
                   viewMode={viewMode}
                   onViewModeChange={setViewMode}
-                  vendorFilter={vendorFilter}
-                  tagFilter={tagFilter}
-                  onVendorChange={setVendorFilter}
-                  onTagChange={setTagFilter}
-                  vendors={vendors || []}
-                  tags={availableTags}
-                  models={models || []}
-                  hasActiveFilters={hasActiveFilters}
+                  {...filterProps}
                   activeFilterCount={activeFilterCount}
-                  onClearFilters={clearFilters}
                 />
 
                 {renderPricingContent()}
@@ -292,27 +332,31 @@ export function Pricing() {
             </div>
           )}
 
+          {props.children}
+
           {selectedModel && (
-            <ModelDetailsDrawer
-              open={Boolean(selectedModel)}
-              onOpenChange={(open) => {
-                if (!open) setSelectedModelName(null)
-              }}
-              model={selectedModel}
-              groupRatio={groupRatio || {}}
-              usableGroup={usableGroup || {}}
-              endpointMap={
-                (endpointMap as Record<
-                  string,
-                  { path?: string; method?: string }
-                >) || {}
-              }
-              autoGroups={autoGroups || []}
-              priceRate={priceRate ?? 1}
-              usdExchangeRate={usdExchangeRate ?? 1}
-              tokenUnit={tokenUnit}
-              showRechargePrice={showRechargePrice}
-            />
+            <Suspense fallback={<LoadingState />}>
+              <ModelDetailsDrawer
+                open={Boolean(selectedModel)}
+                onOpenChange={(open) => {
+                  if (!open) setSelectedModelName(null)
+                }}
+                model={selectedModel}
+                groupRatio={groupRatio || {}}
+                usableGroup={usableGroup || {}}
+                endpointMap={
+                  (endpointMap as Record<
+                    string,
+                    { path?: string; method?: string }
+                  >) || {}
+                }
+                autoGroups={autoGroups || []}
+                priceRate={priceRate ?? 1}
+                usdExchangeRate={usdExchangeRate ?? 1}
+                tokenUnit={tokenUnit}
+                showRechargePrice={showRechargePrice}
+              />
+            </Suspense>
           )}
         </div>
       </PageTransition>

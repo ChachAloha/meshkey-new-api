@@ -62,6 +62,7 @@ const raisedDeepseek = { ModelRatio: '{"deepseek-v4":0.15}' }
 
 function PriceChangesFixture(props: {
   draft?: Partial<typeof saved>
+  mediaPreset?: Pick<typeof saved, 'BillingExpr' | 'PluginBillingExpr'>
   onSave: (values: typeof saved) => Promise<void>
 }) {
   const [actions, setActions] = useState<HTMLDivElement | null>(null)
@@ -78,6 +79,7 @@ function PriceChangesFixture(props: {
       </header>
       <ModelRatioForm
         form={form}
+        mediaPreset={props.mediaPreset}
         savedValues={saved}
         onSave={props.onSave}
         onReset={() => undefined}
@@ -89,7 +91,11 @@ function PriceChangesFixture(props: {
 }
 
 async function renderForm(
-  fixture: { draft?: Partial<typeof saved>; issues?: ModelPricingIssue[] } = {}
+  fixture: {
+    draft?: Partial<typeof saved>
+    issues?: ModelPricingIssue[]
+    mediaPreset?: Pick<typeof saved, 'BillingExpr' | 'PluginBillingExpr'>
+  } = {}
 ) {
   vi.spyOn(api, 'get').mockImplementation(async (url) => {
     if (url === '/api/option/model_pricing/issues') {
@@ -118,7 +124,11 @@ async function renderForm(
   const queryClient = client
   render(
     <QueryClientProvider client={queryClient}>
-      <PriceChangesFixture draft={fixture.draft} onSave={onSave} />
+      <PriceChangesFixture
+        draft={fixture.draft}
+        mediaPreset={fixture.mediaPreset}
+        onSave={onSave}
+      />
     </QueryClientProvider>
   )
   await waitFor(() => expect(queryClient.isFetching()).toBe(0))
@@ -144,6 +154,27 @@ async function deleteRow(
   await user.click(within(row).getByRole('button', { name: 'Open menu' }))
   await user.click(await screen.findByRole('menuitem', { name: 'Delete' }))
 }
+
+it('stages media prices for review and only saves them after explicit confirmation', async () => {
+  const user = userEvent.setup()
+  const mediaPreset = {
+    BillingExpr: '{}',
+    PluginBillingExpr: JSON.stringify({
+      'apipod::gpt-image-2': 'tier("base", u("cost_usd") * 3)',
+    }),
+  }
+  const { onSave } = await renderForm({ mediaPreset })
+  const preset = topBar().getByRole('button', { name: /Media prices/ })
+  await user.click(preset)
+  expect(preset).toBeDisabled()
+  expect(saveButton()).toBeEnabled()
+  await user.click(saveButton())
+  const dialog = within(await screen.findByRole('alertdialog'))
+  expect(onSave).not.toHaveBeenCalled()
+  await user.click(dialog.getByRole('button', { name: 'Confirm and save' }))
+  await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1))
+  expect(onSave.mock.calls[0][0]).toMatchObject(mediaPreset)
+})
 
 it('keeps a deleted saved price listed as pending deletion with an undo action', async () => {
   const user = userEvent.setup()

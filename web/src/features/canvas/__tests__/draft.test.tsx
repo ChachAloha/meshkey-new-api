@@ -56,7 +56,7 @@ async function openCanvas() {
   useAuthStore.getState().auth.setUser({ id: 8, username: 'creator', role: 1 })
   const responses: Record<string, unknown> = {
     '/api/user/self': { id: 8, group: 'default' },
-    '/api/user/self/groups': { default: { ratio: 1 } },
+    '/api/pricing': [],
     '/api/user/models': ['gpt-image-2'],
     '/api/subscription/self': { subscriptions: [] },
   }

@@ -16,6 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { Link } from '@tanstack/react-router'
 import type { ColumnDef } from '@tanstack/react-table'
 import { useTranslation } from 'react-i18next'
 
@@ -25,8 +26,10 @@ import {
   DataTableColumnHeader,
 } from '@/components/data-table'
 import { StatusBadge } from '@/components/status-badge'
+import { mediaInfo } from '@/features/canvas/media'
 import { getLobeIcon } from '@/lib/lobe-icon'
 
+import { getMediaTagLabels } from '../constants'
 import { parseTags } from '../lib/filters'
 import type { PricingModel } from '../types'
 import { CachedPriceCell } from './cached-price-cell'
@@ -42,6 +45,7 @@ export function usePricingColumns(
   options: PricingColumnsOptions = {}
 ): ColumnDef<PricingModel>[] {
   const { t } = useTranslation()
+  const labels = getMediaTagLabels(t)
 
   return [
     // Model column
@@ -59,9 +63,20 @@ export function usePricingColumns(
         return (
           <div className='flex max-w-full min-w-0 items-center gap-2'>
             {modelIcon}
-            <span className='truncate font-mono text-sm font-medium'>
-              {model.model_name}
-            </span>
+            {mediaInfo(model.model_name) ? (
+              <Link
+                to='/pricing/$modelId'
+                params={{ modelId: model.model_name }}
+                onClick={(event) => event.stopPropagation()}
+                className='hover:text-primary truncate font-mono text-sm font-medium underline-offset-4 hover:underline'
+              >
+                {model.model_name}
+              </Link>
+            ) : (
+              <span className='truncate font-mono text-sm font-medium'>
+                {model.model_name}
+              </span>
+            )}
           </div>
         )
       },
@@ -132,7 +147,7 @@ export function usePricingColumns(
             items={tags.map((tag) => (
               <StatusBadge
                 key={tag}
-                label={tag}
+                label={labels.get(tag) ?? tag}
                 autoColor={tag}
                 size='sm'
                 copyable={false}

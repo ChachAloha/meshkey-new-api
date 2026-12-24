@@ -351,3 +351,27 @@ it.each(['image', 'video'] as const)(
     }
   }
 )
+
+it('edits the USD cost multiplier independently of the site credit exchange rate', async () => {
+  const user = userEvent.setup()
+  const onBillingExprChange = vi.fn()
+  render(
+    <TaskUsagePricingEditor
+      billingExpr='tier("base", u("cost_usd") * 3)'
+      requestRuleExpr=''
+      currency={{ label: 'credits', symbol: 'cr', exchangeRate: 1000 }}
+      usageSchema={{ cost_usd: { type: 'number', unit: 'credit' } }}
+      onBillingExprChange={onBillingExprChange}
+      onRequestRuleExprChange={vi.fn()}
+    />
+  )
+  const input = screen.getByRole('textbox', {
+    name: 'Upstream cost multiplier',
+  })
+  expect(input).toHaveValue('3')
+  await user.clear(input)
+  await user.type(input, '2.25')
+  expect(onBillingExprChange).toHaveBeenLastCalledWith(
+    'tier("base", u("cost_usd") * 2.25)'
+  )
+})

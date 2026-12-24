@@ -16,7 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { Coins, History, ListTodo, RefreshCw } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -30,7 +30,10 @@ import { Progress } from '@/components/ui/progress'
 import { TitledCard } from '@/components/ui/titled-card'
 import { CanvasButton } from '@/features/studio/canvas-button'
 import { formatGenerationQuota } from '@/features/subscriptions/credit-amount'
-import { subscriptionCreditsQuery } from '@/features/subscriptions/credits'
+import {
+  publicCreditPlansQuery,
+  subscriptionCreditsQuery,
+} from '@/features/subscriptions/credits'
 import type { UserSubscription } from '@/features/subscriptions/types'
 import { useIsSidebarModuleVisible } from '@/hooks/use-sidebar-config'
 import { useStatus } from '@/hooks/use-status'
@@ -38,6 +41,8 @@ import { formatTimestamp } from '@/lib/format'
 import { getModuleAccessFromStatus } from '@/lib/nav-modules'
 import { useAuthStore } from '@/stores/auth-store'
 import { useSystemConfigStore } from '@/stores/system-config-store'
+
+import { CreditPlans } from './components/credit-plans'
 
 function Allowance({ plan }: { plan: UserSubscription }) {
   const { t } = useTranslation()
@@ -81,13 +86,14 @@ function Allowance({ plan }: { plan: UserSubscription }) {
   )
 }
 
-// MeshKey's personal area is read-only. Do not mount checkout hooks here,
-// even if a stale status snapshot reports that top-ups are available.
+// Only published subscription plans may expose a checkout. No wallet top-ups.
 export function Credits() {
   const { t } = useTranslation()
   const owner = useAuthStore((s) => s.auth.user?.id ?? 0)
+  const client = useQueryClient()
   useSystemConfigStore((s) => s.config.currency)
   const quota = useQuery(subscriptionCreditsQuery(owner))
+  const plans = useQuery(publicCreditPlansQuery(owner))
   const { status } = useStatus()
   const showModels = getModuleAccessFromStatus(status, 'pricing').enabled
   const canReadUsage = useIsSidebarModuleVisible('/usage-logs/common')
@@ -95,6 +101,10 @@ export function Credits() {
   const result = quota.isSuccess ? quota.data : undefined
   const refresh = () => {
     void quota.refetch()
+    void plans.refetch()
+    void client.invalidateQueries({
+      queryKey: ['subscription-gateways', owner],
+    })
   }
   return (
     <SectionPageLayout>
@@ -103,7 +113,7 @@ export function Credits() {
         <Button
           variant='outline'
           size='sm'
-          disabled={!owner || quota.isFetching}
+          disabled={!owner || quota.isFetching || plans.isFetching}
           onClick={refresh}
         >
           <RefreshCw data-icon='inline-start' />
@@ -128,9 +138,15 @@ export function Credits() {
                 className='min-h-48'
                 icon={Coins}
                 title={t('No active subscription')}
-                description={t(
-                  'You can explore models and save drafts. Contact the administrator for generation access.'
-                )}
+                description={
+                  plans.isSuccess && plans.data.length
+                    ? t(
+                        'You can explore models and save drafts. Choose a plan or contact the administrator to start generating.'
+                      )
+                    : t(
+                        'You can explore models and save drafts. Contact the administrator for generation access.'
+                      )
+                }
               />
             )}
             {result && result.remaining !== null && (
@@ -199,6 +215,16 @@ export function Credits() {
               )}
             </div>
           </TitledCard>
+          {plans.isLoading && <LoadingState className='min-h-20' />}
+          {plans.isError && (
+            <ErrorState
+              title={t('Subscription Plans')}
+              onRetry={() => void plans.refetch()}
+            />
+          )}
+          {plans.isSuccess && plans.data.length > 0 && (
+            <CreditPlans key={owner} owner={owner} plans={plans.data} />
+          )}
         </div>
       </SectionPageLayout.Content>
     </SectionPageLayout>

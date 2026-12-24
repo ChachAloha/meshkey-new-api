@@ -2,6 +2,8 @@
 
 Keep replies to what the task needs; leave out unrequested asides and suggestions.
 
+For MeshKey previews, browser checks, and test accounts, follow the [project records skill](.agents/skills/meshkey-project-records/SKILL.md). Use the existing local test site on port 4175.
+
 ## Overview
 
 This is an AI API gateway/proxy built with Go. It aggregates 40+ upstream AI providers (OpenAI, Claude, Gemini, Azure, AWS Bedrock, etc.) behind a unified API, with user management, billing, rate limiting, and an admin dashboard.

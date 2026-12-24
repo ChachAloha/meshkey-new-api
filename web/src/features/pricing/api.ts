@@ -16,16 +16,33 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { queryOptions } from '@tanstack/react-query'
+
 import { api } from '@/lib/api'
+import { requireServerSuccess } from '@/lib/server-error-message'
 
 import type { PricingData } from './types'
 
-// ----------------------------------------------------------------------------
-// Pricing APIs
-// ----------------------------------------------------------------------------
+async function getPricing(): Promise<PricingData> {
+  // Only React Query's key includes the group. The HTTP client otherwise
+  // merges requests for the same session even across a group change.
+  const res = await api.get('/api/pricing', { disableDuplicate: true })
+  return requireServerSuccess(res.data)
+}
 
-// Get model pricing data
-export async function getPricing(): Promise<PricingData> {
-  const res = await api.get('/api/pricing')
-  return res.data
+export function pricingQuery({
+  owner,
+  group,
+  silent = false,
+}: {
+  owner?: number
+  group?: string
+  silent?: boolean
+}) {
+  return queryOptions({
+    queryKey: owner ? ['pricing', owner, group] : ['pricing'],
+    queryFn: getPricing,
+    staleTime: 60_000,
+    ...(silent && { retry: false, meta: { errorToast: false } }),
+  })
 }

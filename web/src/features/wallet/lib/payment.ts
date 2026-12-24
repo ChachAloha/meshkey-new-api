@@ -26,6 +26,19 @@ import {
 } from '../constants'
 import type { PaymentMethod, PresetAmount, TopupInfo } from '../types'
 
+export function getEpayMethods(payMethods?: PaymentMethod[]): PaymentMethod[] {
+  if (!Array.isArray(payMethods)) return []
+  return payMethods.filter(
+    (method) =>
+      typeof method?.type === 'string' &&
+      method.type.trim() &&
+      method.type !== PAYMENT_TYPES.CREEM &&
+      !isStripePayment(method.type) &&
+      !isWaffoPayment(method.type) &&
+      !isWaffoPancakePayment(method.type)
+  )
+}
+
 // ============================================================================
 // Payment Processing Functions
 // ============================================================================

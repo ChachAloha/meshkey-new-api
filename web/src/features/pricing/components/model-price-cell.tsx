@@ -87,7 +87,7 @@ export function ModelPriceCell(props: {
     ]
   )
   const reference = mediaRate(
-    model.model_name,
+    props.model,
     getDynamicDisplayGroupRatio(model, options.selectedGroup)
   )
   if (reference) {

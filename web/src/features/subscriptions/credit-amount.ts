@@ -25,8 +25,10 @@ import {
   getCurrencyDisplay,
 } from '@/lib/currency'
 
-// Only creative views use this display conversion. API amounts, logs and
-// account balances retain their original units.
+// API fields stay in raw quota units. A site-wide currency choice must not
+// change the number of credits a subscription grants or a generation costs.
+const CREDITS_PER_USD = 1000
+
 function precision() {
   return {
     locale: toIntlLocale(i18n.resolvedLanguage || i18n.language),
@@ -37,9 +39,7 @@ function precision() {
 }
 
 export function creditValue(usd: number): string {
-  const { meta } = getCurrencyDisplay()
-  const scale = meta.kind === 'custom' ? meta.exchangeRate : 1000
-  return formatLocalCurrencyAmount(usd * scale, {
+  return formatLocalCurrencyAmount(usd * CREDITS_PER_USD, {
     ...precision(),
     showSymbol: false,
   })
@@ -47,7 +47,7 @@ export function creditValue(usd: number): string {
 
 export function formatGenerationQuota(quota: number): string {
   const { config, meta } = getCurrencyDisplay()
-  if (meta.kind === 'custom') {
+  if (meta.kind === 'custom' && meta.exchangeRate === CREDITS_PER_USD) {
     return formatQuotaWithCurrency(quota, precision())
   }
   return t('{{value}} credits', {

@@ -24,6 +24,41 @@ import type { TokenUnit } from './types'
 // Pricing Constants
 // ----------------------------------------------------------------------------
 
+// Filter values and API suffixes stay stable across languages.
+export const VIDEO_MODES = [
+  ['文生视频', '-t2v'],
+  ['图生视频', '-i2v'],
+  ['参照生视频', '-r2v'],
+  ['视频编辑', '-edit'],
+  ['视频延长', '-extend'],
+] as const
+
+export const MEDIA_MODES = [
+  ['文生图'],
+  ['图生图', '-edit'],
+  ...VIDEO_MODES,
+  ['超分辨率'],
+  ['图层拆分'],
+  ['口型同步'],
+] as const
+
+export function getMediaTagLabels(t: TFunction) {
+  return new Map([
+    ['图像', t('Image generation')],
+    ['视频', t('Video generation')],
+    ['文生图', t('Text to Image')],
+    ['图生图', t('Image to Image')],
+    ['文生视频', t('Text to Video')],
+    ['图生视频', t('Image to Video')],
+    ['参照生视频', t('Reference Video')],
+    ['视频编辑', t('Video editing')],
+    ['视频延长', t('Video extension')],
+    ['超分辨率', t('Upscaling')],
+    ['图层拆分', t('Layer separation')],
+    ['口型同步', t('Lip sync')],
+  ])
+}
+
 /** Sort options for pricing models */
 export const SORT_OPTIONS = {
   RECOMMENDED: 'recommended',

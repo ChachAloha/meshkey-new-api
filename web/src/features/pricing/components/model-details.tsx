@@ -530,6 +530,7 @@ function ModelBackendSignalsSection(props: { model: PricingModel }) {
 type ModelOverviewProps = {
   model: PricingModel
   inSquare?: boolean
+  previewOnly?: boolean
 }
 
 function ModelBackendProviderSection(props: ModelOverviewProps) {
@@ -687,7 +688,9 @@ function ModelHeader(props: ModelOverviewProps) {
           {description}
         </p>
       )}
-      {canvasDraft && <CanvasButton className='mt-4' draft={canvasDraft} />}
+      {canvasDraft && !props.previewOnly && (
+        <CanvasButton className='mt-4' draft={canvasDraft} />
+      )}
     </header>
   )
 }
@@ -1582,7 +1585,11 @@ export function ModelDetailsContent(props: ModelDetailsContentProps) {
 
   return (
     <div className='@container/details space-y-4'>
-      <ModelHeader model={props.model} inSquare={props.inSquare} />
+      <ModelHeader
+        model={props.model}
+        inSquare={props.inSquare}
+        previewOnly={props.previewOnly}
+      />
 
       <Tabs defaultValue='overview' className='gap-4'>
         <TabsList className='bg-muted/60 grid w-full grid-cols-3 gap-1 rounded-xl p-1 group-data-horizontal/tabs:h-auto'>

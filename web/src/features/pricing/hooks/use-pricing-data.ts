@@ -27,12 +27,12 @@ import { useSystemConfigStore } from '@/stores/system-config-store'
 import { pricingQuery } from '../api'
 import type { PricingModel } from '../types'
 
-export function usePricingData(enabled = true) {
+export function usePricingData(enabled = true, preview?: 'spicy') {
   const { status } = useStatus()
   const user = useAuthStore((state) => state.auth.user)
 
   const { data, isLoading, isSuccess, error, refetch } = useQuery({
-    ...pricingQuery({ owner: user?.id, group: user?.group }),
+    ...pricingQuery({ owner: user?.id, group: user?.group, preview }),
     enabled,
   })
 
@@ -107,8 +107,8 @@ function withUsageLabels<
   }
 }
 
-export function usePublicPricingData(enabled = true) {
-  const pricing = usePricingData(enabled)
+export function usePublicPricingData(enabled = true, preview?: 'spicy') {
+  const pricing = usePricingData(enabled, preview)
   const { t } = useTranslation()
   const custom = useSystemConfigStore(
     (state) => state.config.currency.quotaDisplayType === 'CUSTOM'

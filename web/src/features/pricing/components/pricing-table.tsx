@@ -40,6 +40,7 @@ export interface PricingTableProps {
   showRechargePrice?: boolean
   selectedGroup?: string
   onModelClick?: (modelName: string) => void
+  onPreview?: (modelName: string) => void
 }
 
 export function PricingTable(props: PricingTableProps) {
@@ -61,6 +62,7 @@ export function PricingTable(props: PricingTableProps) {
   })
 
   const columns = usePricingColumns({
+    onPreview: props.onPreview,
     tokenUnit,
     priceRate,
     usdExchangeRate,

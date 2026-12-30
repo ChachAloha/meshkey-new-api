@@ -86,6 +86,7 @@ export interface PendingLoginVerification {
 interface AuthState {
   auth: {
     user: AuthUser | null
+    userVerifiedAt: number | null
     accessToken: string | null
     accessExpiresAt: number | null
     session: LoginSession | null
@@ -93,6 +94,7 @@ interface AuthState {
     bootstrapState: AuthBootstrapState
     setBundle: (bundle: AuthBundle) => void
     setUser: (user: AuthUser | null) => void
+    invalidateUserVerification: () => void
     setPendingLoginVerification: (
       pending: PendingLoginVerification | null
     ) => void
@@ -104,6 +106,7 @@ interface AuthState {
 export const useAuthStore = create<AuthState>()((set) => ({
   auth: {
     user: null,
+    userVerifiedAt: null,
     accessToken: null,
     accessExpiresAt: null,
     session: null,
@@ -115,6 +118,12 @@ export const useAuthStore = create<AuthState>()((set) => ({
         auth: {
           ...state.auth,
           user: bundle.user,
+          // Token-only rotations reuse the previous user without rechecking it.
+          userVerifiedAt:
+            bundle.user === state.auth.user &&
+            bundle.session.sid === state.auth.session?.sid
+              ? state.auth.userVerifiedAt
+              : Date.now(),
           accessToken: bundle.access_token,
           accessExpiresAt: bundle.access_expires_at,
           session: bundle.session,
@@ -128,11 +137,21 @@ export const useAuthStore = create<AuthState>()((set) => ({
         auth: {
           ...state.auth,
           user,
+          userVerifiedAt:
+            state.auth.user?.id === user?.id &&
+            state.auth.user?.group === user?.group &&
+            state.auth.user?.role === user?.role
+              ? state.auth.userVerifiedAt
+              : null,
           pendingLoginVerification:
             state.auth.user?.id === user?.id
               ? state.auth.pendingLoginVerification
               : null,
         },
+      })),
+    invalidateUserVerification: () =>
+      set((state) => ({
+        auth: { ...state.auth, userVerifiedAt: null },
       })),
     setPendingLoginVerification: (pendingLoginVerification) =>
       set((state) => ({
@@ -150,6 +169,7 @@ export const useAuthStore = create<AuthState>()((set) => ({
         auth: {
           ...state.auth,
           user: null,
+          userVerifiedAt: null,
           accessToken: null,
           accessExpiresAt: null,
           session: null,

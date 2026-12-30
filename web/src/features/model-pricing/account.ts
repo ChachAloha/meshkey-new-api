@@ -19,8 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { getSelf } from '@/lib/api'
 import { useAuthStore } from '@/stores/auth-store'
 
-export async function readAccount(owner: number) {
-  const sid = useAuthStore.getState().auth.session?.sid
+async function fetchAccount(owner: number) {
   const result = await getSelf()
   if (
     !result.success ||
@@ -31,11 +30,34 @@ export async function readAccount(owner: number) {
     throw new Error('unauthorized')
   }
   const group = result.data.group as string
-  // Model Square uses the session group as its pricing key. Keep it in sync
-  // with verified changes without updating a new session after sign-out.
-  const { user, session, setUser } = useAuthStore.getState().auth
-  if (user?.id === owner && session?.sid === sid && user.group !== group) {
-    setUser({ ...user, group })
+  const role: number | undefined =
+    typeof result.data.role === 'number' ? result.data.role : undefined
+  return { group, role }
+}
+
+export async function readAccount(owner: number, signal?: AbortSignal) {
+  const auth = useAuthStore.getState().auth
+  const { user, session } = auth
+  // The same session can receive a new profile while /self is in flight.
+  const isCurrent = () => {
+    const current = useAuthStore.getState().auth
+    return (
+      !signal?.aborted &&
+      user?.id === owner &&
+      current.user === user &&
+      current.session?.sid === session?.sid
+    )
   }
-  return { group }
+  const { group, role } = await fetchAccount(owner).catch((error: unknown) => {
+    if (auth.userVerifiedAt && isCurrent()) auth.invalidateUserVerification()
+    throw error
+  })
+  if (
+    user &&
+    isCurrent() &&
+    (user.group !== group || (role !== undefined && user.role !== role))
+  ) {
+    auth.setUser({ ...user, group, role: role ?? user.role })
+  }
+  return { group, role }
 }

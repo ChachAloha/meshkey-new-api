@@ -2,7 +2,9 @@ package controller
 
 import (
 	"net/http"
+	"slices"
 	"strconv"
+	"strings"
 
 	"github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/constant"
@@ -40,17 +42,45 @@ func filterPricingByUsableGroups(pricing []model.Pricing, usableGroup map[string
 }
 
 func GetPricing(c *gin.Context) {
-	userGroup := common.GetContextKeyString(c, constant.ContextKeyUserGroup)
-	usableGroup := service.GetUserUsableGroups(userGroup)
-	pricing := filterPricingByUsableGroups(model.GetPricing(), usableGroup)
+	var pricing []model.Pricing
+	var usableGroup map[string]string
+	var autoGroups []string
+	catalogGroup := common.GetContextKeyString(c, constant.ContextKeyUserGroup)
+	if c.Query("preview") == "spicy" {
+		if _, ok := requireBrowserSession(c); !ok {
+			return
+		}
+		if role := c.GetInt("role"); role != common.RoleAdminUser && role != common.RoleRootUser {
+			common.ApiErrorStatus(c, http.StatusForbidden, common.NewMessage("Unauthorized, insufficient privileges"))
+			return
+		}
+
+		// Preview the media-policy.json group without changing the caller's
+		// routing permissions or the shared pricing cache.
+		catalogGroup = "apipod-18plus"
+		usableGroup = map[string]string{catalogGroup: "Spicy"}
+		autoGroups = []string{}
+		pricing = []model.Pricing{}
+		for _, item := range model.GetPricing() {
+			if !slices.Contains(item.EnableGroup, catalogGroup) || !strings.Contains(strings.ToLower(item.ModelName), "spicy") {
+				continue
+			}
+			item.EnableGroup = []string{catalogGroup}
+			pricing = append(pricing, item)
+		}
+	} else {
+		usableGroup = service.GetUserUsableGroups(catalogGroup)
+		pricing = filterPricingByUsableGroups(model.GetPricing(), usableGroup)
+		autoGroups = service.GetUserAutoGroup(catalogGroup)
+	}
 	groupRatio := ratio_setting.GetGroupRatioCopy()
 	for group := range groupRatio {
 		if _, ok := usableGroup[group]; !ok {
 			delete(groupRatio, group)
 			continue
 		}
-		if userGroup != "" {
-			if ratio, ok := ratio_setting.GetGroupGroupRatio(userGroup, group); ok {
+		if catalogGroup != "" {
+			if ratio, ok := ratio_setting.GetGroupGroupRatio(catalogGroup, group); ok {
 				groupRatio[group] = ratio
 			}
 		}
@@ -63,7 +93,7 @@ func GetPricing(c *gin.Context) {
 		"group_ratio":        groupRatio,
 		"usable_group":       usableGroup,
 		"supported_endpoint": model.GetSupportedEndpointMap(),
-		"auto_groups":        service.GetUserAutoGroup(userGroup),
+		"auto_groups":        autoGroups,
 		"model_order":        service.BuildModelSquareOrder(pricing),
 		"pricing_version":    "a42d372ccf0b5dd13ecf71203521f9d2",
 	})

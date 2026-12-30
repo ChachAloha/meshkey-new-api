@@ -261,6 +261,98 @@ func TestModelSquareGroupVisibility(t *testing.T) {
 	}
 }
 
+func TestModelSquareSpicyPreview(t *testing.T) {
+	db := modelManagementDB(t, "sqlite", "")
+	var policy struct {
+		Group  string `json:"spicyGroup"`
+		Marker string `json:"restrictedMarker"`
+	}
+	raw, err := os.ReadFile("../web/src/features/model-pricing/media-policy.json")
+	require.NoError(t, err)
+	require.NoError(t, common.Unmarshal(raw, &policy))
+	originalGroups := setting.UserUsableGroups2JSONString()
+	originalRatios := ratio_setting.GroupRatio2JSONString()
+	originalDataExport := common.DataExportEnabled
+	common.DataExportEnabled = false
+	t.Cleanup(func() {
+		common.DataExportEnabled = originalDataExport
+		require.NoError(t, setting.UpdateUserUsableGroupsByJSONString(originalGroups))
+		require.NoError(t, ratio_setting.UpdateGroupRatioByJSONString(originalRatios))
+		model.InvalidatePricingCache()
+	})
+	require.NoError(t, setting.UpdateUserUsableGroupsByJSONString(`{"default":"Public"}`))
+	ratios, err := common.Marshal(map[string]float64{"default": 1, policy.Group: 2})
+	require.NoError(t, err)
+	require.NoError(t, ratio_setting.UpdateGroupRatioByJSONString(string(ratios)))
+	restricted := "image-" + strings.ToUpper(policy.Marker)
+	require.NoError(t, db.Create(&[]model.Ability{
+		{Model: restricted, Group: policy.Group, ChannelId: 1, Enabled: true},
+		{Model: restricted, Group: "other", ChannelId: 1, Enabled: true},
+		{Model: "ordinary", Group: policy.Group, ChannelId: 1, Enabled: true},
+		{Model: "wildcard-spicy", Group: "all", ChannelId: 1, Enabled: true},
+		{Model: "other-spicy", Group: "other", ChannelId: 1, Enabled: true},
+	}).Error)
+	model.InvalidatePricingCache()
+
+	for _, tc := range []struct {
+		name    string
+		role    int
+		session bool
+		status  int
+	}{
+		{"guest", common.RoleGuestUser, false, http.StatusForbidden},
+		{"user", common.RoleCommonUser, true, http.StatusForbidden},
+		{"admin token", common.RoleAdminUser, false, http.StatusForbidden},
+		{"admin", common.RoleAdminUser, true, http.StatusOK},
+		{"root", common.RoleRootUser, true, http.StatusOK},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			recorder := httptest.NewRecorder()
+			ctx, _ := gin.CreateTestContext(recorder)
+			ctx.Request = httptest.NewRequest(http.MethodGet, "/api/pricing?preview=spicy&group=other", nil)
+			if tc.role != common.RoleGuestUser {
+				ctx.Set("id", 1)
+				ctx.Set("role", tc.role)
+				common.SetContextKey(ctx, constant.ContextKeyUserGroup, "default")
+			}
+			if tc.session {
+				ctx.Set("session_id", "browser-session")
+				ctx.Set("auth_version", int64(1))
+				ctx.Set("session_version", int64(1))
+			}
+			GetPricing(ctx)
+			require.Equal(t, tc.status, recorder.Code)
+			if tc.status == http.StatusForbidden {
+				assert.NotContains(t, recorder.Body.String(), restricted)
+				return
+			}
+			var response struct {
+				Success     bool               `json:"success"`
+				Data        []model.Pricing    `json:"data"`
+				GroupRatio  map[string]float64 `json:"group_ratio"`
+				UsableGroup map[string]string  `json:"usable_group"`
+				AutoGroups  []string           `json:"auto_groups"`
+			}
+			require.NoError(t, common.Unmarshal(recorder.Body.Bytes(), &response))
+			assert.True(t, response.Success)
+			require.Len(t, response.Data, 1)
+			assert.Equal(t, restricted, response.Data[0].ModelName)
+			assert.Equal(t, []string{policy.Group}, response.Data[0].EnableGroup)
+			assert.Equal(t, map[string]float64{policy.Group: 2}, response.GroupRatio)
+			assert.Len(t, response.UsableGroup, 1)
+			assert.Contains(t, response.UsableGroup, policy.Group)
+			assert.Empty(t, response.AutoGroups)
+			assert.Equal(t, "default", common.GetContextKeyString(ctx, constant.ContextKeyUserGroup))
+		})
+	}
+
+	// A preview must leave the ordinary catalog and shared model groups intact.
+	public := pricingByModelName(modelSquareData[[]model.Pricing](t, GetPricing, "/api/pricing", "default"))
+	assert.NotContains(t, public, restricted)
+	other := pricingByModelName(modelSquareData[[]model.Pricing](t, GetPricing, "/api/pricing", "other"))
+	assert.Equal(t, []string{"other"}, other[restricted].EnableGroup)
+}
+
 func TestModelSquareOrderFollowsSavedSetting(t *testing.T) {
 	originalGroups := setting.UserUsableGroups2JSONString()
 	originalOrder := *operation_setting.GetModelSquareSetting()

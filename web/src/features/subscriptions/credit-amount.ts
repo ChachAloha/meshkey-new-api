@@ -27,7 +27,7 @@ import {
 
 // API fields stay in raw quota units. A site-wide currency choice must not
 // change the number of credits a subscription grants or a generation costs.
-const CREDITS_PER_USD = 1000
+export const CREDITS_PER_USD = 1000
 
 function precision() {
   return {

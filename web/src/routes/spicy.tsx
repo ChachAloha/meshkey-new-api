@@ -18,8 +18,8 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { createFileRoute, redirect } from '@tanstack/react-router'
 
-import { isSpicyGroup } from '@/features/model-pricing/media-policy'
 import { Spicy } from '@/features/spicy'
+import { spicyAccessMode } from '@/features/spicy/use-spicy-access'
 import { resolveAuthentication } from '@/lib/auth-session'
 import { getModuleAccessForGuard } from '@/lib/nav-modules'
 import { useAuthStore } from '@/stores/auth-store'
@@ -30,7 +30,7 @@ export const Route = createFileRoute('/spicy')({
     if (!access.enabled) throw redirect({ to: '/', replace: true })
     await resolveAuthentication()
     const { user, accessToken } = useAuthStore.getState().auth
-    if (!accessToken || !isSpicyGroup(user?.group)) {
+    if (!accessToken || !spicyAccessMode(user)) {
       throw redirect({ to: '/', replace: true })
     }
   },

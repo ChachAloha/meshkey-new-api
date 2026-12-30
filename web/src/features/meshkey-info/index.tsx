@@ -18,16 +18,20 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, ArrowUpRight, CodeXml, Images, Layers } from 'lucide-react'
-import type { ReactElement } from 'react'
+import { type ReactElement, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { PublicLayout } from '@/components/layout'
-import { Footer, ProjectAttribution } from '@/components/layout/components/footer'
+import {
+  Footer,
+  ProjectAttribution,
+} from '@/components/layout/components/footer'
 import { buttonVariants } from '@/components/ui/button'
 import { useIsSidebarModuleVisible } from '@/hooks/use-sidebar-config'
 
 import { Contact } from './contact'
-import { documents, titles } from './content'
+import { titles } from './content'
+import { Policy } from './policy'
 
 type Page = keyof typeof titles
 type PageProps = { page: Page }
@@ -40,13 +44,13 @@ const covers = {
 }
 const summaries = {
   about:
-    'MeshKey is a visual creation platform for artists, filmmakers and developers. Explore image and video models, try a prompt on the canvas or bring the same tools into your own app.',
+    'MeshKey brings image and video models together in one place. Create on the canvas, or use the API to bring the same tools into your product.',
   contact:
-    'Choose a topic and describe what you need. For a task issue, include the model, task ID and approximate time.',
+    'Email our support team for help with MeshKey, or get in touch to discuss a partnership.',
   privacy:
     'How MeshKey handles your account, creative materials and activity on the website, canvas and API.',
   terms:
-    'These terms apply when you use the MeshKey website, canvas or API. Please read them before submitting a task.',
+    'These terms cover access to MeshKey, how credits are charged and your responsibilities when using the canvas or API.',
 }
 
 function About(): ReactElement {
@@ -57,7 +61,7 @@ function About(): ReactElement {
       icon: Images,
       title: t('Find a visual direction'),
       body: t(
-        'Browse examples, pick a scene and see how framing, lighting and motion are described in the prompt.'
+        'See how a prompt shapes the framing, light and motion of a shot.'
       ),
       label: t('Inspiration gallery'),
       to: '/',
@@ -67,7 +71,7 @@ function About(): ReactElement {
       icon: Layers,
       title: t('Work on the canvas'),
       body: t(
-        'Choose a model, edit the prompt and add any required reference media. Check the credit estimate before you submit.'
+        'Add a reference, adjust the settings and check the credit estimate before you generate.'
       ),
       label: canvasVisible ? t('Open canvas') : t('Explore models'),
       to: canvasVisible ? '/playground' : '/pricing',
@@ -77,7 +81,7 @@ function About(): ReactElement {
       icon: CodeXml,
       title: t('Build with the API'),
       body: t(
-        'Use the examples to submit an image, video or enhancement task and check its progress with the task ID.'
+        'Use our examples to submit a task and retrieve the result with its ID.'
       ),
       label: t('API guide'),
       to: '/',
@@ -112,64 +116,9 @@ function About(): ReactElement {
   )
 }
 
-function Policy(props: { page: keyof typeof documents }): ReactElement {
-  const { t } = useTranslation('meshkey-info')
-  const sections = documents[props.page]
-  return (
-    <div className='mt-9 grid items-start gap-8 lg:grid-cols-[minmax(15rem,1fr)_minmax(0,3fr)] lg:gap-16'>
-      <nav
-        className='lg:sticky lg:top-[calc(var(--mk-head)+2rem)]'
-        aria-label={t('On this page')}
-      >
-        <p className='mb-3 text-sm font-semibold'>{t('On this page')}</p>
-        <ol className='border-border border-l'>
-          {sections.map((section, index) => (
-            <li key={section.title}>
-              <Link
-                to='.'
-                hash={`part-${index + 1}`}
-                className='text-muted-foreground hover:border-primary hover:text-primary -ml-px block border-l border-transparent py-2 pl-4 text-sm'
-              >
-                {t(section.title)}
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </nav>
-      <article className='max-w-3xl'>
-        {sections.map((section, index) => (
-          <section
-            key={section.title}
-            id={`part-${index + 1}`}
-            className='border-border mb-7 scroll-mt-[calc(var(--mk-head)+1.5rem)] border-b pb-7'
-          >
-            <h2 className='mb-2 flex items-baseline gap-3 text-xl font-semibold tracking-tight'>
-              <span className='text-primary font-mono text-sm' aria-hidden>
-                0{index + 1}
-              </span>
-              {t(section.title)}
-            </h2>
-            <p className='text-foreground/80 text-base leading-8'>
-              {t(section.body)}
-            </p>
-          </section>
-        ))}
-        <Link
-          className={buttonVariants({
-            variant: 'outline',
-            className: 'h-11 px-5',
-          })}
-          to='/about/contact'
-        >
-          {t('Contact Us')} <ArrowRight aria-hidden />
-        </Link>
-      </article>
-    </div>
-  )
-}
-
 export function MeshKeyInfoPage(props: PageProps): ReactElement {
   const { t, i18n } = useTranslation('meshkey-info')
+  const [currentYear] = useState(() => new Date().getFullYear())
   const page = props.page
   const legal = page === 'privacy' || page === 'terms'
   return (
@@ -199,22 +148,30 @@ export function MeshKeyInfoPage(props: PageProps): ReactElement {
           </p>
           {legal && (
             <time
-              dateTime='2026-12-19'
+              dateTime='2026-12-30'
               className='mt-4 block text-sm text-white/80'
             >
-              {t('Updated December 19, 2026')}
+              {t('Updated December 30, 2026')}
             </time>
           )}
           {page === 'about' && (
-            <Link
-              to='/pricing'
-              className={buttonVariants({
-                className: 'mt-6 h-11 gap-2 rounded-xl px-5',
-              })}
-            >
-              {t('Explore models')}
-              <ArrowRight aria-hidden />
-            </Link>
+            <div className='mt-6 flex flex-wrap items-center gap-5'>
+              <Link
+                to='/pricing'
+                className={buttonVariants({
+                  className: 'h-11 gap-2 rounded-xl px-5',
+                })}
+              >
+                {t('Explore models')}
+                <ArrowRight aria-hidden />
+              </Link>
+              <Link
+                to='/about/contact'
+                className='inline-flex items-center gap-1 py-2 text-sm font-medium text-white underline-offset-4 hover:underline'
+              >
+                {t('Contact Us')} <ArrowUpRight size={16} aria-hidden />
+              </Link>
+            </div>
           )}
         </header>
         {page === 'about' && (
@@ -222,12 +179,14 @@ export function MeshKeyInfoPage(props: PageProps): ReactElement {
             <About />
             <div className='border-border text-muted-foreground mt-10 flex flex-wrap items-center justify-between gap-3 border-t pt-5 text-sm'>
               <div className='space-y-1'>
-                <ProjectAttribution currentYear={new Date().getFullYear()} inline />
-                <p lang='en'>Frontend design and development by New API contributors.</p>
+                <ProjectAttribution currentYear={currentYear} inline />
+                <p lang='en'>
+                  Frontend design and development by New API contributors.
+                </p>
               </div>
               <a
                 className='text-foreground underline underline-offset-4'
-                href={'/studio-source.tar.gz?v=' + import.meta.env.STUDIO_BUILD}
+                href={`/studio-source.tar.gz?v=${import.meta.env.STUDIO_BUILD}`}
                 download
               >
                 {t('Source code', { ns: 'translation' })} · AGPLv3

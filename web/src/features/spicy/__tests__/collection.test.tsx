@@ -43,17 +43,21 @@ import { mediaPriceExpression } from '@/features/model-pricing/media-multiplier'
 import { usePublicPricingData } from '@/features/pricing/hooks/use-pricing-data'
 import { consumeCanvasDraft } from '@/features/studio/canvas-draft'
 import { api } from '@/lib/api'
+import { ROLE } from '@/lib/roles'
 import { useAuthStore } from '@/stores/auth-store'
 import { useSystemConfigStore } from '@/stores/system-config-store'
 
 import { Spicy } from '../index'
 
-const session = { id: 8, group: 'meshkey-18plus', ratio: 1 }
+vi.mock('@visactor/react-vchart', () => ({ VChart: () => null }))
+
+const session = { id: 8, group: 'meshkey-18plus', role: 1, ratio: 1 }
 let client: QueryClient
 
 beforeEach(() => {
   session.id = 8
   session.group = 'meshkey-18plus'
+  session.role = ROLE.USER
   session.ratio = 1
   client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
 })
@@ -70,7 +74,13 @@ afterEach(() => {
 async function visit(
   options: {
     guest?: boolean
+    freshLogin?: boolean
+    waitForAccount?: Promise<void>
+    waitForPricing?: Promise<void>
+    waitForStatus?: Promise<void>
     storedGroup?: string
+    storedRole?: number
+    previewGroup?: string
     home?: boolean
     ids?: string[]
     hidePricing?: boolean
@@ -79,12 +89,34 @@ async function visit(
   } = {}
 ) {
   if (!options.guest) {
-    useAuthStore.getState().auth.setUser({
+    const user = {
       id: 8,
       username: 'creator',
-      role: 1,
+      role: options.storedRole ?? session.role,
       group: options.storedGroup ?? 'meshkey-18plus',
-    })
+    }
+    const { auth } = useAuthStore.getState()
+    if (options.freshLogin) {
+      const now = Math.floor(Date.now() / 1000)
+      auth.setBundle({
+        user,
+        access_token: 'test',
+        access_expires_at: now + 900,
+        token_type: 'Bearer',
+        session: {
+          sid: 'current',
+          current: true,
+          login_method: 'password',
+          ip: '127.0.0.1',
+          user_agent: 'test',
+          created_at: now,
+          last_active_at: now,
+          expires_at: now + 3600,
+        },
+      })
+    } else {
+      auth.setUser(user)
+    }
   }
   const ids = options.ids ?? [
     'seedance-2.5-spicy-t2v',
@@ -94,8 +126,9 @@ async function visit(
     'seedance-2.5-t2v',
     'unknown-spicy',
   ]
-  const get = vi.spyOn(api, 'get').mockImplementation(async (url) => {
+  const get = vi.spyOn(api, 'get').mockImplementation(async (url, config) => {
     if (url === '/api/status') {
+      if (options.waitForStatus) await options.waitForStatus
       return {
         data: {
           success: true,
@@ -104,14 +137,24 @@ async function visit(
       }
     }
     if (url === '/api/user/self') {
+      if (options.waitForAccount) await options.waitForAccount
       return { data: { success: true, data: { ...session } } }
     }
+    if (url === '/api/perf-metrics') {
+      return { data: { success: true, data: { groups: [] } } }
+    }
     if (url === '/api/pricing') {
+      if (options.waitForPricing) await options.waitForPricing
       if (options.pricingError) return { data: { success: false } }
+      const params = config?.params as { preview?: string } | undefined
+      const group =
+        params?.preview === 'spicy' ? options.previewGroup : session.group
+      if (!group) throw new Error('Unexpected preview request')
       return {
         data: {
           success: true,
-          group_ratio: { other: 0.25, [session.group]: session.ratio },
+          usable_group: { [group]: 'Available' },
+          group_ratio: { other: 0.25, [group]: session.ratio },
           vendors: [
             { id: 1, name: 'ByteDance' },
             { id: 2, name: 'Alibaba' },
@@ -120,14 +163,12 @@ async function visit(
             ...ids.map((model_name) => ({
               model_name,
               vendor_id: model_name.startsWith('seedance') ? 1 : 2,
-              enable_groups: options.sharedGroup
-                ? ['other', session.group]
-                : [session.group],
+              enable_groups: options.sharedGroup ? ['other', group] : [group],
               billing_mode: 'tiered_expr',
               billing_expr: mediaPriceExpression(model_name),
             })),
             { model_name: 'seedream-5.5-spicy', enable_groups: ['other'] },
-            { model_name: 'seedream-5.5-spicy', enable_groups: session.group },
+            { model_name: 'seedream-5.5-spicy', enable_groups: group },
           ],
         },
       }
@@ -217,6 +258,239 @@ test('a stale session grant cannot reveal the introductory page or navigation', 
   expect(await screen.findByRole('heading', { name: 'Home' })).toBeVisible()
   expect(screen.queryByText(/Spicy/i)).not.toBeInTheDocument()
   expect(get.mock.calls.map(([url]) => url)).not.toContain('/api/pricing')
+})
+
+test('administrators can inspect Spicy cards without changing their group or regular catalog', async () => {
+  session.role = ROLE.ADMIN
+  session.group = 'default'
+  session.ratio = 2
+  const { user } = await visit({
+    storedGroup: session.group,
+    previewGroup: 'meshkey-18plus',
+    ids: ['seedance-2.5-spicy-t2v'],
+  })
+  const card = await screen.findByRole('article', {
+    name: 'Seedance 2.5 Spicy',
+  })
+  expect(card).toHaveTextContent('500 credits/s')
+  expect(screen.getByRole('link', { name: 'Spicy' })).toBeVisible()
+  expect(within(card).queryByRole('button', { name: /Try model/ })).toBeNull()
+  expect(useAuthStore.getState().auth.user?.group).toBe('default')
+  expect(client.getQueryData(['pricing', 8, 'default'])).toBeUndefined()
+  await user.click(within(card).getByRole('button', { name: /Details/ }))
+  const details = within(
+    await screen.findByRole(
+      'dialog',
+      { name: 'seedance-2.5-spicy-t2v' },
+      { timeout: 15000 }
+    )
+  )
+  expect(details.queryByRole('button', { name: 'Use in canvas' })).toBeNull()
+  expect(consumeCanvasDraft()).toBeNull()
+})
+
+test('super administrators open preview table details without leaving Spicy', async () => {
+  session.role = ROLE.SUPER_ADMIN
+  session.group = 'default'
+  const { user } = await visit({
+    storedGroup: session.group,
+    previewGroup: 'apipod-18plus',
+  })
+  await user.click(await screen.findByRole('button', { name: 'Table view' }))
+  const table = within(screen.getByRole('table'))
+  await user.click(table.getByRole('button', { name: 'z-image-spicy' }))
+  const details = within(
+    await screen.findByRole(
+      'dialog',
+      { name: 'z-image-spicy' },
+      { timeout: 15000 }
+    )
+  )
+  expect(details.queryByRole('button', { name: 'Use in canvas' })).toBeNull()
+})
+
+test('a stored administrator role cannot open the catalog after a server-side demotion', async () => {
+  session.group = 'default'
+  const { get } = await visit({
+    storedGroup: session.group,
+    storedRole: ROLE.ADMIN,
+  })
+  expect(await screen.findByRole('heading', { name: 'Home' })).toBeVisible()
+  expect(screen.queryByText(/Spicy/i)).not.toBeInTheDocument()
+  expect(get.mock.calls.map(([url]) => url)).not.toContain('/api/pricing')
+})
+
+test('an administrator with a manual grant keeps the regular canvas workflow', async () => {
+  session.role = ROLE.ADMIN
+  const { user } = await visit()
+  const card = await screen.findByRole('article', {
+    name: 'Seedance 2.5 Spicy',
+  })
+  await user.click(within(card).getByRole('button', { name: /Try model/ }))
+  expect(await screen.findByRole('heading', { name: 'Canvas' })).toBeVisible()
+  expect(consumeCanvasDraft()?.model).toBe('seedance-2.5-spicy-t2v')
+})
+
+function pauseRequest() {
+  let resume!: () => void
+  const pending = new Promise<void>((resolve) => {
+    resume = resolve
+  })
+  return { pending, resume }
+}
+
+test.each([
+  { group: 'meshkey-18plus', role: ROLE.USER },
+  { group: 'default', role: ROLE.ADMIN },
+])(
+  'shows the link from a fresh login without a second profile request for $group and role $role',
+  async ({ group, role }) => {
+    session.group = group
+    session.role = role
+    const { get } = await visit({
+      home: true,
+      freshLogin: true,
+      storedGroup: group,
+    })
+    expect(await screen.findByRole('link', { name: 'Spicy' })).toBeVisible()
+    const requests = get.mock.calls.map(([url]) => url)
+    expect(requests).not.toContain('/api/user/self')
+    expect(requests).not.toContain('/api/pricing')
+  }
+)
+
+test('keeps the link in place while rechecking the account and loading prices on entry', async () => {
+  const account = pauseRequest()
+  const prices = pauseRequest()
+  const { user, get } = await visit({
+    home: true,
+    freshLogin: true,
+    waitForAccount: account.pending,
+    waitForPricing: prices.pending,
+  })
+  const link = await screen.findByRole('link', { name: 'Spicy' })
+  await user.click(link)
+  const requests = () => get.mock.calls.map(([url]) => url)
+  await waitFor(() => expect(requests()).toContain('/api/user/self'))
+  expect(link).toBeVisible()
+  expect(requests()).not.toContain('/api/pricing')
+  expect(screen.queryByRole('article')).not.toBeInTheDocument()
+  account.resume()
+  await waitFor(() => expect(requests()).toContain('/api/pricing'))
+  expect(link).toBeVisible()
+  expect(screen.queryByRole('article')).not.toBeInTheDocument()
+  prices.resume()
+  expect(
+    await screen.findByRole('article', { name: 'Seedance 2.5 Spicy' })
+  ).toBeVisible()
+})
+
+test('a fresh login still waits for the pricing module setting before showing the link', async () => {
+  const status = pauseRequest()
+  await visit({
+    home: true,
+    freshLogin: true,
+    hidePricing: true,
+    waitForStatus: status.pending,
+  })
+  await screen.findByRole('heading', { name: 'Home' })
+  expect(screen.queryByRole('link', { name: 'Spicy' })).not.toBeInTheDocument()
+  status.resume()
+  await waitFor(() =>
+    expect(
+      screen.queryByRole('link', { name: 'Model Square' })
+    ).not.toBeInTheDocument()
+  )
+  expect(screen.queryByRole('link', { name: 'Spicy' })).not.toBeInTheDocument()
+})
+
+test.each([
+  { group: 'meshkey-18plus', role: ROLE.USER },
+  { group: 'default', role: ROLE.ADMIN },
+])(
+  'a direct visit hides cached prices until role $role and group $group are rechecked',
+  async ({ group, role }) => {
+    const account = pauseRequest()
+    const key = ['pricing', session.id, group]
+    if (role === ROLE.ADMIN) key.push('preview', 'spicy')
+    client.setQueryData(key, {
+      usable_group: { 'meshkey-18plus': 'Available' },
+      data: [
+        {
+          model_name: 'seedance-2.5-spicy-t2v',
+          enable_groups: ['meshkey-18plus'],
+        },
+      ],
+    })
+    const { get } = await visit({
+      freshLogin: true,
+      storedGroup: group,
+      storedRole: role,
+      waitForAccount: account.pending,
+    })
+    expect(await screen.findByRole('link', { name: 'Spicy' })).toBeVisible()
+    expect(screen.queryByRole('article')).not.toBeInTheDocument()
+    expect(
+      screen.queryByText('Who can use Spicy models?')
+    ).not.toBeInTheDocument()
+    session.group = 'default'
+    account.resume()
+    expect(await screen.findByRole('heading', { name: 'Home' })).toBeVisible()
+    expect(screen.queryByText(/Spicy/i)).not.toBeInTheDocument()
+    expect(get.mock.calls.map(([url]) => url)).not.toContain('/api/pricing')
+  }
+)
+
+test('a failed account recheck cannot restore the previous login grant on the homepage', async () => {
+  session.id = 9
+  const { user } = await visit({ freshLogin: true })
+  await screen.findByRole('button', { name: 'Retry' })
+  await user.click(screen.getByRole('link', { name: 'Studio home' }))
+  await screen.findByRole('heading', { name: 'Home' })
+  expect(screen.queryByRole('link', { name: 'Spicy' })).not.toBeInTheDocument()
+})
+
+test('a late account response cannot restore an administrator after demotion', async () => {
+  const account = pauseRequest()
+  session.group = 'default'
+  session.role = ROLE.ADMIN
+  await visit({
+    freshLogin: true,
+    storedGroup: session.group,
+    waitForAccount: account.pending,
+  })
+  await screen.findByRole('link', { name: 'Spicy' })
+  act(() => {
+    useAuthStore.getState().auth.setUser({
+      id: 8,
+      username: 'creator',
+      group: 'default',
+      role: ROLE.USER,
+    })
+  })
+  await screen.findByRole('heading', { name: 'Home' })
+  await act(async () => account.resume())
+  expect(useAuthStore.getState().auth.user?.role).toBe(ROLE.USER)
+  expect(screen.queryByRole('link', { name: 'Spicy' })).not.toBeInTheDocument()
+})
+
+test('switching accounts cannot reuse the login grant while the new profile is pending', async () => {
+  const account = pauseRequest()
+  await visit({ home: true, freshLogin: true, waitForAccount: account.pending })
+  await screen.findByRole('link', { name: 'Spicy' })
+  session.id = 9
+  session.group = 'default'
+  act(() => {
+    useAuthStore.getState().auth.setUser({
+      id: 9,
+      username: 'another',
+      role: ROLE.USER,
+      group: 'meshkey-18plus',
+    })
+  })
+  expect(screen.queryByRole('link', { name: 'Spicy' })).not.toBeInTheDocument()
+  await act(async () => account.resume())
+  expect(screen.queryByRole('link', { name: 'Spicy' })).not.toBeInTheDocument()
 })
 
 test('verified access shows both menus without fetching the catalog on the homepage', async () => {

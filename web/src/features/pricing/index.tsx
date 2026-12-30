@@ -76,6 +76,7 @@ type ModelSquareProps = {
   pricing: ReturnType<typeof usePublicPricingData>
   initialFilters?: FilterState
   limitCategories?: boolean
+  previewOnly?: boolean
   selectedGroup?: string
   children?: ReactNode
 }
@@ -83,7 +84,8 @@ type ModelSquareProps = {
 export function ModelSquare(props: ModelSquareProps) {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
-  const canvasVisible = useIsSidebarModuleVisible('/playground')
+  const canvasVisible =
+    useIsSidebarModuleVisible('/playground') && !props.previewOnly
   const [selectedModelName, setSelectedModelName] = useState<string | null>(
     null
   )
@@ -220,7 +222,13 @@ export function ModelSquare(props: ModelSquareProps) {
         />
       )
     }
-    return <PricingTable key={filterKey} {...viewProps} />
+    return (
+      <PricingTable
+        key={filterKey}
+        {...viewProps}
+        onPreview={props.previewOnly ? handleModelClick : undefined}
+      />
+    )
   }
 
   return (
@@ -342,6 +350,7 @@ export function ModelSquare(props: ModelSquareProps) {
                   if (!open) setSelectedModelName(null)
                 }}
                 model={selectedModel}
+                previewOnly={props.previewOnly}
                 groupRatio={groupRatio || {}}
                 usableGroup={usableGroup || {}}
                 endpointMap={

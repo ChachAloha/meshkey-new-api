@@ -16,6 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { useQuery } from '@tanstack/react-query'
 import { Link, useLocation } from '@tanstack/react-router'
 import { ArrowUpRight, Menu } from 'lucide-react'
 import { useReducedMotion } from 'motion/react'
@@ -31,6 +32,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { useSpicyAccess } from '@/features/spicy/use-spicy-access'
 import { useTopNavLinks } from '@/hooks/use-top-nav-links'
+import { statusQueryOptions } from '@/lib/status-query'
 import { useAuthStore } from '@/stores/auth-store'
 
 export function StudioWordmark() {
@@ -49,9 +51,14 @@ export function StudioNav() {
   const authenticated = useAuthStore((state) => !!state.auth.user)
   const [section, setSection] = useState('')
   const links = useTopNavLinks()
+  // The regular links can use a saved status while the live settings load.
+  const { data: liveStatus } = useQuery({
+    ...statusQueryOptions,
+    enabled: false,
+  })
   const has = (href: string) => links.some((link) => link.href === href)
   const onSpicy = path === '/spicy' || path === '/spicy/'
-  const { group: spicyGroup } = useSpicyAccess({
+  const { showLink: showSpicy } = useSpicyAccess({
     catalog: onSpicy,
     enabled: has('/pricing'),
   })
@@ -112,7 +119,9 @@ export function StudioNav() {
       hash: 'guide',
       active: path === '/' && section === 'guide',
     },
-  ].filter((item) => (item.to === '/spicy' ? !!spicyGroup : has(item.to)))
+  ].filter((item) =>
+    item.to === '/spicy' ? !!liveStatus && showSpicy : has(item.to)
+  )
   const extra = links.filter(
     (link) => !['/', '/pricing', '/spicy', '/dashboard'].includes(link.href)
   )

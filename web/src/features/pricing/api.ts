@@ -23,25 +23,32 @@ import { requireServerSuccess } from '@/lib/server-error-message'
 
 import type { PricingData } from './types'
 
-async function getPricing(): Promise<PricingData> {
+async function getPricing(preview?: 'spicy'): Promise<PricingData> {
   // Only React Query's key includes the group. The HTTP client otherwise
   // merges requests for the same session even across a group change.
-  const res = await api.get('/api/pricing', { disableDuplicate: true })
+  const res = await api.get('/api/pricing', {
+    disableDuplicate: true,
+    params: preview ? { preview } : undefined,
+  })
   return requireServerSuccess(res.data)
 }
 
 export function pricingQuery({
   owner,
   group,
+  preview,
   silent = false,
 }: {
   owner?: number
   group?: string
+  preview?: 'spicy'
   silent?: boolean
 }) {
+  // Never supply preview prices to Model Square or Canvas.
+  const queryKey = owner ? ['pricing', owner, group] : ['pricing']
   return queryOptions({
-    queryKey: owner ? ['pricing', owner, group] : ['pricing'],
-    queryFn: getPricing,
+    queryKey: preview ? [...queryKey, 'preview', preview] : queryKey,
+    queryFn: () => getPricing(preview),
     staleTime: 60_000,
     ...(silent && { retry: false, meta: { errorToast: false } }),
   })

@@ -136,7 +136,7 @@ const firstPlan = {
   duration_value: 1,
   quota_reset_period: 'never',
   max_purchase_per_user: 0,
-  total_amount: 19995000,
+  total_amount: 20_000_000,
   price_amount: 39.99,
   sort_order: 20,
   currency: 'USD',
@@ -153,7 +153,7 @@ it('shows exact USD prices and credits only for published plans and cannot pay b
           ...firstPlan,
           id: 12,
           title: 'Plan 2',
-          total_amount: 49995000,
+          total_amount: 55_000_000,
           price_amount: 99.99,
         },
       },
@@ -162,16 +162,21 @@ it('shows exact USD prices and credits only for published plans and cannot pay b
     { payment_compliance_confirmed: false, enable_stripe_topup: true }
   )
   expect(await screen.findByText('$39.99')).toBeVisible()
-  expect(screen.getByText('$1 = 1,000 credits')).toBeVisible()
+  expect(screen.queryByText('$1 = 1,000 credits')).not.toBeInTheDocument()
   expect(screen.getAllByText('1 month · No Reset')).toHaveLength(2)
-  expect(screen.getByText('积分 39,990')).toBeVisible()
+  expect(screen.getByText('积分 40,000')).toBeVisible()
   expect(screen.getByText('$99.99')).toBeVisible()
-  expect(screen.getByText('积分 99,990')).toBeVisible()
+  expect(screen.getByText('积分 110,000')).toBeVisible()
   expect(screen.queryByText('Old plan')).not.toBeInTheDocument()
   expect(
     screen.queryByRole('button', { name: 'Subscribe Now' })
   ).not.toBeInTheDocument()
   expect(post).not.toHaveBeenCalled()
+})
+
+it('shows a single purchase rate when all plans match the base conversion', async () => {
+  await openCredits([], [{ plan: { ...firstPlan, price_amount: 40 } }])
+  expect(await screen.findByText('$1 = 1,000 credits')).toBeVisible()
 })
 
 it('submits only the selected plan ID after the payment provider is explicitly chosen', async () => {
@@ -218,7 +223,7 @@ it('opens the configured subscription checkout for review and never offers a wal
   await user.click(await screen.findByRole('button', { name: 'Subscribe Now' }))
   const dialog = within(await screen.findByRole('dialog'))
   expect(dialog.getByText('$39.99')).toBeVisible()
-  expect(dialog.getByText('39,990 credits')).toBeVisible()
+  expect(dialog.getByText('40,000 credits')).toBeVisible()
   expect(dialog.getByRole('button', { name: 'Stripe' })).toBeEnabled()
   expect(dialog.queryByText('Pay with Balance')).not.toBeInTheDocument()
   expect(post).not.toHaveBeenCalled()

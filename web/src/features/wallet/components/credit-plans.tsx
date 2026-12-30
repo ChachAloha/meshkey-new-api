@@ -32,6 +32,7 @@ import {
 import { formatDuration, formatResetPeriod } from '@/features/subscriptions/lib'
 import { subscriptionPaymentMethods } from '@/features/subscriptions/lib/checkout'
 import type { PlanRecord } from '@/features/subscriptions/types'
+import { getCurrencyDisplay } from '@/lib/currency'
 import { requireServerSuccess } from '@/lib/server-error-message'
 
 import { getTopupInfo } from '../api'
@@ -59,12 +60,22 @@ export function CreditPlans(props: { owner: number; plans: PlanRecord[] }) {
     retry: false,
   })
   const gateways = payments.isSuccess ? payments.data : {}
+  const { config } = getCurrencyDisplay()
+  const showBaseRate = props.plans.every(
+    ({ plan }) =>
+      plan.currency === 'USD' &&
+      plan.total_amount > 0 &&
+      plan.total_amount === Math.round(plan.price_amount * config.quotaPerUnit)
+  )
 
   return (
     <TitledCard
       title={t('Subscription Plans')}
       icon={<Layers />}
-      description={`$1 = ${t('{{value}} credits', { value: creditValue(1) })}`}
+      description={
+        showBaseRate &&
+        `$1 = ${t('{{value}} credits', { value: creditValue(1) })}`
+      }
       disableHoverEffect
       contentClassName='grid gap-3 sm:grid-cols-2'
     >

@@ -28,6 +28,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion'
+import { isSpicyGroup } from '@/features/model-pricing/media-policy'
 import { ModelSquare } from '@/features/pricing'
 import { usePublicPricingData } from '@/features/pricing/hooks/use-pricing-data'
 
@@ -82,13 +83,16 @@ function SpicyFAQ() {
 
 export function Spicy() {
   const { t } = useTranslation()
-  const { access, group, denied } = useSpicyAccess({ catalog: true })
+  const { access, group, preview, denied } = useSpicyAccess({ catalog: true })
   // Only the access check may fetch prices. Subscribe to that same account's
   // cached result so invalidation always verifies permission before reloading.
-  const pricing = usePublicPricingData(false)
+  const pricing = usePublicPricingData(false, preview)
+  const catalogGroup = preview
+    ? Object.keys(pricing.usableGroup).find(isSpicyGroup)
+    : (group ?? undefined)
   const models = useMemo(
-    () => (group ? selectCollection(pricing.models, group) : []),
-    [group, pricing.models]
+    () => (catalogGroup ? selectCollection(pricing.models, catalogGroup) : []),
+    [catalogGroup, pricing.models]
   )
 
   if (denied) return <Navigate to='/' replace />
@@ -108,7 +112,8 @@ export function Spicy() {
       }
       description={t('Image and video models for adults in supported regions.')}
       pricing={{ ...pricing, models }}
-      selectedGroup={group}
+      selectedGroup={catalogGroup}
+      previewOnly={!!preview}
       limitCategories
     >
       <SpicyFAQ />

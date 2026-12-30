@@ -71,6 +71,24 @@ test('the footer keeps the four site links without the source download or open-s
   expect(links).not.toContain('/open-source')
 })
 
+test('the about page links to the catalog, contact page and hands-on guides', async () => {
+  const main = await openPage('about')
+  expect(main.getByRole('link', { name: 'Contact Us' })).toHaveAttribute(
+    'href',
+    '/about/contact'
+  )
+  expect(main.getByRole('link', { name: 'API guide' })).toHaveAttribute(
+    'href',
+    '/#guide'
+  )
+  expect(
+    main.getByRole('link', { name: 'Inspiration gallery' })
+  ).toHaveAttribute('href', '/#gallery')
+  expect(
+    main.getAllByRole('link', { name: 'Explore models' })[0]
+  ).toHaveAttribute('href', '/pricing')
+})
+
 test.each([
   ['about', 'About Us', '关于我们'],
   ['contact', 'Contact Us', '联系我们'],
@@ -100,24 +118,78 @@ test.each(['privacy', 'terms'] as const)(
       main.getByRole('navigation', { name: 'On this page' })
     ).getAllByRole('link')
     const article = main.getByRole('article')
-    expect(links.length).toBeGreaterThan(3)
+    expect(links.length).toBe(page === 'privacy' ? 11 : 13)
     for (const link of links) {
       const section = article.querySelector((link as HTMLAnchorElement).hash)
       expect(section).toHaveTextContent(link.textContent ?? '')
     }
-    expect(main.getByRole('link', { name: 'Contact Us' })).toHaveAttribute(
+    expect(
+      within(article).getByRole('link', { name: 'Contact Us' })
+    ).toHaveAttribute('href', '/about/contact')
+    expect(
+      within(article).getByRole('link', { name: 'support@meshkey.ai' })
+    ).toHaveAttribute('href', 'mailto:support@meshkey.ai')
+    expect(
+      within(article).getByRole('link', { name: 'meshkey.ai' })
+    ).toHaveAttribute('href', 'https://meshkey.ai')
+    expect(
+      within(article).getByRole('link', {
+        name: page === 'privacy' ? 'Terms of Service' : 'Privacy Policy',
+      })
+    ).toHaveAttribute(
       'href',
-      '/about/contact'
+      page === 'privacy' ? '/user-agreement' : '/privacy-policy'
     )
+    expect(article.querySelector('#part-10 h2')).toHaveTextContent(/^10/)
+    await act(async () => {
+      await i18next.changeLanguage('zhCN')
+    })
+    expect(article).toHaveTextContent(
+      page === 'privacy' ? '跨境处理' : '退款与账单异议'
+    )
+    expect(article).not.toHaveTextContent(/APIPod|meshkey\.example/i)
   }
 )
 
-test('the sample inbox is inert and keyboard copy includes the selected topic and message', async () => {
+test.each(['support', 'info'])(
+  'the %s address can be opened or copied directly',
+  async (name) => {
+    const user = userEvent.setup()
+    const main = await openPage('contact')
+    const email = `${name}@meshkey.ai`
+    expect(main.getByRole('link', { name: email })).toHaveAttribute(
+      'href',
+      `mailto:${email}`
+    )
+    await user.click(main.getByRole('button', { name: `Copy ${email}` }))
+    expect(await navigator.clipboard.readText()).toBe(email)
+  }
+)
+
+test('the draft goes to support or partnerships and preserves punctuation and line breaks', async () => {
   const user = userEvent.setup()
   const main = await openPage('contact')
-  expect(main.getByText('support@meshkey.example')).toBeVisible()
-  expect(main.getByText(/does not receive email/)).toBeVisible()
-  expect(main.queryByRole('link')).not.toBeInTheDocument()
+  const topic = main.getByRole('combobox', { name: 'Topic' })
+  const draft = main.getByRole('link', { name: 'Open email app' })
+  expect(draft.getAttribute('href')).toMatch(/^mailto:support@meshkey\.ai\?/)
+  await user.selectOptions(topic, 'Business partnerships')
+  await user.type(
+    main.getByRole('textbox', { name: 'Message' }),
+    'A & B?{Enter}合作 #1 + 2'
+  )
+  const url = new URL((draft as HTMLAnchorElement).href)
+  expect(url.pathname).toBe('info@meshkey.ai')
+  expect(url.searchParams.get('subject')).toBe(
+    'MeshKey · Business partnerships'
+  )
+  expect(url.searchParams.get('body')).toBe('A & B?\n合作 #1 + 2')
+  await user.selectOptions(topic, 'Privacy and data requests')
+  expect(draft.getAttribute('href')).toMatch(/^mailto:support@meshkey\.ai\?/)
+})
+
+test('keyboard copy includes the selected topic and message', async () => {
+  const user = userEvent.setup()
+  const main = await openPage('contact')
   expect(main.getByRole('button', { name: 'Copy message' })).toBeDisabled()
   await user.selectOptions(
     main.getByRole('combobox', { name: 'Topic' }),

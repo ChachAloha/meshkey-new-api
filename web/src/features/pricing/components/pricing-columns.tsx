@@ -26,6 +26,7 @@ import {
   DataTableColumnHeader,
 } from '@/components/data-table'
 import { StatusBadge } from '@/components/status-badge'
+import { Button } from '@/components/ui/button'
 import { mediaInfo } from '@/features/canvas/media'
 import { getLobeIcon } from '@/lib/lobe-icon'
 
@@ -39,7 +40,9 @@ import { ModelPriceCell, type ModelPriceCellOptions } from './model-price-cell'
 // Pricing Table Columns
 // ----------------------------------------------------------------------------
 
-export type PricingColumnsOptions = ModelPriceCellOptions
+export type PricingColumnsOptions = ModelPriceCellOptions & {
+  onPreview?: (modelName: string) => void
+}
 
 export function usePricingColumns(
   options: PricingColumnsOptions = {}
@@ -57,6 +60,21 @@ export function usePricingColumns(
       ),
       cell: ({ row }) => {
         const model = row.original
+        // Preview models have no standalone page in the account's catalog.
+        if (options.onPreview) {
+          return (
+            <Button
+              variant='link'
+              className='h-auto max-w-full p-0 font-mono'
+              onClick={(event) => {
+                event.stopPropagation()
+                options.onPreview?.(model.model_name)
+              }}
+            >
+              <span className='truncate'>{model.model_name}</span>
+            </Button>
+          )
+        }
         const modelIconKey = model.icon || model.vendor_icon
         const modelIcon = modelIconKey ? getLobeIcon(modelIconKey, 14) : null
 

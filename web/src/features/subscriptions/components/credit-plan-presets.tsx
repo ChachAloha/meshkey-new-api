@@ -27,7 +27,7 @@ import { Button } from '@/components/ui/button'
 import { getCurrencyDisplay } from '@/lib/currency'
 import { quotaUnitsToDollars } from '@/lib/format'
 
-import { formatGenerationQuota } from '../credit-amount'
+import { CREDITS_PER_USD, formatGenerationQuota } from '../credit-amount'
 import { PLAN_FORM_DEFAULTS, type PlanFormValues } from '../lib'
 import { useSubscriptions } from './subscriptions-provider'
 
@@ -37,8 +37,8 @@ export function CreditPlanPresets(props: { disabled: boolean }) {
   const form = useFormContext<PlanFormValues>()
   const { config } = getCurrencyDisplay()
   const presets = [
-    { title: t('Plan 1'), price: 39.99, sort: 20 },
-    { title: t('Plan 2'), price: 99.99, sort: 10 },
+    { title: t('Plan 1'), price: 39.99, credits: 40_000, sort: 20 },
+    { title: t('Plan 2'), price: 99.99, credits: 110_000, sort: 10 },
   ]
   const disabled =
     props.disabled ||
@@ -50,8 +50,10 @@ export function CreditPlanPresets(props: { disabled: boolean }) {
     <SideDrawerSection>
       <SideDrawerSectionHeader title={t('Preset templates')} />
       <div className='grid gap-2 sm:grid-cols-2'>
-        {presets.map(({ title, price, sort }) => {
-          const total = Math.round(price * config.quotaPerUnit)
+        {presets.map(({ title, price, credits, sort }) => {
+          const total = Math.round(
+            (credits / CREDITS_PER_USD) * config.quotaPerUnit
+          )
           const existing = plans?.find(
             ({ plan }) =>
               plan.title === title ||

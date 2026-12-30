@@ -71,8 +71,20 @@ function openNewPlan(plans: unknown[] = []) {
 }
 
 it.each([
-  { title: 'Plan 1', price: 39.99, total: 19995000, sort: 20, credits: 39990 },
-  { title: 'Plan 2', price: 99.99, total: 49995000, sort: 10, credits: 99990 },
+  {
+    title: 'Plan 1',
+    price: 39.99,
+    total: 20_000_000,
+    sort: 20,
+    credits: 40_000,
+  },
+  {
+    title: 'Plan 2',
+    price: 99.99,
+    total: 55_000_000,
+    sort: 10,
+    credits: 110_000,
+  },
 ])(
   'submits $price USD with exactly $credits credits and no group change only after review',
   async ({ title, price, total, sort, credits }) => {
@@ -137,7 +149,7 @@ it('disables an existing preset even when unpublished and preserves pending edit
   expect(post).not.toHaveBeenCalled()
 })
 
-it('converts a preset through the current quota base without losing fractional local currency', async () => {
+it('keeps the preset grant when the quota base and local currency change', async () => {
   const user = userEvent.setup()
   useSystemConfigStore.getState().setConfig({
     currency: {
@@ -151,13 +163,13 @@ it('converts a preset through the current quota base without losing fractional l
   const choice = await screen.findByRole('button', { name: /Plan 1/ })
   await waitFor(() => expect(choice).toBeEnabled())
   await user.click(choice)
-  expect(choice).toHaveTextContent('39,990 credits')
+  expect(choice).toHaveTextContent('40,000 credits')
   await user.click(screen.getByRole('button', { name: 'Save changes' }))
   await waitFor(() =>
     expect(post).toHaveBeenCalledWith('/api/subscription/admin/plans', {
       plan: expect.objectContaining({
         price_amount: 39.99,
-        total_amount: 3999000,
+        total_amount: 4_000_000,
       }),
     })
   )

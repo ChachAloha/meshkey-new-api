@@ -16,23 +16,27 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { Mail, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, Handshake, Headset, ShieldCheck } from 'lucide-react'
 import { type ReactElement, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { CopyButton } from '@/components/copy-button'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Textarea } from '@/components/ui/textarea'
 
+import { partnershipsEmail, supportEmail } from './content'
+
+const businessTopic = 'Business partnerships'
 const topics = [
   'Canvas and generation',
   'Account and credits',
   'Model access',
+  'API support',
   'Privacy and data requests',
   'Report content or a rights issue',
-  'API and partnerships',
+  businessTopic,
 ]
 
 export function Contact(): ReactElement {
@@ -41,25 +45,78 @@ export function Contact(): ReactElement {
   const [message, setMessage] = useState('')
   const subject = `MeshKey · ${t(topic)}`
   const text = message.trim()
+  const business = topic === businessTopic
+  const recipient = business ? partnershipsEmail : supportEmail
+  const draft = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`
+  const inboxes = [
+    {
+      title: t('After-sales and technical support'),
+      icon: Headset,
+      email: supportEmail,
+      description: t(
+        'For account, billing, generation and API issues, or to make a privacy request.'
+      ),
+    },
+    {
+      title: t('Business partnerships'),
+      icon: Handshake,
+      email: partnershipsEmail,
+      description: t(
+        'For enterprise access, model partnerships and project proposals.'
+      ),
+    },
+  ]
+  let placeholder = t(
+    'For a generation issue, include the model, task ID and approximate time.'
+  )
+  if (business) {
+    placeholder = t(
+      'Tell us about your team, your project and how you would like to work together.'
+    )
+  } else if (topic === 'Model access') {
+    placeholder = t(
+      'Which model do you need access to, and how do you plan to use it?'
+    )
+  } else if (topic !== topics[0]) {
+    placeholder = t('How can we help?')
+  }
+
   return (
-    <div className='mx-auto mt-9 grid max-w-5xl items-start gap-8 md:grid-cols-[1fr_2fr] lg:gap-14'>
-      <aside className='text-muted-foreground space-y-3 text-sm leading-6'>
-        <p className='text-foreground flex items-center gap-2 text-base font-semibold'>
-          <Mail size={18} aria-hidden className='shrink-0' />
-          <span className='wrap-anywhere'>support@meshkey.example</span>
-        </p>
-        <p>{t('Example address only. This inbox does not receive email.')}</p>
-        <h2 className='text-foreground mt-5 flex items-center gap-2 font-semibold'>
-          <ShieldCheck className='text-primary size-5 shrink-0' aria-hidden />
-          {t('Keep sensitive information private')}
-        </h2>
-        <p>
-          {t(
-            'Leave out passwords, verification codes, API keys, identity documents and private media links.'
-          )}
-        </p>
-      </aside>
-      <div className='min-w-0 space-y-3'>
+    <div className='mt-9 grid items-start gap-9 lg:grid-cols-[2fr_3fr] lg:gap-16'>
+      <div className='grid min-w-0 gap-6 sm:grid-cols-2 lg:grid-cols-1'>
+        {inboxes.map((inbox) => (
+          <section
+            key={inbox.email}
+            className='border-border flex min-w-0 flex-col items-start border-t pt-5'
+          >
+            <h2 className='flex items-center gap-2.5 text-lg font-semibold'>
+              <inbox.icon
+                className='text-primary size-5 shrink-0'
+                aria-hidden
+              />
+              {inbox.title}
+            </h2>
+            <p className='text-muted-foreground mt-2 mb-1 text-sm leading-6'>
+              {inbox.description}
+            </p>
+            <div className='mt-auto flex max-w-full items-center gap-1'>
+              <a
+                className='text-primary py-2 font-medium wrap-anywhere underline-offset-4 hover:underline'
+                href={`mailto:${inbox.email}`}
+              >
+                {inbox.email}
+              </a>
+              <CopyButton
+                value={inbox.email}
+                className='text-muted-foreground size-10'
+                aria-label={t('Copy {{email}}', { email: inbox.email })}
+                tooltip={t('Copy email address')}
+              />
+            </div>
+          </section>
+        ))}
+      </div>
+      <div className='border-border bg-card min-w-0 space-y-3 rounded-2xl border p-5 sm:p-7'>
         <Label htmlFor='contact-topic'>{t('Topic')}</Label>
         <NativeSelect
           id='contact-topic'
@@ -78,21 +135,30 @@ export function Contact(): ReactElement {
         </Label>
         <Textarea
           id='contact-message'
-          className='min-h-40 resize-y px-4 py-3 leading-6'
+          className='min-h-32 resize-y px-4 py-3 leading-6'
           value={message}
           onChange={(event) => setMessage(event.currentTarget.value)}
           maxLength={800}
-          placeholder={
-            topic === 'Model access'
-              ? t(
-                  'Which model do you need access to, and how do you plan to use it?'
-                )
-              : t('What happened, and what did you expect?')
-          }
+          placeholder={placeholder}
           aria-describedby='contact-notice'
         />
-        <p id='contact-notice' className='text-muted-foreground text-sm'>
-          {t('This page does not send your message.')}
+        <p
+          id='contact-notice'
+          className='text-muted-foreground flex items-start gap-2 text-sm leading-6'
+        >
+          <ShieldCheck className='mt-1 size-4 shrink-0' aria-hidden />
+          {t(
+            'Leave out passwords, verification codes, API keys and private media links.'
+          )}
+        </p>
+        <p
+          id='contact-recipient'
+          aria-live='polite'
+          className='text-muted-foreground pt-2 text-sm leading-6 wrap-anywhere'
+        >
+          {t('Review and send your email to {{email}} in your email app.', {
+            email: recipient,
+          })}
         </p>
         <div className='flex flex-wrap items-center gap-3'>
           {text ? (
@@ -110,6 +176,13 @@ export function Contact(): ReactElement {
               {t('Copy message')}
             </Button>
           )}
+          <a
+            href={draft}
+            aria-describedby='contact-recipient'
+            className={buttonVariants({ className: 'h-11 gap-2 px-4' })}
+          >
+            {t('Open email app')} <ArrowUpRight aria-hidden />
+          </a>
         </div>
       </div>
     </div>

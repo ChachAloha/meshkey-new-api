@@ -117,7 +117,8 @@ func taskAdjustFunding(task *model.Task, delta int) error {
 	// Always settle against the original reservation, including tasks submitted
 	// before the policy changed. A missing subscription ID must fail closed.
 	if task.PrivateData.BillingSource == BillingSourceSubscription {
-		return model.PostConsumeUserSubscriptionDelta(task.PrivateData.SubscriptionId, int64(delta))
+		_, err := model.SettleUserSubscriptionDelta(task.PrivateData.SubscriptionId, int64(delta))
+		return err
 	}
 	if delta > 0 {
 		return model.DecreaseUserQuota(task.UserId, delta, false)
